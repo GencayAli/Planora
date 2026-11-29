@@ -1,0 +1,5 @@
+[data-testid='today-calendar-link']:focus,
+[data-testid='today-tasks-link']:focus {
+  outline: 2px solid #365caa;
+  outline-offset: 2px;
+}

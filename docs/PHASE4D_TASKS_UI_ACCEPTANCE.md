@@ -1,0 +1,52 @@
+# Phase 4D — Tasks UI acceptance
+
+**Date:** 2026-11-20. **Status:** **PASS for the approved Expo Web Tasks UI scope.** Android and iOS remain **UNVERIFIED**. Stop before another phase.
+
+## UI audit and legacy route handling
+
+Before Phase 4D, `PrototypeApp` held four sample Tasks and their completion IDs in session state. `TasksFlow` supplied shared rows to Modern Minimal, Elegant Planner, and Digital Workspace; all three Today previews read those samples. The direct `/tasks` route mounted the older `TasksScreen`, which imported legacy `src/db` commands and required an `AppProvider` that the active root layout did not mount. The unmounted older `HomeScreen` also imports legacy Tasks commands. None of these paths was assumed safe for historical data.
+
+The active `/` and `/tasks` routes now compose the same `PrototypeApp` with the Phase 4C Tasks application dependencies. `/tasks` starts at the Tasks destination. A single `useTasksController` owns Tasks loading, Work/Personal/All and Active/Completed/All filters, Today projections, draft state, revisions, and feedback. The three designs share that controller and show the same persisted rows. UI components do not import SQLite or `src/db`; SQLite is composed only in `src/app/index.tsx`. The existing shared Calendar/Notes/Tasks connection and root Web Lock are unchanged.
+
+The older `TasksScreen` and `HomeScreen` remain unmounted source files. The active routes no longer call them or open `planora.db`. Historical Tasks in that file, if any, are **not imported or displayed**. The Tasks screen gives a visible notice that older records remain preserved. No record was inspected, deleted, reset, renamed, or migrated. A future import needs an explicit preservation and recovery decision.
+
+## Interactions and data integrity
+
+The existing inline entry creates a task due on the local Today date. Work or Personal is explicit in All scope; a narrowed scope supplies its owner. Tapping a row opens the compact editor for title, description, due date, priority, and owner. The same row supports completion, reopening, soft deletion with a second confirmation, and Move up/Move down. Reorder sends the full active ID order to the Phase 4C application, preserving one global sequence across filters and completion states. Today previews show open due-today and overdue Tasks from the same owner scope; Digital Workspace's open count and task panel now use those records.
+
+Validation and storage failures leave drafts visible. Missing or deleted rows and stale revisions show feedback. After a stale edit, the latest saved Task is shown alongside the retained draft. Applying the draft requires an explicit review action, and the controller sends only fields changed by that draft. This avoids silently restoring unrelated stale fields. Task IDs, revision checks, soft deletion, owner, due-date semantics, and global order remain enforced by the Phase 4C application and repository.
+
+## Files changed
+
+| File                                                                                                                  | Purpose                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `src/app/index.tsx`, `src/app/tasks.tsx`                                                                              | Compose approved Tasks dependencies; route direct `/tasks` to the shared three-design Tasks screen.                   |
+| `src/features/tasks/presentation/useTasksController.ts`                                                               | Shared Tasks projection, commands, filters, Today data, and conflict feedback.                                        |
+| `src/prototype/PrototypeApp.tsx`, `src/prototype/types.ts`, `src/prototype/Phase1BViews.tsx`, `src/prototype/data.ts` | Replace session-only Tasks state and sample records with the controller while retaining compact interaction patterns. |
+| `src/prototype/designs/ModernMinimal.tsx`, `ElegantPlanner.tsx`, `DigitalWorkspace.tsx`                               | Read the same Today Tasks projection; correct the Digital Workspace task heading and counts.                          |
+| `tests/prototype-interactions.test.tsx`, `tests/tasks-ui-fixture.ts`                                                  | Synthetic three-design interactions and stale-draft review check.                                                     |
+| `verification/tasks/tasks-ui-web-acceptance.mjs`                                                                      | Disposable Chrome driver for installed Expo Web SQLite and responsive UI checks.                                      |
+| `docs/ADR/0017-tasks-ui-composition-and-legacy-route.md`, `docs/ROADMAP.md`, this report                              | Composition decision, legacy boundary, and acceptance evidence.                                                       |
+
+## Verification matrix
+
+| Check                                                 | Result                     | Evidence and limit                                                                                                                                                                                                       |
+| ----------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Create, view, edit, complete, reopen, delete, reorder | **PASS**                   | Synthetic interaction tests and installed Expo Web UI driver. Browser driver exercised every action in all twelve design and width combinations.                                                                         |
+| Work/Personal/All and Active/Completed/All filters    | **PASS**                   | Synthetic Tasks plus browser Work, Personal, and All checks; completed rows remained available through status filtering.                                                                                                 |
+| Three designs share persisted records                 | **PASS**                   | Browser switched Modern Minimal → Elegant Planner → Digital Workspace without changing Task data.                                                                                                                        |
+| Today preview and active counts                       | **PASS**                   | Browser showed a newly created due-today Task in Today; synthetic interaction tests checked count and completion updates. All designs read the same owner-scoped controller projection.                                  |
+| Stale revision and failed write handling              | **PASS (synthetic)**       | A concurrent edit caused a conflict; the draft remained, a second Save did not overwrite, and an explicit review action applied only changed fields. Phase 4C repository tests cover transaction conflicts and failures. |
+| 360, 390, 768, 1440 px in each design                 | **PASS (Expo Web)**        | Creation, edit, completion, reopen, deletion, reorder, filters, scrolling, 44 px controls, and no horizontal document overflow at all twelve combinations. Automated DOM measurements supplement the functional checks.  |
+| Navigation, reload, restart, offline write            | **PASS (Expo Web)**        | Disposable Chrome profile and installed Expo SQLite runtime; Task persisted through each transition.                                                                                                                     |
+| Two-tab root ownership handoff                        | **PASS (Expo Web)**        | Waiting tab started zero SQLite workers before handoff; a Task write succeeded after ownership transfer.                                                                                                                 |
+| Calendar, Notes, Settings preservation                | **PASS (Expo Web)**        | Synthetic Calendar event, Notes notebook, and design choice remained available after Tasks writes, restart, and handoff.                                                                                                 |
+| Legacy `planora.db`                                   | **UNVERIFIED / UNTOUCHED** | No historical record or store was opened; no import or migration.                                                                                                                                                        |
+| Android and iOS                                       | **UNVERIFIED**             | No emulator or device run; no personal phone used.                                                                                                                                                                       |
+| Screen reader and real touch-device behavior          | **UNVERIFIED**             | Semantic controls and 44 px browser targets were checked, but assistive technology and physical touch were not run.                                                                                                      |
+| `npm run check`                                       | **PASS**                   | Typecheck, lint, boundaries, 13 Jest suites and 62 tests.                                                                                                                                                                |
+| `npm run build:web`                                   | **PASS**                   | Final seven-route Expo Web export; no verification route.                                                                                                                                                                |
+
+## Remaining risks and stop point
+
+Historical Tasks may exist in `planora.db` and are intentionally absent from the new view until a reviewed import can preserve IDs, values, tombstones, and recovery behavior. Native SQLite parity, browser quota/eviction, backup/export, actual screen reader use, and physical touch remain unverified. **Stop after Phase 4D and wait for explicit approval before another phase.**

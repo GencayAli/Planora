@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Expo and build files
+.expo/
+dist/
+coverage/
+.tooling/
+expo-env.d.ts
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# SQLite and local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+
+# Security and signing keys
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.mobileprovision
+credentials.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,70 @@
+# Phase 2A final Calendar architecture decisions
+
+**Date:** 2026-11-16  
+**Status:** Product architecture accepted for documentation. Production schema and CRUD are not implementation-ready; Phase 2B needs explicit approval and the platform gates below. No production Calendar code or database changes were made in this review.
+
+## Accepted product decisions
+
+1. Keep Domain platform free, Application dependent on contracts and Domain, Infrastructure responsible for IANA resolution and SQLite, Presentation responsible for interaction, and `src/app` limited to composition and routes. No Calendar feature-to-feature import is authorized.
+2. Use a local SQLite feature database for offline-first appointments, separate from the existing Settings design preference. Each appointment has one `work` or `personal` profile. `all` is an unfiltered, read-only query mode.
+3. Use an IANA zone selected for the appointment, initially suggested from the device zone. Preserve the entered local date/time, selected offset, zone ID, and resolved UTC instant for each endpoint. The instant drives ordering and overlap queries; the original fields preserve intent.
+4. Reject a nonexistent newly entered local time. Require an explicit earlier/later choice for a repeated time. Never silently normalize. A zone-rule change must not silently rewrite or invalidate a structurally sound saved record. Device-zone changes alter view grouping only.
+5. Allow every positive elapsed duration and overnight appointments. Presentation may suggest 60 elapsed minutes after the resolved start; the domain has no duration default.
+6. Soft-delete only through an explicit command. Keep deletion markers and revisions; no automatic permanent deletion. Optimistic edits and deletion use expected revisions, with conflicts shown for intentional reload/retry.
+7. Plan user-controlled local backup/export and restore/import, including tombstones. No cloud synchronization or accounts. Day, Week, Month, and Year are views over the same appointment identity and overlap repository query.
+8. Keep Calendar interaction contextual: selecting a date shows its agenda and an appointment-entry row. No permanent floating add button.
+
+## Changes from the original Phase 2A proposal
+
+| Area                   | Final design amendment                                                                                                                                                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text                   | Canonicalize title with NFC and ECMAScript edge `trim()`, then count Unicode code points; reject controls and unpaired surrogates. Normalize description line endings and NFC. SQL checks are coarse and explicitly guard NUL; SQLite `trim()` is not the text policy. |
+| Identity               | UUIDv4 must come from a platform CSPRNG through an application contract. Duplicate insert or import IDs are errors, with no replacement.                                                                                                                               |
+| Time                   | Device IANA zone is an initial selection, never a silent UTC fallback. The 60-minute end suggestion belongs only to Presentation. Runtime resolver parity remains a gate.                                                                                              |
+| Queries                | The resolver contract now gives bounds for any half-open local date range, covering Day, Week, Month, and Year; an overnight event may intersect multiple ranges.                                                                                                      |
+| SQL                    | The proposed hour pattern now rejects 24–29. A 1970–2100 release limit remains proposed but is not frozen into SQLite constraints. `STRICT` requires runtime verification.                                                                                             |
+| Concurrency            | Same-connection operations need serialization; other tabs/connections still need SQLite locks and revision guards. Zero-row updates distinguish missing, deleted, and stale revisions inside the transaction.                                                          |
+| Migration and recovery | Keep append-only versions and transactional `user_version` changes. Roll back an uncommitted failure; use a corrective version after commit. Restore is explicit and must preserve the previous database until validation succeeds.                                    |
+| Backup                 | Export needs a consistent snapshot, format/schema version, integrity digest, and complete appointment fields including tombstones. Import needs whole-file validation and an explicit collision policy. Native/web promotion mechanics remain unverified.              |
+| Saved time integrity   | Validate local date/time, chosen offset, and instant arithmetic on every path. Validate against current IANA rules when creating or explicitly changing time; preserve valid saved or imported snapshots across later rule changes and surface conflicts.              |
+| Integer safety         | Reject unsafe JavaScript integers when mapping SQLite rows and before writes. Guard revision increments against overflow; `STRICT` does not establish JavaScript-safe values or prohibit lossless coercion.                                                            |
+
+## Domain and storage agreement
+
+Application write and import paths validate UUID shape, normalized text, real Gregorian components, offset/instant arithmetic, positive elapsed duration, profile key, safe integers, revision, and deletion state before binding data. A newly entered or explicitly changed time also requires a recognized IANA zone and agreement with current zone rules. A faithful saved record or import with a subsequently changed or unrecognized zone remains loadable if its stored components are structurally valid; the conflict is shown separately. SQLite `STRICT`, `NOT NULL`, `CHECK`, and indexes catch storage errors and support queries but cannot replace domain validation. In particular, SQLite's default `trim()` removes only spaces, `length()` stops at NUL, and `STRICT` permits lossless type coercion. [SQLite functions](https://sqlite.org/lang_corefunc.html), [SQLite NUL behavior](https://www2.sqlite.org/nulinstr.html), [SQLite `STRICT`](https://sqlite.org/stricttables.html).
+
+The proposed SQLite table, indexes, and repository contracts are in [data design](CALENDAR_DATA_DESIGN.md) and [domain model](CALENDAR_DOMAIN_MODEL.md). They are review artifacts, not executed migrations. `STRICT` was introduced in SQLite 3.37.0; the bundled versions and SQL behavior have not been measured on Planora's native and web runtimes. [SQLite `STRICT`](https://sqlite.org/stricttables.html).
+
+## Critical unresolved platform gates
+
+| Gate                 | Required evidence before production migration or CRUD                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zone resolver        | Select one implementation or common rule source; verify IANA IDs, gaps, overlaps, offsets, midnight transitions, historical dates, rule-version behavior, and identical results on iOS, Android, and web. Prove the proposed single UTC interval exactly covers supported local date ranges, including skipped or repeated dates; otherwise revise the query contract. If parity fails, settle a shared rule source/version. |
+| Secure IDs           | Verify a native and web CSPRNG, canonical UUIDv4 generation, collision rejection, and offline operation.                                                                                                                                                                                                                                                                                                                     |
+| SQLite compatibility | Inspect actual bundled `sqlite_version()` on supported runtimes, then test the proposed `STRICT` DDL and constraints in isolated synthetic databases. If unsupported, review a revised schema before any migration.                                                                                                                                                                                                          |
+| Transactions         | Demonstrate transaction scoping and rollback on native/web, same-connection serialization, multi-connection or tab conflicts, busy handling, and revision-guarded update/delete. Expo documents cross-platform `withTransactionAsync` as nonexclusive and `withExclusiveTransactionAsync` as unavailable on web. [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/).                                           |
+| Backup and restore   | Verify a transaction-consistent snapshot and safe staged restore/promotion technique on native and web. Test corruption, unsupported version, ID collision, interrupted write/restore, and preservation of Settings and the previous Calendar database.                                                                                                                                                                      |
+| Browser durability   | Verify quota/eviction/private-mode behavior and communicate local-storage limitations; offline writes do not prove durable retention.                                                                                                                                                                                                                                                                                        |
+
+These are **critical unresolved decisions**, not claims of platform compatibility. No production table should be created until the tests establish a viable common storage and time strategy. Native/web backup and restore may require different adapters behind the same application contract.
+
+## Other open decisions and risks
+
+- Product approval of the initial 1970–2100 date range, including how older or later imported appointments are handled.
+- User-facing resolution of a future time-zone rule conflict: keep the stored instant or explicitly move to the saved local time under new rules. Until then, preserve both and surface the conflict. This choice is especially important before reminders.
+- Trash visibility, manual restore/purge, privacy, and export retention policy before a data-bearing release. There is no automatic purge.
+- Week start convention, view grouping, and long-range query performance use synthetic fixtures; they do not alter appointment identity.
+- A format digest detects damage but does not authenticate an export. Optional encryption and external storage handling need separate product review.
+
+## Required Phase 2B tests, after approval
+
+1. Synthetic table-driven date and time cases: leap dates; invalid formats; missing/repeated times; midnight DST transitions and skipped/repeated dates; changing device zone; zone-rule mismatch or now-unrecognized saved zone; preserved import after a rule update; arithmetic tampering; cross-midnight; exact interval boundaries; Day/Week/Month/Year range queries.
+2. Unicode tests: NFC equivalents, whitespace-only and non-ASCII edge spaces, emoji and combining sequences, NUL/control/unpaired-surrogate rejection, 200/10,000-code-point limits, and import parity.
+3. Platform tests: offline CSPRNG; SQLite version and `STRICT` constraints including coercion and unsafe integers; parameterized SQL; index plans; native/web transaction interleaving and rollback; multi-tab/process conflicts; bounded busy response and uncertain-commit retry.
+4. Repository tests: Work, Personal, and All reads without writes; create collision; optimistic update/delete with stale, missing, and already-deleted records; revision and timestamp monotonicity; no automatic purge.
+5. Migration and recovery tests: unknown/newer versions fail closed; unexpected version-0 objects; rollback of partial migrations; forward correction fixtures; consistent export, complete tombstone round-trip, corrupt input, ID collision, interrupted restore, and Settings preservation.
+6. Presentation tests: selected date reveals agenda and contextual entry, no permanent floating add button, 60-minute suggestion only, and clear conflict and DST choice flows across the three designs.
+
+## Implementation readiness assessment
+
+The appointment identity, boundaries, profile semantics, time policy, query contract, soft deletion, and optimistic concurrency model are **ready for a synthetic feasibility implementation plan**. Production migration and CRUD are **not ready**: time resolver parity, CSPRNG availability, SQLite `STRICT`, transaction behavior, and backup/restore safety have not been verified in the app's native and web runtimes. Explicit user approval is required to begin Phase 2B. Approval should begin with the tests above and a reviewed schema decision; it does not convert unverified compatibility into an accepted fact.

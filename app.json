@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Planora",
+    "slug": "planora",
+    "scheme": "planora",
+    "version": "0.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router", "expo-status-bar", "expo-sqlite"],
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "name": "Planora",
+      "shortName": "Planora",
+      "themeColor": "#172232",
+      "backgroundColor": "#f6f8fb"
+    }
+  }
+}

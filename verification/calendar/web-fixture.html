@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Phase 2B-1 fixture pending</title>
+  </head>
+  <body>
+    <pre id="result">pending</pre>
+    <script>
+      const mode = new URL(location.href).searchParams.get('mode') || 'write';
+      const worker = new Worker('/verification/calendar/web-worker.js');
+      worker.onmessage = (event) => {
+        if (mode === 'write' && event.data.result === 'PASS') {
+          sessionStorage.setItem('phase2b1-write-evidence', JSON.stringify(event.data));
+          location.replace('/verification/calendar/web-fixture.html?mode=reload');
+          return;
+        }
+        document.title = `Phase 2B-1 fixture ${event.data.result}`;
+        document.querySelector('#result').textContent = JSON.stringify({
+          ...event.data,
+          writeEvidence:
+            mode === 'reload'
+              ? JSON.parse(sessionStorage.getItem('phase2b1-write-evidence') || 'null')
+              : undefined,
+        });
+        worker.terminate();
+      };
+      worker.onerror = (event) => {
+        document.title = 'Phase 2B-1 fixture FAIL';
+        document.querySelector('#result').textContent = JSON.stringify({
+          result: 'FAIL',
+          error: event.message,
+        });
+        worker.terminate();
+      };
+      (async () => {
+        try {
+          await navigator.serviceWorker.register('/verification/calendar/fixture-sw.js', {
+            scope: '/',
+          });
+          await navigator.serviceWorker.ready;
+          worker.postMessage({ mode });
+        } catch (error) {
+          document.title = 'Phase 2B-1 fixture FAIL';
+          document.querySelector('#result').textContent = JSON.stringify({
+            result: 'FAIL',
+            error: String(error),
+          });
+          worker.terminate();
+        }
+      })();
+    </script>
+  </body>
+</html>
