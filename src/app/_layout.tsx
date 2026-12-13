@@ -2,6 +2,8 @@ import { Stack } from 'expo-router';
 
 import { sqliteDesignPreferenceRepository } from '../features/settings/infrastructure/sqlite-design-preference';
 import { DesignProvider } from '../features/settings/presentation/DesignProvider';
+import { LanguageProvider } from '../features/settings/presentation/LanguageProvider';
+import { sqliteLanguagePreferenceRepository } from '../features/settings/infrastructure/sqlite-language-preference';
 import { RootNotesProvider } from '../features/notes/presentation/RootNotesProvider';
 import { StorageOwnershipGate, WebStorageReadinessGate } from '../storage/StorageOwnershipGate';
 import { RecoveryGate } from '../storage/RecoveryGate';
@@ -15,9 +17,11 @@ export default function RootLayout() {
         <RootNotesProvider dependencies={notesDependencies}>
           <LiveMaintenanceGate>
             <DesignProvider repository={sqliteDesignPreferenceRepository}>
-              <WebStorageReadinessGate>
-                <Stack screenOptions={{ headerShown: false }} />
-              </WebStorageReadinessGate>
+              <LanguageProvider repository={sqliteLanguagePreferenceRepository}>
+                <WebStorageReadinessGate>
+                  <Stack screenOptions={{ headerShown: false }} />
+                </WebStorageReadinessGate>
+              </LanguageProvider>
             </DesignProvider>
           </LiveMaintenanceGate>
         </RootNotesProvider>

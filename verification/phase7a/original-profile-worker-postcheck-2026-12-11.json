@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "origin": "http://127.0.0.1:47871/",
+  "servedBuild": "planora-shell-6d6a46267824",
+  "controllingWorker": "http://127.0.0.1:47871/sw.js",
+  "ui": {
+    "href": "http://127.0.0.1:47871/",
+    "ready": "complete",
+    "navigationTabs": 5
+  },
+  "profilePreserved": true,
+  "browserStopped": true
+}

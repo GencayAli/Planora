@@ -1,0 +1,2741 @@
+{
+  "phase": "7A-1 targeted remediation",
+  "startedAt": "2026-12-11T20:50:09.681Z",
+  "status": "AUTOMATED_PASS_HUMAN_REVIEW_PENDING",
+  "failingStage": null,
+  "chrome": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "fileVersion": "158.0.8127.108",
+    "cdpVersion": "Chrome/158.0.8127.108",
+    "launchArgs": [
+      "--headless=new",
+      "--enable-automation",
+      "--remote-debugging-port=0",
+      "--user-data-dir=<DISPOSABLE_PROFILE>",
+      "--no-first-run",
+      "about:blank"
+    ],
+    "profilePath": "<system-temp>/planora-phase7a14-X0uhG7",
+    "rootPid": 33164,
+    "exitCode": null,
+    "exitSignal": "SIGTERM",
+    "exitAt": 30379,
+    "stderr": "[26480:9672:1211/215011.422:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[26480:9672:1211/215011.422:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:50447/devtools/browser/042ec1ca-c81e-4916-95ec-ce3da79949bc\r\n[22980:34948:1211/215033.613:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[22980:34948:1211/215033.614:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:59208/devtools/browser/3d559ab7-0f04-41e2-8b39-a3cb9c59138e\r\n[32568:7856:1211/215035.845:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[32568:7856:1211/215035.845:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:59872/devtools/browser/8a733412-4d1a-470c-87d9-b0f245f3106a\r\n[33164:33776:1211/215038.024:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[33164:33776:1211/215038.025:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:49674/devtools/browser/a9d0e7d1-2e47-451a-901e-18bb96a59377\r\n",
+    "stdout": ""
+  },
+  "cdp": {
+    "port": 50447,
+    "endpoint": "/devtools/browser/042ec1ca-c81e-4916-95ec-ce3da79949bc",
+    "connected": true,
+    "disconnections": [
+      { "connection": "browser", "reason": "1000 ", "atMs": 23690 },
+      { "connection": "page", "reason": "1000 ", "atMs": 23702 },
+      { "connection": "browser", "reason": "1000 ", "atMs": 25940 },
+      { "connection": "page", "reason": "1000 ", "atMs": 25947 },
+      { "connection": "browser", "reason": "1000 ", "atMs": 28124 },
+      { "connection": "page", "reason": "1000 ", "atMs": 28127 },
+      { "connection": "browser", "reason": "1000 ", "atMs": 30327 },
+      { "connection": "page", "reason": "1000 ", "atMs": 30355 }
+    ],
+    "owned": true
+  },
+  "stages": [
+    {
+      "stage": "A.chrome-process",
+      "atMs": 1496,
+      "pid": 26480,
+      "version": "158.0.8127.108"
+    },
+    {
+      "stage": "B.cdp-endpoint",
+      "atMs": 1955,
+      "port": 50447,
+      "endpointFromProfile": true
+    },
+    {
+      "stage": "C.cdp-connect",
+      "atMs": 2008,
+      "product": "Chrome/158.0.8127.108",
+      "profileVerified": true
+    },
+    { "stage": "D.blank-navigation", "atMs": 2235, "url": "about:blank" },
+    {
+      "stage": "E.local-origin",
+      "atMs": 2493,
+      "url": "http://127.0.0.1:47474/",
+      "status": 200,
+      "buildIdentity": "planora-shell-6d6a46267824"
+    },
+    {
+      "stage": "F.planora-navigation",
+      "atMs": 2733,
+      "url": "http://127.0.0.1:47474/"
+    },
+    { "stage": "G.app-initialization", "atMs": 3458, "ready": true },
+    {
+      "stage": "synthetic-baseline",
+      "atMs": 5453,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 6533,
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 6645,
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 6932,
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 7945,
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 8014,
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 8331,
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 9326,
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 9368,
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 9678,
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 10740,
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 10827,
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 11127,
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 12154,
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 12223,
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 12581,
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 13513,
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 13606,
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 13840,
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 14832,
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 14893,
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 15206,
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 16239,
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 16309,
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 16606,
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 17606,
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 17668,
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "stage": "targeted-form",
+      "atMs": 17972,
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "stage": "focused-offline",
+      "atMs": 23522,
+      "status": "PASS",
+      "shellCache": "planora-shell-6d6a46267824"
+    },
+    {
+      "stage": "synthetic-final",
+      "atMs": 30325,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    }
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "console": [],
+    "loading": [],
+    "crashes": []
+  },
+  "buildIdentity": "planora-shell-6d6a46267824",
+  "plan": {},
+  "cells": [],
+  "defects": [],
+  "stageResults": [],
+  "assertionTotals": { "passed": 0, "failed": 0, "unverified": 0 },
+  "navigationSmoke": { "status": "NOT_RUN", "checks": [], "failures": [] },
+  "favicon": {},
+  "documentLanguage": { "checks": [] },
+  "content": {
+    "fixture": {
+      "appointment": "Calendar Grüße – Çağrı",
+      "task": "Task Straße – İpek",
+      "notebook": "Notebook Grüße – Şule",
+      "section": "Section München – Çağrı",
+      "page": "Page Ä Ö Ü – İ ı ğ ç",
+      "body": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç"
+    },
+    "fixtureDefinitionFingerprint": "431fe70c1190ac160eeffbe328a96d31ffd9d953b4db48f825650897e353ad5e",
+    "appointmentDate": "2026-12-11",
+    "checks": [
+      {
+        "context": "baseline",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "en startup reload",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "de startup reload",
+        "language": "de",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "de",
+        "pass": true
+      },
+      {
+        "context": "tr startup reload",
+        "language": "tr",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "tr",
+        "pass": true
+      },
+      {
+        "context": "7A15 offline paper build",
+        "language": "tr",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "tr",
+        "pass": true
+      },
+      {
+        "context": "en browser restart",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "de browser restart",
+        "language": "de",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "de",
+        "pass": true
+      },
+      {
+        "context": "tr browser restart",
+        "language": "tr",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "tr",
+        "pass": true
+      },
+      {
+        "context": "after targeted remediation probes",
+        "language": "tr",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "tr",
+        "pass": true
+      }
+    ],
+    "baselineObservedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+    "verifications": [
+      {
+        "context": "baseline",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "en startup reload",
+        "theme": "digital-workspace",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "de startup reload",
+        "theme": "digital-workspace",
+        "language": "de",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "tr startup reload",
+        "theme": "digital-workspace",
+        "language": "tr",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "7A15 offline paper build",
+        "theme": "digital-workspace",
+        "language": "tr",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "en browser restart",
+        "theme": "digital-workspace",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "de browser restart",
+        "theme": "digital-workspace",
+        "language": "de",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "tr browser restart",
+        "theme": "digital-workspace",
+        "language": "tr",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "after targeted remediation probes",
+        "theme": "digital-workspace",
+        "language": "tr",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "offline": {},
+  "restart": {},
+  "focused": {
+    "status": "NOT_RUN",
+    "offline": {
+      "status": "PASS",
+      "shellCache": "planora-shell-6d6a46267824",
+      "contentFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+      "screenshot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/offline-notes-content.png"
+    }
+  },
+  "targeted": {
+    "status": "AUTOMATED_PASS_HUMAN_REVIEW_PENDING",
+    "cells": [
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-en-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-en-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 293.5,
+            "right": 683.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 693.5,
+            "right": 1083.5,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-en-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-de-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-de-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 293.5,
+            "right": 683.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 693.5,
+            "right": 1083.5,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-de-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-tr-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-tr-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 293.5,
+            "right": 683.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 693.5,
+            "right": 1083.5,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 293.5,
+            "right": 1083.5,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-modern-minimal-tr-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-en-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-en-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 300,
+            "right": 730,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 740,
+            "right": 1170,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-en-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-de-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-de-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 300,
+            "right": 730,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 740,
+            "right": 1170,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-de-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 39,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 177.5,
+            "right": 306,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 39,
+            "right": 306,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-tr-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-tr-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 39,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 192.5,
+            "right": 336,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 39,
+            "right": 336,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 300,
+            "right": 730,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 740,
+            "right": 1170,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 300,
+            "right": 1170,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-elegant-planner-tr-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 36,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 177.5,
+            "right": 309,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-en-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-en-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 36,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 192.5,
+            "right": 339,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Title",
+            "accessibleName": "Title",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Start date",
+            "accessibleName": "Start date",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Start time",
+            "accessibleName": "Start time",
+            "association": true,
+            "left": 823,
+            "right": 1021,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "End time",
+            "accessibleName": "End time",
+            "association": true,
+            "left": 1031,
+            "right": 1229,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "End date",
+            "accessibleName": "End date",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Time zone",
+            "accessibleName": "Time zone",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-en-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 36,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 177.5,
+            "right": 309,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-de-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-de-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 36,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 192.5,
+            "right": 339,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Titel",
+            "accessibleName": "Titel",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Startdatum",
+            "accessibleName": "Startdatum",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Startzeit",
+            "accessibleName": "Startzeit",
+            "association": true,
+            "left": 823,
+            "right": 1021,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Endzeit",
+            "accessibleName": "Endzeit",
+            "association": true,
+            "left": 1031,
+            "right": 1229,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Enddatum",
+            "accessibleName": "Enddatum",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Zeitzone",
+            "accessibleName": "Zeitzone",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-de-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "width": 360,
+        "height": 640,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 36,
+            "right": 167.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 177.5,
+            "right": 309,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 36,
+            "right": 309,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": [
+          "appointment-title",
+          "appointment-date",
+          "appointment-start",
+          "appointment-end",
+          "appointment-end-date",
+          "appointment-zone"
+        ],
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-tr-360-top.png",
+        "bottomShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-tr-360-bottom.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "width": 390,
+        "height": 844,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 36,
+            "right": 182.5,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 192.5,
+            "right": 339,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 36,
+            "right": 339,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": null,
+        "bottomShot": null,
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "width": 1280,
+        "height": 800,
+        "labels": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 823,
+            "right": 1021,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 1031,
+            "right": 1229,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "keyboardOrder": null,
+        "topShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/calendar-form-digital-workspace-tr-1280-top.png",
+        "bottomShot": null,
+        "status": "PASS"
+      }
+    ],
+    "taskTransitions": [
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-en-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-en-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-de-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-de-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-tr-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-modern-minimal-tr-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-en-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-en-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-de-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-de-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-tr-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-elegant-planner-tr-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-en-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-en-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-de-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-de-completed.png",
+        "status": "PASS"
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "activeShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-tr-active.png",
+        "completedShot": "verification/phase7a/targeted-7a1-2026-12-11T20-50-09-679Z/task-digital-workspace-tr-completed.png",
+        "status": "PASS"
+      }
+    ],
+    "startup": [
+      {
+        "language": "en",
+        "action": "fresh profile",
+        "documentLanguage": "en",
+        "status": "PASS"
+      },
+      {
+        "language": "en",
+        "action": "reload",
+        "documentLanguage": "en",
+        "status": "PASS"
+      },
+      {
+        "language": "de",
+        "action": "reload",
+        "documentLanguage": "de",
+        "status": "PASS"
+      },
+      {
+        "language": "tr",
+        "action": "reload",
+        "documentLanguage": "tr",
+        "status": "PASS"
+      },
+      {
+        "language": "en",
+        "action": "browser restart",
+        "documentLanguage": "en",
+        "previousPid": 26480,
+        "restartedPid": 22980,
+        "status": "PASS"
+      },
+      {
+        "language": "de",
+        "action": "browser restart",
+        "documentLanguage": "de",
+        "previousPid": 22980,
+        "restartedPid": 32568,
+        "status": "PASS"
+      },
+      {
+        "language": "tr",
+        "action": "browser restart",
+        "documentLanguage": "tr",
+        "previousPid": 32568,
+        "restartedPid": 33164,
+        "status": "PASS"
+      }
+    ],
+    "lastProbe": {
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "before": {
+        "fields": [
+          {
+            "id": "appointment-title",
+            "label": "Başlık",
+            "accessibleName": "Başlık",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": ""
+          },
+          {
+            "id": "appointment-date",
+            "label": "Başlangıç tarihi",
+            "accessibleName": "Başlangıç tarihi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-start",
+            "label": "Başlangıç saati",
+            "accessibleName": "Başlangıç saati",
+            "association": true,
+            "left": 823,
+            "right": 1021,
+            "inputValue": "09:00"
+          },
+          {
+            "id": "appointment-end",
+            "label": "Bitiş saati",
+            "accessibleName": "Bitiş saati",
+            "association": true,
+            "left": 1031,
+            "right": 1229,
+            "inputValue": "10:00"
+          },
+          {
+            "id": "appointment-end-date",
+            "label": "Bitiş tarihi",
+            "accessibleName": "Bitiş tarihi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "2026-12-11"
+          },
+          {
+            "id": "appointment-zone",
+            "label": "Saat dilimi",
+            "accessibleName": "Saat dilimi",
+            "association": true,
+            "left": 823,
+            "right": 1229,
+            "inputValue": "Europe/Berlin"
+          }
+        ],
+        "documentWidth": 1280,
+        "viewportWidth": 1280
+      }
+    }
+  },
+  "expanded": {
+    "status": "NOT_RUN",
+    "checks": [],
+    "measurements": [],
+    "screenshots": []
+  },
+  "cleanup": {
+    "chromeStopped": true,
+    "serverStopped": true,
+    "profileRemoved": true
+  },
+  "origin": "http://127.0.0.1:47474/",
+  "finishedAt": "2026-12-11T20:50:40.390Z"
+}

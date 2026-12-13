@@ -3,3 +3,26 @@
   outline: 2px solid #365caa;
   outline-offset: 2px;
 }
+
+[role='button']:focus-visible,
+[role='checkbox']:focus-visible,
+[role='radio']:focus-visible,
+[role='tab']:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #365caa;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [role='button'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='tab'],
+  input,
+  textarea {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}

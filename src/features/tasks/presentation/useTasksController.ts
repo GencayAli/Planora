@@ -10,6 +10,7 @@ import {
 import { createTasksApplication, type TasksDependencies } from '../application/tasks';
 import type { TaskEdit, TaskScope } from '../application/task-repository';
 import type { TaskOwner, TaskRecord } from '../domain/task-record';
+import { taskDueLabelKind } from './task-due-label';
 
 export type TaskItem = TaskRecord & {
   detail: string;
@@ -33,12 +34,13 @@ function outcome(kind: string): string {
 function project(row: TaskRecord, today: string): TaskItem {
   const dueBucket =
     row.dueLocalDate === null ? 'other' : row.dueLocalDate <= today ? 'today' : 'upcoming';
+  const dueKind = taskDueLabelKind(row, today);
   const due =
-    row.dueLocalDate === null
+    dueKind === 'none'
       ? 'No due date'
-      : row.dueLocalDate === today
+      : dueKind === 'today'
         ? 'Today'
-        : row.dueLocalDate < today
+        : dueKind === 'overdue'
           ? `Overdue · ${row.dueLocalDate}`
           : row.dueLocalDate;
   return { ...row, dueBucket, detail: `${due} · ${row.owner === 'work' ? 'Work' : 'Personal'}` };

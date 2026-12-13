@@ -3,13 +3,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DESIGN_IDS, type DesignId } from '../../features/settings/domain/design';
 import { useDesignSelection } from '../../features/settings/presentation/DesignProvider';
-import { calendarCells, dayLabel, monthName, monthTitle, monthYear, weekDays } from '../data';
+import { calendarCells, dayLabel, monthName, monthTitle, monthYear, weekDaysFor } from '../data';
 import { AppointmentEditor } from '../AppointmentEditor';
 import { AppointmentDetails, CalendarFeedback, CalendarFilters } from '../CalendarInteractions';
 import { NotesFlow, TasksFlow } from '../Phase1BViews';
 import { prototypeTokens } from '../tokens';
 import { useAppointmentFormScroll } from '../useAppointmentFormScroll';
 import { TodayAction } from '../TodayAction';
+import { LanguageChoices } from '../LanguageChoices';
+import { NavigationTab, navigationPanelId, navigationTabId } from '../NavigationTabs';
 import {
   SCREEN_IDS,
   SCREEN_LABELS,
@@ -30,9 +32,11 @@ function Header({ state }: { state: PrototypeState }) {
     <View style={styles.header}>
       <View>
         <Text style={styles.brand}>Planora</Text>
-        <Text style={styles.masthead}>THE PERSONAL PLANNER</Text>
+        <Text style={styles.masthead}>{state.t('THE PERSONAL PLANNER')}</Text>
       </View>
-      <Text style={styles.headerDate}>NOVEMBER 2026</Text>
+      <Text style={styles.headerDate}>
+        {monthTitle(0, state.language).toLocaleUpperCase(state.language)}
+      </Text>
       {!state.tablet ? <View style={styles.headerRule} /> : null}
     </View>
   );
@@ -40,34 +44,39 @@ function Header({ state }: { state: PrototypeState }) {
 
 function Nav({ state }: { state: PrototypeState }) {
   const tabs = SCREEN_IDS.map((id) => (
-    <Pressable
+    <NavigationTab
       key={id}
-      testID={`nav-${id}`}
-      accessibilityRole="tab"
-      accessibilityLabel={SCREEN_LABELS[id]}
-      accessibilityState={{ selected: state.screen === id }}
-      onPress={() => (id === 'notes' ? state.openNotes() : state.setScreen(id))}
+      id={id}
+      state={state}
       style={[
         styles.navItem,
         !state.tablet && styles.navItemPhone,
+        !state.tablet && id === 'calendar' && styles.navItemPhoneCalendar,
+        !state.tablet && id === 'notes' && styles.navItemPhoneNotes,
+        !state.tablet && id === 'tasks' && styles.navItemPhoneTask,
+        !state.tablet && id === 'settings' && styles.navItemPhoneLong,
         state.screen === id && styles.navActive,
       ]}
     >
       <Text style={[styles.navText, state.screen === id && styles.navTextActive]}>
-        {SCREEN_LABELS[id]}
+        {id === 'settings' && state.language === 'de' && !state.tablet
+          ? 'Einstel\u00ADlungen'
+          : state.t(SCREEN_LABELS[id])}
       </Text>
-    </Pressable>
+    </NavigationTab>
   ));
   return state.tablet ? (
     <View style={styles.rail}>
-      <Text style={styles.railCaption}>CONTENTS</Text>
-      {tabs}
+      <Text style={styles.railCaption}>{state.t('CONTENTS')}</Text>
+      <View accessibilityRole="tablist">{tabs}</View>
       <View style={styles.railBottom}>
-        <Text style={styles.railBottomText}>Make room for what matters.</Text>
+        <Text style={styles.railBottomText}>{state.t('Make room for what matters.')}</Text>
       </View>
     </View>
   ) : (
-    <View style={styles.navPhone}>{tabs}</View>
+    <View accessibilityRole="tablist" style={styles.navPhone}>
+      {tabs}
+    </View>
   );
 }
 
@@ -109,9 +118,14 @@ function AgendaEntry({ time, title, type }: { time: string; title: string; type:
 function Dashboard({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.page}>
-      <Text style={styles.chapter}>{state.todayWeekday.toUpperCase()} · TODAY</Text>
+      <Text style={styles.chapter}>
+        {state.todayWeekday.toLocaleUpperCase(state.language)} · {state.t('TODAY')}
+      </Text>
       <View style={[styles.dateHero, state.tablet && styles.dateHeroWide]}>
-        <Text style={styles.dateNumber}>{state.todayDay}</Text>
+        <Text style={styles.dateNumber}>
+          {state.todayDay}
+          {state.language === 'de' ? '.' : ''}
+        </Text>
         <View style={styles.dateCopy}>
           <Text style={styles.dateMonth}>{state.todayMonth}</Text>
           <Text style={styles.dateYear}>
@@ -121,15 +135,15 @@ function Dashboard({ state }: { state: PrototypeState }) {
       </View>
       <View style={styles.fineRule} />
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionLabel}>TODAY’S AGENDA</Text>
+        <Text style={styles.sectionLabel}>{state.t('TODAY’S AGENDA')}</Text>
         <TodayAction
           testID="today-calendar-link"
-          label="Calendar"
+          label={state.t('Calendar')}
           focusColor={burgundy}
           onPress={() => state.setScreen('calendar')}
           style={styles.smallAction}
         >
-          <Text style={styles.link}>Calendar ↗</Text>
+          <Text style={styles.link}>{state.t('Calendar ↗')}</Text>
         </TodayAction>
       </View>
       {state.todayError ? (
@@ -137,18 +151,18 @@ function Dashboard({ state }: { state: PrototypeState }) {
       ) : state.todayAppointments.length ? (
         state.todayAppointments.map((event) => <AgendaEntry key={event.id} {...event} />)
       ) : (
-        <Text style={styles.softText}>An open day in your planner.</Text>
+        <Text style={styles.softText}>{state.t('An open day in your planner.')}</Text>
       )}
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionLabel}>TO DO</Text>
+        <Text style={styles.sectionLabel}>{state.t('TO DO')}</Text>
         <TodayAction
           testID="today-tasks-link"
-          label="View tasks"
+          label={state.t('View tasks')}
           focusColor={burgundy}
           onPress={() => state.setScreen('tasks')}
           style={styles.smallAction}
         >
-          <Text style={styles.link}>View list ↗</Text>
+          <Text style={styles.link}>{state.t('View list ↗')}</Text>
         </TodayAction>
       </View>
       {state.todayTaskItems.slice(0, 2).map((task) => (
@@ -160,10 +174,15 @@ function Dashboard({ state }: { state: PrototypeState }) {
         onPress={() => state.setExpanded(!state.expanded)}
         style={styles.optional}
       >
-        <Text style={styles.link}>{state.expanded ? '− Hide' : '+ See'} the week ahead</Text>
+        <Text style={styles.link}>
+          {state.expanded ? '−' : '+'} {state.t(state.expanded ? 'Hide' : 'Show')}{' '}
+          {state.t('the week ahead')}
+        </Text>
       </Pressable>
       {state.expanded ? (
-        <Text style={styles.softText}>Wednesday · Project check-in at 13:00</Text>
+        <Text style={styles.softText}>
+          {state.t('Weekly overview is a preview. Open Calendar for appointments.')}
+        </Text>
       ) : null}
     </View>
   );
@@ -174,8 +193,8 @@ function Calendar({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.page}>
       <FolioHeader
-        chapter="CHAPTER 02 · CALENDAR"
-        title={monthName(state.monthOffset)}
+        chapter={state.t('CHAPTER 02 · CALENDAR')}
+        title={monthName(state.monthOffset, state.language)}
         calendarHeading
       />
       <View style={styles.monthTop}>
@@ -184,20 +203,20 @@ function Calendar({ state }: { state: PrototypeState }) {
           <Pressable
             testID="month-prev"
             accessibilityRole="button"
-            accessibilityLabel="Previous month"
+            accessibilityLabel={state.t('Previous month')}
             onPress={() => state.shiftMonth(-1)}
             style={styles.monthButton}
           >
-            <Text style={styles.link}>‹ Prev</Text>
+            <Text style={styles.link}>‹ {state.t('Prev')}</Text>
           </Pressable>
           <Pressable
             testID="month-next"
             accessibilityRole="button"
-            accessibilityLabel="Next month"
+            accessibilityLabel={state.t('Next month')}
             onPress={() => state.shiftMonth(1)}
             style={styles.monthButton}
           >
-            <Text style={styles.link}>Next ›</Text>
+            <Text style={styles.link}>{state.t('Next')} ›</Text>
           </Pressable>
           <Pressable
             testID="month-today"
@@ -205,12 +224,12 @@ function Calendar({ state }: { state: PrototypeState }) {
             onPress={state.resetMonth}
             style={styles.smallAction}
           >
-            <Text style={styles.link}>Today</Text>
+            <Text style={styles.link}>{state.t('Today')}</Text>
           </Pressable>
         </View>
       </View>
       <View testID="calendar-weekday-header" style={styles.weekRow}>
-        {weekDays.map((day) => (
+        {weekDaysFor(state.language).map((day) => (
           <Text key={day} style={styles.weekDay}>
             {day.slice(0, 1)}
           </Text>
@@ -223,7 +242,7 @@ function Calendar({ state }: { state: PrototypeState }) {
               <Pressable
                 testID={`day-${day}`}
                 accessibilityRole="button"
-                accessibilityLabel={dayLabel(day, state.monthOffset)}
+                accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
                 accessibilityState={{ selected: state.selectedDay === day }}
                 onPress={() => state.selectDate(day)}
                 style={[styles.folioDay, state.selectedDay === day && styles.folioSelected]}
@@ -248,7 +267,10 @@ function Calendar({ state }: { state: PrototypeState }) {
       </View>
       <CalendarFilters state={state} identity="planner" />
       <Text style={styles.sectionLabel}>
-        {state.selectedDay} {monthTitle(state.monthOffset).toUpperCase()} · AGENDA
+        {dayLabel(state.selectedDay, state.monthOffset, state.language).toLocaleUpperCase(
+          state.language,
+        )}{' '}
+        · {state.t('AGENDA')}
       </Text>
       <CalendarFeedback state={state} identity="planner" />
       {selected.length ? (
@@ -257,7 +279,7 @@ function Calendar({ state }: { state: PrototypeState }) {
             key={event.id}
             testID={`appointment-row-${event.id}`}
             accessibilityRole="button"
-            accessibilityLabel={`Open ${event.title}`}
+            accessibilityLabel={`${state.t('Open')}: ${event.title}`}
             onPress={() => state.openAppointmentDetails(event.id)}
             style={{ minHeight: 44 }}
           >
@@ -265,7 +287,7 @@ function Calendar({ state }: { state: PrototypeState }) {
           </Pressable>
         ))
       ) : state.calendarLoading ? null : (
-        <Text style={styles.softText}>An open day in your planner.</Text>
+        <Text style={styles.softText}>{state.t('An open day in your planner.')}</Text>
       )}
 
       <AppointmentDetails state={state} identity="planner" />
@@ -279,7 +301,9 @@ function Calendar({ state }: { state: PrototypeState }) {
           onPress={state.openAppointmentEditor}
           style={styles.smallAction}
         >
-          <Text style={styles.link}>{selected.length ? 'New appointment' : 'Add appointment'}</Text>
+          <Text style={styles.link}>
+            {selected.length ? state.t('New appointment') : state.t('Add appointment')}
+          </Text>
         </Pressable>
       )}
     </View>
@@ -321,11 +345,11 @@ function PlannerTask({
       {!compact ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Edit ${task.title}`}
+          accessibilityLabel={`${state.t('Edit')}: ${task.title}`}
           onPress={() => state.startTaskEdit(task.id)}
           style={styles.smallAction}
         >
-          <Text style={styles.link}>Edit</Text>
+          <Text style={styles.link}>{state.t('Edit')}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -336,37 +360,37 @@ function Tasks({ state }: { state: PrototypeState }) {
   return <TasksFlow state={state} identity="planner" />;
 }
 
-function Settings() {
+function Settings({ state }: { state: PrototypeState }) {
   const { design, selectDesign, error } = useDesignSelection();
   return (
     <View style={styles.page}>
-      <FolioHeader chapter="CHAPTER 05 · SETTINGS" title="Your planner" />
-      <Text style={styles.sectionLabel}>GENERAL</Text>
+      <FolioHeader chapter={state.t('CHAPTER 05 · SETTINGS')} title={state.t('Your planner')} />
+      <Text style={styles.sectionLabel}>{state.t('GENERAL')}</Text>
       <View style={styles.settingRow}>
-        <Text style={styles.settingName}>Start view</Text>
-        <Text style={styles.softText}>Today · preview only</Text>
+        <Text style={styles.settingName}>{state.t('Start view')}</Text>
+        <Text style={styles.softText}>{state.t('Today · preview only')}</Text>
       </View>
-      <Text style={styles.sectionLabel}>APPEARANCE</Text>
-      <Text style={styles.softText}>Application design</Text>
+      <Text style={styles.sectionLabel}>{state.t('APPEARANCE')}</Text>
+      <Text style={styles.softText}>{state.t('Application design')}</Text>
       {DESIGN_IDS.map((id, index) => (
         <Pressable
           key={id}
           testID={`design-${id}`}
           accessibilityRole="radio"
-          accessibilityLabel={names[id]}
+          accessibilityLabel={state.t(names[id])}
           accessibilityState={{ selected: design === id }}
           onPress={() => void selectDesign(id)}
           style={[styles.designRow, design === id && styles.designRowActive]}
         >
           <Text style={styles.designIndex}>0{index + 1}</Text>
           <View style={styles.designCopy}>
-            <Text style={styles.designTitle}>{names[id]}</Text>
+            <Text style={styles.designTitle}>{state.t(names[id])}</Text>
             <Text style={styles.softText}>
               {id === 'modern-minimal'
-                ? 'Bright and open'
+                ? state.t('Bright and open')
                 : id === 'elegant-planner'
-                  ? 'Warm and editorial'
-                  : 'Focused and structured'}
+                  ? state.t('Warm and editorial')
+                  : state.t('Focused and structured')}
             </Text>
           </View>
           <Text style={styles.designCheck}>{design === id ? '✓' : '○'}</Text>
@@ -374,23 +398,21 @@ function Settings() {
       ))}
       {error ? (
         <Text accessibilityRole="alert" style={styles.error}>
-          {error}
+          {state.t(error)}
         </Text>
       ) : null}
-      <Text style={styles.sectionLabel}>LANGUAGE</Text>
+      <Text style={styles.sectionLabel}>{state.t('LANGUAGE')}</Text>
+      <Text style={styles.settingName}>{state.t('Display language')}</Text>
+      <LanguageChoices identity="planner" />
+      <Text style={styles.sectionLabel}>{state.t('PROFILES')}</Text>
       <View style={styles.settingRow}>
-        <Text style={styles.settingName}>Display language</Text>
-        <Text style={styles.softText}>English · preview only</Text>
+        <Text style={styles.settingName}>{state.t('Profile view')}</Text>
+        <Text style={styles.softText}>{state.t('All · preview only')}</Text>
       </View>
-      <Text style={styles.sectionLabel}>PROFILES</Text>
+      <Text style={styles.sectionLabel}>{state.t('DATA & PRIVACY')}</Text>
       <View style={styles.settingRow}>
-        <Text style={styles.settingName}>Profile view</Text>
-        <Text style={styles.softText}>All · preview only</Text>
-      </View>
-      <Text style={styles.sectionLabel}>DATA & PRIVACY</Text>
-      <View style={styles.settingRow}>
-        <Text style={styles.settingName}>Data controls</Text>
-        <Text style={styles.softText}>Preview only</Text>
+        <Text style={styles.settingName}>{state.t('Data controls')}</Text>
+        <Text style={styles.softText}>{state.t('Preview only')}</Text>
       </View>
     </View>
   );
@@ -417,6 +439,9 @@ export function ElegantPlanner({ state }: { state: PrototypeState }) {
         <View style={[styles.body, state.tablet && styles.bodyWide]}>
           <Nav state={state} />
           <ScrollView
+            nativeID={navigationPanelId}
+            role="tabpanel"
+            aria-labelledby={navigationTabId(state.screen)}
             ref={scrollRef}
             onContentSizeChange={scrollToForm}
             style={styles.scroll}
@@ -470,7 +495,7 @@ const styles = StyleSheet.create({
     borderColor: '#D9CEBC',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
   },
   navItem: {
     minHeight: prototypeTokens.control.minimumTarget,
@@ -479,9 +504,19 @@ const styles = StyleSheet.create({
     borderBottomWidth: 2,
     borderColor: 'transparent',
   },
-  navItemPhone: { width: '20%', alignItems: 'center', paddingHorizontal: 4 },
+  navItemPhone: {
+    flexBasis: 52,
+    flexGrow: 1,
+    minWidth: 52,
+    alignItems: 'center',
+    paddingHorizontal: 4,
+  },
+  navItemPhoneCalendar: { flexBasis: 68, minWidth: 68 },
+  navItemPhoneNotes: { flexBasis: 62, minWidth: 62 },
+  navItemPhoneTask: { flexBasis: 76, minWidth: 76 },
+  navItemPhoneLong: { flexBasis: 90, minWidth: 90 },
   navActive: { borderColor: burgundy },
-  navText: { color: muted, fontSize: 13 },
+  navText: { color: muted, fontSize: 13, maxWidth: '100%', textAlign: 'center', flexShrink: 1 },
   navTextActive: { color: ink, fontWeight: '700' },
   chapter: { color: burgundy, fontSize: 10, fontWeight: '800', letterSpacing: 1.8 },
   title: { fontFamily: 'Georgia', color: ink, fontSize: 35, lineHeight: 43, marginTop: 10 },
@@ -500,7 +535,7 @@ const styles = StyleSheet.create({
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   link: { color: burgundy, fontSize: 13, fontWeight: '700' },
   smallAction: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 5 },
-  monthActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  monthActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   monthButton: { minWidth: 54, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   dateHero: { flexDirection: 'row', alignItems: 'flex-end', gap: 16, marginTop: 8 },
   dateHeroWide: { marginTop: 24 },
@@ -529,6 +564,8 @@ const styles = StyleSheet.create({
   optional: { paddingVertical: 18 },
   monthTop: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 10,
@@ -680,6 +717,8 @@ const styles = StyleSheet.create({
   designCheck: { color: burgundy, fontSize: 19, marginRight: 12 },
   settingRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
     borderBottomWidth: 1,
     borderColor: line,

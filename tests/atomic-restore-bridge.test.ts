@@ -7,7 +7,10 @@ import {
 } from '../src/storage/backup-admission';
 import { SqliteAppointmentRepository } from '../src/features/calendar/infrastructure/sqlite-appointment-repository';
 import { SqliteNotesRepository } from '../src/features/notes/infrastructure/sqlite-notes-repository';
-import { createNotesDraftCoordinator } from '../src/features/notes/application/notes-draft-coordinator';
+import {
+  createNotesDraftCoordinator,
+  StaleNotesOperationError,
+} from '../src/features/notes/application/notes-draft-coordinator';
 import { createDesignPreferences } from '../src/features/settings/application/design-preferences';
 import { SqliteTaskRepository } from '../src/features/tasks/infrastructure/sqlite-task-repository';
 import { createBackupConsistencyCoordinator } from '../src/storage/backup-consistency';
@@ -107,6 +110,7 @@ async function setup(
   checkpoint?: (point: string) => Promise<void>,
   integrated = false,
   seedNotes = false,
+  storageCheckpoint?: (point: 'settingsPersisted' | 'recoveryReadback') => Promise<void>,
 ) {
   const database = new DatabaseSync(':memory:');
   database.exec('PRAGMA foreign_keys = ON');
@@ -129,6 +133,7 @@ async function setup(
   let flushAction: () => Promise<void> = async () => undefined;
   let invalidateNotes: () => void = () => undefined;
   let now = 100;
+  let lastCheckpoint: string | null = null;
   const listeners = new Set<() => void>();
   const owner = {
     isOwned: () => owned,
@@ -210,9 +215,13 @@ async function setup(
       owner,
       runFeature: (operation) => coordinator.run(operation as never),
       withExclusiveFeature: (operation) => coordinator.run(operation as never),
-      readSettings: async () => setting,
+      readSettings: async () => {
+        if (lastCheckpoint === 'duringFinalization') await storageCheckpoint?.('recoveryReadback');
+        return setting;
+      },
       writeSettings: async (state) => {
         setting = state.value;
+        if (lastCheckpoint === 'afterPrepared') await storageCheckpoint?.('settingsPersisted');
       },
       artifact: { preserveAndReadBack: async (bytes) => bytes.slice() },
       hideApplication: async () => {
@@ -223,7 +232,10 @@ async function setup(
       },
       newOperationId: () => '00000000-0000-4000-8000-000000000099',
       now: () => now,
-      checkpoint,
+      checkpoint: async (point) => {
+        lastCheckpoint = point;
+        await checkpoint?.(point);
+      },
     },
   });
   const session = await bridge.prepare(handoff, protection, targetFile);
@@ -313,21 +325,40 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
   it('rejects actual Calendar, Notes, Tasks, and Settings mutations at every engine checkpoint', async () => {
     let operations: [string, () => Promise<unknown>][] = [];
     const seen: string[] = [];
+    const storageSeen: string[] = [];
+    const invalidationChecks: Promise<void>[] = [];
     const flush = deferred();
     const flushFinished = deferred();
     const settings = deferred();
     const settingsStarted = deferred();
     let selectDesign!: ReturnType<typeof createDesignPreferences>['select'];
     let h!: Awaited<ReturnType<typeof setup>>;
-    h = await setup(async (point) => {
-      seen.push(point);
+    const assertStale = async () => {
       for (const [, operation] of operations)
         await expect(Promise.resolve().then(operation)).rejects.toThrow(StaleOperationError);
       await expect(selectDesign('modern-minimal')).rejects.toThrow(StaleOperationError);
       await expect(h.admission.runSettingsWrite(async () => undefined)).rejects.toThrow();
-      if (point === 'beforePrepared') expect(h.session.record().validity).toBe('confirmed');
-      if (point === 'afterPrepared') expect(h.session.record().validity).toBe('consumed');
-    }, true);
+    };
+    h = await setup(
+      async (point) => {
+        seen.push(point);
+        await assertStale();
+        if (point === 'beforePrepared') expect(h.session.record().validity).toBe('confirmed');
+        if (
+          point === 'afterConsumption' ||
+          point === 'afterFinalValidation' ||
+          point === 'afterPrepared'
+        )
+          expect(h.session.record().validity).toBe('consumed');
+      },
+      true,
+      false,
+      async (point) => {
+        storageSeen.push(point);
+        expect(h.maintenance!.getSnapshot().phase).toBe('executing');
+        await assertStale();
+      },
+    );
     try {
       h.setFlushAction(async () => {
         await flush.promise;
@@ -449,6 +480,16 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
         ['Tasks complete', () => tasks.complete(change)],
         ['Tasks delete', () => tasks.markDeleted(change)],
       ];
+      const unsubscribeInvalidation = h.maintenance!.subscribe(() => {
+        if (h.maintenance!.getSnapshot().phase !== 'remounting') return;
+        expect(h.maintenance!.epoch.getGeneration()).toBe(1);
+        const checks = operations.map(([, operation]) =>
+          expect(Promise.resolve().then(operation)).rejects.toThrow(StaleOperationError),
+        );
+        checks.push(expect(selectDesign('modern-minimal')).rejects.toThrow(StaleOperationError));
+        checks.push(expect(h.admission.runSettingsWrite(async () => undefined)).rejects.toThrow());
+        invalidationChecks.push(Promise.all(checks).then(() => undefined));
+      });
       expect(await runner.run(async () => 1)).toBe(1); // Normal admission before entry.
       await h.accept();
       const priorSettings = h.admission.runSettingsWrite(async () => {
@@ -479,8 +520,12 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
       settings.resolve();
       await priorSettings;
       await execution;
+      await Promise.all(invalidationChecks);
+      unsubscribeInvalidation();
       expect(seen).toEqual([
         'beforePrepared',
+        'afterConsumption',
+        'afterFinalValidation',
         'afterPrepared',
         'afterSettings',
         'duringReplacement',
@@ -490,6 +535,8 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
         'duringFinalization',
         'afterFinalized',
       ]);
+      expect(storageSeen).toEqual(['settingsPersisted', 'recoveryReadback']);
+      expect(invalidationChecks).toHaveLength(1);
       expect(operations).toHaveLength(20);
       for (const [, operation] of operations)
         await expect(Promise.resolve().then(operation)).rejects.toThrow(StaleOperationError);
@@ -503,6 +550,10 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
           h.maintenance!.epoch.lease(),
         ).run(async () => 2),
       ).toBe(2);
+      expect(h.maintenance!.getSnapshot()).toEqual({ phase: 'normal', generation: 1 });
+      expect(h.setting).toBe('digital-workspace');
+      const final = await h.coordinator.run((db) => readBackupSnapshot(db));
+      expect(await digestBackupRows(final.rows)).toBe(await digestBackupRows(targetRows));
     } finally {
       h.close();
     }
@@ -532,6 +583,63 @@ describe('atomic restore bridge with production admission and FIFO primitives', 
       });
       expect(points).toContain('afterPrepared');
       expect(points).toContain('afterFinalized');
+    } finally {
+      h.close();
+    }
+  });
+
+  it('blocks root Notes draft edits and autosave writes across authorization and recovery transitions', async () => {
+    const observed: string[] = [];
+    let draft!: Awaited<ReturnType<typeof attachRealRootDraft>>['draft'];
+    let handle!: Awaited<ReturnType<typeof attachRealRootDraft>>['handle'];
+    const h = await setup(
+      async (point) => {
+        observed.push(point);
+        expect(draft.edit('Stale edit', handle)).toBe(false);
+        expect(await draft.flush()).toBe(true);
+        expect(draft.getSnapshot().text).toBe('Before');
+      },
+      true,
+      true,
+      async (point) => {
+        observed.push(point);
+        expect(draft.edit('Stale edit', handle)).toBe(false);
+        expect(await draft.flush()).toBe(true);
+      },
+    );
+    try {
+      ({ draft, handle } = await attachRealRootDraft(h));
+      expect(draft.edit('Before', handle)).toBe(true);
+      await h.accept();
+      let invalidated = false;
+      const unsubscribeInvalidation = h.maintenance!.subscribe(() => {
+        if (h.maintenance!.getSnapshot().phase !== 'remounting') return;
+        expect(() => draft.edit('After invalidation', handle)).toThrow(StaleNotesOperationError);
+        invalidated = true;
+      });
+      const quiescing = new Promise<void>((resolve) => {
+        const unsubscribe = h.maintenance!.subscribe(() => {
+          if (h.maintenance!.getSnapshot().phase !== 'quiescing') return;
+          unsubscribe();
+          expect(draft.edit('Stale edit', handle)).toBe(false);
+          resolve();
+        });
+      });
+      const execution = h.session.execute();
+      await quiescing;
+      expect((await execution).phase).toBe('FINALIZED');
+      expect(observed).toContain('afterConsumption');
+      expect(observed).toContain('afterFinalValidation');
+      expect(observed).toContain('duringFinalization');
+      expect(observed).toContain('settingsPersisted');
+      expect(observed).toContain('recoveryReadback');
+      expect(invalidated).toBe(true);
+      unsubscribeInvalidation();
+      expect(() => draft.edit('After invalidation', handle)).toThrow(StaleNotesOperationError);
+      const final = await h.coordinator.run((db) => readBackupSnapshot(db));
+      expect(await digestBackupRows(final.rows)).toBe(await digestBackupRows(targetRows));
+      expect(h.setting).toBe('digital-workspace');
+      expect(h.maintenance!.getSnapshot()).toEqual({ phase: 'normal', generation: 1 });
     } finally {
       h.close();
     }

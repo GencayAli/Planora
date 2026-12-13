@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { PrototypeState } from './types';
+import { displayIsoDate } from './data';
 
 type Identity = 'modern' | 'planner' | 'workspace';
 const palette = {
@@ -18,7 +19,7 @@ export function CalendarFilters({
 }) {
   const colors = palette[identity];
   return (
-    <View style={styles.filters} accessibilityLabel="Calendar profile filter">
+    <View style={styles.filters} accessibilityLabel={state.t('Calendar profile filter')}>
       {(['all', 'work', 'personal'] as const).map((profile) => (
         <Pressable
           key={profile}
@@ -33,7 +34,11 @@ export function CalendarFilters({
           ]}
         >
           <Text style={{ color: colors.ink }}>
-            {profile === 'all' ? 'All' : profile === 'work' ? 'Work' : 'Personal'}
+            {profile === 'all'
+              ? state.t('All')
+              : profile === 'work'
+                ? state.t('Work')
+                : state.t('Personal')}
           </Text>
         </Pressable>
       ))}
@@ -53,7 +58,7 @@ export function CalendarFeedback({
     <>
       {state.calendarLoading ? (
         <Text testID="calendar-loading" style={{ color: colors.muted }}>
-          Loading appointments…
+          {state.t('Loading appointments…')}
         </Text>
       ) : null}
       {state.calendarLoadError ? (
@@ -96,11 +101,11 @@ export function AppointmentDetails({
     >
       <Text style={[styles.heading, { color: colors.ink }]}>{record.title}</Text>
       <Text style={{ color: colors.muted }}>
-        {record.profileKey === 'work' ? 'Work' : 'Personal'} · {record.timeZoneId}
+        {record.profileKey === 'work' ? state.t('Work') : state.t('Personal')} · {record.timeZoneId}
       </Text>
       <Text style={{ color: colors.ink }}>
-        {record.start.localDate} {record.start.localTime} – {record.end.localDate}{' '}
-        {record.end.localTime}
+        {displayIsoDate(record.start.localDate, state.language)} {record.start.localTime} –{' '}
+        {displayIsoDate(record.end.localDate, state.language)} {record.end.localTime}
       </Text>
       {record.description ? <Text style={{ color: colors.ink }}>{record.description}</Text> : null}
       <View style={styles.actions}>
@@ -110,7 +115,7 @@ export function AppointmentDetails({
           onPress={state.editAppointment}
           style={styles.action}
         >
-          <Text style={{ color: colors.ink }}>Edit</Text>
+          <Text style={{ color: colors.ink }}>{state.t('Edit')}</Text>
         </Pressable>
         <Pressable
           testID="appointment-detail-reload"
@@ -118,7 +123,7 @@ export function AppointmentDetails({
           onPress={state.reloadAppointmentDetails}
           style={styles.action}
         >
-          <Text style={{ color: colors.muted }}>Reload</Text>
+          <Text style={{ color: colors.muted }}>{state.t('Reload')}</Text>
         </Pressable>
         <Pressable
           testID="appointment-detail-delete"
@@ -126,7 +131,9 @@ export function AppointmentDetails({
           onPress={state.deleteAppointment}
           style={styles.action}
         >
-          <Text style={styles.error}>{state.deleteArmed ? 'Confirm delete' : 'Delete'}</Text>
+          <Text style={styles.error}>
+            {state.deleteArmed ? state.t('Confirm delete') : state.t('Delete')}
+          </Text>
         </Pressable>
         {state.deleteArmed ? (
           <Pressable
@@ -135,7 +142,7 @@ export function AppointmentDetails({
             onPress={() => state.setDeleteArmed(false)}
             style={styles.action}
           >
-            <Text style={{ color: colors.muted }}>Keep</Text>
+            <Text style={{ color: colors.muted }}>{state.t('Keep')}</Text>
           </Pressable>
         ) : null}
       </View>

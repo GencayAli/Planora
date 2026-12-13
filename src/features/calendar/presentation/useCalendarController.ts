@@ -97,6 +97,7 @@ export function useCalendarController(
   design: string,
   profileFilter: ProfileKey | 'all',
   setProfileFilter: Dispatch<SetStateAction<ProfileKey | 'all'>>,
+  locale = 'en-US',
 ) {
   const [monthOffset, setMonthOffset] = useState(0);
   const [selectedDay, setSelectedDay] = useState(() => {
@@ -211,15 +212,15 @@ export function useCalendarController(
   try {
     const today = deps.view.todayLocalDate();
     const date = new Date(`${today}T00:00:00Z`);
-    todayLabel = new Intl.DateTimeFormat('en-US', {
+    todayLabel = new Intl.DateTimeFormat(locale, {
       timeZone: 'UTC',
       day: 'numeric',
       month: 'long',
     }).format(date);
     todayDay = String(date.getUTCDate());
-    todayMonth = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'long' }).format(date);
+    todayMonth = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', month: 'long' }).format(date);
     todayYear = String(date.getUTCFullYear());
-    todayWeekday = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' }).format(
+    todayWeekday = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'long' }).format(
       date,
     );
   } catch {

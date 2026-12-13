@@ -51,8 +51,6 @@ export function createLiveMaintenanceController(deps: {
       if (phase !== 'normal') throw new Error('Maintenance already active');
       if (signal?.aborted) throw new Error('Maintenance cancelled');
       assertOwner();
-      epoch.close();
-      setPhase('quiescing');
       let hold: ReturnType<Admission['begin']> | undefined;
       let exclusive = false;
       let ownerLost = false;
@@ -78,6 +76,8 @@ export function createLiveMaintenanceController(deps: {
       };
       try {
         hold = deps.admission.begin();
+        epoch.close();
+        setPhase('quiescing');
         const results = await whileOwned(
           Promise.allSettled(hold.participants.map((participant) => participant.flushAndVerify())),
         );

@@ -1,0 +1,2073 @@
+{
+  "phase": "7A-1 delegated objective acceptance",
+  "startedAt": "2026-12-11T20:43:00.532Z",
+  "status": "AUTOMATED PASS",
+  "failingStage": null,
+  "chrome": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "fileVersion": "158.0.8127.108",
+    "cdpVersion": "Chrome/158.0.8127.108",
+    "launchArgs": [
+      "--headless=new",
+      "--enable-automation",
+      "--remote-debugging-port=0",
+      "--user-data-dir=<DISPOSABLE_PROFILE>",
+      "--no-first-run",
+      "about:blank"
+    ],
+    "profilePath": "<system-temp>/planora-phase7a14-eYeIJp",
+    "rootPid": 27136,
+    "exitCode": null,
+    "exitSignal": "SIGTERM",
+    "exitAt": 33564,
+    "stderr": "[27136:25240:1211/214304.170:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[27136:25240:1211/214304.170:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:53416/devtools/browser/67f3eebc-189e-4d19-b216-dbe7fa744eeb\r\n",
+    "stdout": ""
+  },
+  "cdp": {
+    "port": 53416,
+    "endpoint": "/devtools/browser/67f3eebc-189e-4d19-b216-dbe7fa744eeb",
+    "connected": true,
+    "disconnections": [
+      { "connection": "page", "reason": "1000 ", "atMs": 33474 },
+      { "connection": "browser", "reason": "1000 ", "atMs": 33475 }
+    ],
+    "owned": true
+  },
+  "stages": [
+    {
+      "stage": "A.chrome-process",
+      "atMs": 2979,
+      "pid": 27136,
+      "version": "158.0.8127.108"
+    },
+    {
+      "stage": "B.cdp-endpoint",
+      "atMs": 4078,
+      "port": 53416,
+      "endpointFromProfile": true
+    },
+    {
+      "stage": "C.cdp-connect",
+      "atMs": 4211,
+      "product": "Chrome/158.0.8127.108",
+      "profileVerified": true
+    },
+    { "stage": "D.blank-navigation", "atMs": 4432, "url": "about:blank" },
+    {
+      "stage": "E.local-origin",
+      "atMs": 4815,
+      "url": "http://127.0.0.1:47474/",
+      "status": 200,
+      "buildIdentity": "planora-shell-6d6a46267824"
+    },
+    {
+      "stage": "F.planora-navigation",
+      "atMs": 5459,
+      "url": "http://127.0.0.1:47474/"
+    },
+    { "stage": "G.app-initialization", "atMs": 7169, "ready": true },
+    {
+      "stage": "synthetic-baseline",
+      "atMs": 10039,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    },
+    {
+      "stage": "expanded-acceptance",
+      "atMs": 33376,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    }
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "console": [],
+    "loading": [],
+    "crashes": []
+  },
+  "buildIdentity": "planora-shell-6d6a46267824",
+  "plan": {},
+  "cells": [],
+  "defects": [],
+  "stageResults": [],
+  "assertionTotals": { "passed": 0, "failed": 0, "unverified": 0 },
+  "navigationSmoke": { "status": "NOT_RUN", "checks": [], "failures": [] },
+  "favicon": {},
+  "documentLanguage": { "checks": [] },
+  "content": {
+    "fixture": {
+      "appointment": "Calendar Grüße – Çağrı",
+      "task": "Task Straße – İpek",
+      "notebook": "Notebook Grüße – Şule",
+      "section": "Section München – Çağrı",
+      "page": "Page Ä Ö Ü – İ ı ğ ç",
+      "body": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç"
+    },
+    "fixtureDefinitionFingerprint": "431fe70c1190ac160eeffbe328a96d31ffd9d953b4db48f825650897e353ad5e",
+    "appointmentDate": "2026-12-11",
+    "checks": [
+      {
+        "context": "baseline",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "after expanded objective acceptance",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      }
+    ],
+    "baselineObservedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+    "verifications": [
+      {
+        "context": "baseline",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "after expanded objective acceptance",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "offline": {},
+  "restart": {},
+  "focused": { "status": "NOT_RUN" },
+  "targeted": {
+    "status": "NOT_RUN",
+    "cells": [],
+    "taskTransitions": [],
+    "startup": [
+      {
+        "language": "en",
+        "action": "fresh profile",
+        "documentLanguage": "en",
+        "status": "PASS"
+      }
+    ]
+  },
+  "expanded": {
+    "status": "AUTOMATED PASS",
+    "checks": [
+      {
+        "name": "calendar create",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "appointmentId": "appointment-row-b3557939-d4f4-4046-8688-995f7359955d"
+        }
+      },
+      {
+        "name": "calendar edit and reload persistence",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "appointmentId": "appointment-row-b3557939-d4f4-4046-8688-995f7359955d"
+        }
+      },
+      {
+        "name": "calendar edited time",
+        "status": "AUTOMATED PASS",
+        "actual": "Acceptance calendar edited\nWork · Europe/Berlin\nDecember 11, 2026 16:00 – December 11, 2026 16:30\nEdit\nReload\nDelete"
+      },
+      {
+        "name": "calendar delete",
+        "status": "AUTOMATED PASS",
+        "actual": { "extraRemoved": true }
+      },
+      {
+        "name": "task create",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "taskRowId": "edit-task-b309ee5e-677d-4e37-8b16-30f14ce0fdcd"
+        }
+      },
+      {
+        "name": "task edit and reload persistence",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "taskRowId": "edit-task-b309ee5e-677d-4e37-8b16-30f14ce0fdcd"
+        }
+      },
+      {
+        "name": "task complete and reopen",
+        "status": "AUTOMATED PASS",
+        "actual": { "taskId": "b309ee5e-677d-4e37-8b16-30f14ce0fdcd" }
+      },
+      {
+        "name": "task delete",
+        "status": "AUTOMATED PASS",
+        "actual": { "extraRemoved": true }
+      },
+      {
+        "name": "task filter work",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "selected": null,
+          "checked": "true",
+          "html": "<div aria-checked=\"true\" aria-label=\"Work\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-wgabs5 r-1777fci r-peo1c r-1ps3wis r-is05cd\" id=\"task-filter-work\" data-testid=\"task-filter-work\" style=\"border-bottom-color: rgb(45, 98, 66);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(45, 98, 66);\">Work</div></div>",
+          "fixture": true
+        }
+      },
+      {
+        "name": "task filter personal",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "selected": null,
+          "checked": "true",
+          "html": "<div aria-checked=\"true\" aria-label=\"Personal\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-wgabs5 r-1777fci r-peo1c r-1ps3wis r-is05cd\" id=\"task-filter-personal\" data-testid=\"task-filter-personal\" style=\"border-bottom-color: rgb(45, 98, 66);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(45, 98, 66);\">Personal</div></div>",
+          "fixture": false
+        }
+      },
+      {
+        "name": "task filter all",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "selected": null,
+          "checked": "true",
+          "html": "<div aria-checked=\"true\" aria-label=\"All\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-wgabs5 r-1777fci r-peo1c r-1ps3wis r-is05cd\" id=\"task-filter-all\" data-testid=\"task-filter-all\" style=\"border-bottom-color: rgb(45, 98, 66);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(45, 98, 66);\">All</div></div>",
+          "fixture": true
+        }
+      },
+      {
+        "name": "task status active",
+        "status": "AUTOMATED PASS",
+        "actual": { "visible": true }
+      },
+      {
+        "name": "task status completed",
+        "status": "AUTOMATED PASS",
+        "actual": { "visible": false }
+      },
+      {
+        "name": "task status all",
+        "status": "AUTOMATED PASS",
+        "actual": { "visible": true }
+      },
+      {
+        "name": "task radio groups and checked state",
+        "status": "AUTOMATED PASS",
+        "actual": [
+          {
+            "label": "Task profile filter",
+            "radios": [
+              {
+                "id": "task-filter-all",
+                "checked": "true",
+                "tabIndex": 0,
+                "border": "rgb(45, 98, 66)",
+                "height": 44
+              },
+              {
+                "id": "task-filter-work",
+                "checked": "false",
+                "tabIndex": -1,
+                "border": "rgba(0, 0, 0, 0)",
+                "height": 44
+              },
+              {
+                "id": "task-filter-personal",
+                "checked": "false",
+                "tabIndex": -1,
+                "border": "rgba(0, 0, 0, 0)",
+                "height": 44
+              }
+            ]
+          },
+          {
+            "label": "Task status filter",
+            "radios": [
+              {
+                "id": "task-status-active",
+                "checked": "false",
+                "tabIndex": -1,
+                "border": "rgba(0, 0, 0, 0)",
+                "height": 44
+              },
+              {
+                "id": "task-status-completed",
+                "checked": "false",
+                "tabIndex": -1,
+                "border": "rgba(0, 0, 0, 0)",
+                "height": 44
+              },
+              {
+                "id": "task-status-all",
+                "checked": "true",
+                "tabIndex": 0,
+                "border": "rgb(45, 98, 66)",
+                "height": 44
+              }
+            ]
+          },
+          {
+            "label": "Task owner",
+            "radios": [
+              {
+                "id": "task-create-owner-work",
+                "checked": "true",
+                "tabIndex": 0,
+                "border": "rgb(45, 98, 66)",
+                "height": 44
+              },
+              {
+                "id": "task-create-owner-personal",
+                "checked": "false",
+                "tabIndex": -1,
+                "border": "rgba(0, 0, 0, 0)",
+                "height": 44
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "task filter arrow-key selection",
+        "status": "AUTOMATED PASS",
+        "actual": { "focused": "task-filter-work", "checked": "true" }
+      },
+      {
+        "name": "note autosave and reload persistence",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "persistedNote": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç | Autosave acceptance"
+        }
+      },
+      {
+        "name": "offline note save and reload",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "observed": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç | Offline acceptance"
+        }
+      },
+      {
+        "name": "Today expand modern-minimal/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "Show later this week+", "taskVisible": true },
+          "after": { "text": "Hide later this week−" }
+        }
+      },
+      {
+        "name": "Settings modern-minimal/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "en",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"English\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-en\" style=\"border-color: rgb(214, 228, 216); background-color: rgb(228, 242, 232);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(36, 67, 50); font-weight: 700;\">English</div></div>",
+          "themeHtml": "<div aria-label=\"Modern Minimal\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1q9bdsx r-rs99b7 r-18u37iz r-19qsa7v r-kq9wsh r-1naav1z r-of1khk\" data-testid=\"design-modern-minimal\"><div class=\"css-g5y9jx r-1dzdj1l r-ur6pnr r-1mhb1uw\" style=\"background-color: rgb(216, 238, 226);\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-1qyi1j9 r-a023e6 r-b88u0q\">Modern Minimal</div><div dir=\"auto\" class=\"css-146c3p1 r-14zgxmh r-n6v787 r-hjklzo\">Open and uncluttered</div></div><div dir=\"auto\" class=\"css-146c3p1 r-114q4n3 r-1i10wst r-b88u0q\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree modern-minimal/en",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection modern-minimal/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand modern-minimal/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": {
+            "text": "Weitere Termine dieser Woche ausblenden−",
+            "taskVisible": true
+          },
+          "after": { "text": "Weitere Termine dieser Woche anzeigen+" }
+        }
+      },
+      {
+        "name": "Settings modern-minimal/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "de",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Deutsch\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-de\" style=\"border-color: rgb(214, 228, 216); background-color: rgb(228, 242, 232);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(36, 67, 50); font-weight: 700;\">Deutsch</div></div>",
+          "themeHtml": "<div aria-label=\"Modern Minimal\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1q9bdsx r-rs99b7 r-18u37iz r-19qsa7v r-kq9wsh r-1naav1z r-of1khk\" data-testid=\"design-modern-minimal\"><div class=\"css-g5y9jx r-1dzdj1l r-ur6pnr r-1mhb1uw\" style=\"background-color: rgb(216, 238, 226);\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-1qyi1j9 r-a023e6 r-b88u0q\">Modern Minimal</div><div dir=\"auto\" class=\"css-146c3p1 r-14zgxmh r-n6v787 r-hjklzo\">Klar und übersichtlich</div></div><div dir=\"auto\" class=\"css-146c3p1 r-114q4n3 r-1i10wst r-b88u0q\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree modern-minimal/de",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection modern-minimal/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand modern-minimal/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": {
+            "text": "Bu haftanın kalan günlerini göster+",
+            "taskVisible": true
+          },
+          "after": { "text": "Bu haftanın kalan günlerini gizle−" }
+        }
+      },
+      {
+        "name": "Settings modern-minimal/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "tr",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Türkçe\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-tr\" style=\"border-color: rgb(214, 228, 216); background-color: rgb(228, 242, 232);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(36, 67, 50); font-weight: 700;\">Türkçe</div></div>",
+          "themeHtml": "<div aria-label=\"Modern Minimal\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1q9bdsx r-rs99b7 r-18u37iz r-19qsa7v r-kq9wsh r-1naav1z r-of1khk\" data-testid=\"design-modern-minimal\"><div class=\"css-g5y9jx r-1dzdj1l r-ur6pnr r-1mhb1uw\" style=\"background-color: rgb(216, 238, 226);\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-1qyi1j9 r-a023e6 r-b88u0q\">Modern Minimal</div><div dir=\"auto\" class=\"css-146c3p1 r-14zgxmh r-n6v787 r-hjklzo\">Ferah ve sade</div></div><div dir=\"auto\" class=\"css-146c3p1 r-114q4n3 r-1i10wst r-b88u0q\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree modern-minimal/tr",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection modern-minimal/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups modern-minimal/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection modern-minimal/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand elegant-planner/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "− Hide the week ahead", "taskVisible": true },
+          "after": { "text": "+ Show the week ahead" }
+        }
+      },
+      {
+        "name": "Settings elegant-planner/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "en",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"English\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-en\" style=\"border-color: rgb(223, 209, 189); background-color: rgb(244, 235, 221);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(88, 68, 49); font-weight: 700;\">English</div></div>",
+          "themeHtml": "<div aria-label=\"Elegant Planner\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-4gzd8h r-18u37iz r-1i71y14 r-qu4leh r-pd7ld2\" data-testid=\"design-elegant-planner\"><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1up2qyf r-ubezar r-1jkjb r-199wky7\">02</div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-hy4zzo r-1up2qyf r-1i10wst\">Elegant Planner</div><div dir=\"auto\" class=\"css-146c3p1 r-jdatcn r-n6v787 r-rjixqe\">Warm and editorial</div></div><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1b6yd1w r-1a11zyx\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree elegant-planner/en",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection elegant-planner/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand elegant-planner/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": {
+            "text": "+ Anzeigen die kommende Woche",
+            "taskVisible": true
+          },
+          "after": { "text": "− Ausblenden die kommende Woche" }
+        }
+      },
+      {
+        "name": "Settings elegant-planner/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "de",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Deutsch\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-de\" style=\"border-color: rgb(223, 209, 189); background-color: rgb(244, 235, 221);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(88, 68, 49); font-weight: 700;\">Deutsch</div></div>",
+          "themeHtml": "<div aria-label=\"Elegant Planner\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-4gzd8h r-18u37iz r-1i71y14 r-qu4leh r-pd7ld2\" data-testid=\"design-elegant-planner\"><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1up2qyf r-ubezar r-1jkjb r-199wky7\">02</div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-hy4zzo r-1up2qyf r-1i10wst\">Elegant Planner</div><div dir=\"auto\" class=\"css-146c3p1 r-jdatcn r-n6v787 r-rjixqe\">Warm und redaktionell</div></div><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1b6yd1w r-1a11zyx\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree elegant-planner/de",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection elegant-planner/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand elegant-planner/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "− Gizle önümüzdeki hafta", "taskVisible": true },
+          "after": { "text": "+ Göster önümüzdeki hafta" }
+        }
+      },
+      {
+        "name": "Settings elegant-planner/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "tr",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Türkçe\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-tr\" style=\"border-color: rgb(223, 209, 189); background-color: rgb(244, 235, 221);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(88, 68, 49); font-weight: 700;\">Türkçe</div></div>",
+          "themeHtml": "<div aria-label=\"Elegant Planner\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-4gzd8h r-18u37iz r-1i71y14 r-qu4leh r-pd7ld2\" data-testid=\"design-elegant-planner\"><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1up2qyf r-ubezar r-1jkjb r-199wky7\">02</div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-hy4zzo r-1up2qyf r-1i10wst\">Elegant Planner</div><div dir=\"auto\" class=\"css-146c3p1 r-jdatcn r-n6v787 r-rjixqe\">Sıcak ve özenli</div></div><div dir=\"auto\" class=\"css-146c3p1 r-1xe3ypf r-1b6yd1w r-1a11zyx\">✓</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree elegant-planner/tr",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection elegant-planner/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups elegant-planner/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection elegant-planner/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand digital-workspace/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "▸ Notes in progress", "taskVisible": true },
+          "after": { "text": "▾ Notes in progress" }
+        }
+      },
+      {
+        "name": "Settings digital-workspace/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "en",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"English\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-en\" style=\"border-color: rgb(216, 225, 237); background-color: rgb(232, 240, 249);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(35, 59, 85); font-weight: 700;\">English</div></div>",
+          "themeHtml": "<div aria-label=\"Digital Workspace\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-kxmyvi r-18u37iz r-1ssbvtb r-1el8sus r-ubg91z r-wn1eqr\" data-testid=\"design-digital-workspace\"><div class=\"css-g5y9jx r-1dedoh8 r-1hjwoze r-12ym1je r-q5u4c5 r-pzpyvt\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-7kq3ky r-1b43r93 r-b88u0q\">Digital Workspace</div><div dir=\"auto\" class=\"css-146c3p1 r-1k4huoj r-1enofrn r-14gqq1x\">Compact and focused</div></div><div dir=\"auto\" class=\"css-146c3p1 r-16hn5qv r-adyw6z\">›</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/en/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree digital-workspace/en",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection digital-workspace/en",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Task profile filter",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Task status filter",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/en/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand digital-workspace/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "▾ Notizen in Arbeit", "taskVisible": true },
+          "after": { "text": "▸ Notizen in Arbeit" }
+        }
+      },
+      {
+        "name": "Settings digital-workspace/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "de",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Deutsch\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-de\" style=\"border-color: rgb(216, 225, 237); background-color: rgb(232, 240, 249);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(35, 59, 85); font-weight: 700;\">Deutsch</div></div>",
+          "themeHtml": "<div aria-label=\"Digital Workspace\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-kxmyvi r-18u37iz r-1ssbvtb r-1el8sus r-ubg91z r-wn1eqr\" data-testid=\"design-digital-workspace\"><div class=\"css-g5y9jx r-1dedoh8 r-1hjwoze r-12ym1je r-q5u4c5 r-pzpyvt\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-7kq3ky r-1b43r93 r-b88u0q\">Digital Workspace</div><div dir=\"auto\" class=\"css-146c3p1 r-1k4huoj r-1enofrn r-14gqq1x\">Kompakt und fokussiert</div></div><div dir=\"auto\" class=\"css-146c3p1 r-16hn5qv r-adyw6z\">›</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/de/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree digital-workspace/de",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection digital-workspace/de",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Aufgaben nach Profil filtern",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Aufgaben nach Status filtern",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/de/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Today expand digital-workspace/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "before": { "text": "▸ Devam eden notlar", "taskVisible": true },
+          "after": { "text": "▾ Devam eden notlar" }
+        }
+      },
+      {
+        "name": "Settings digital-workspace/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "lang": "tr",
+          "selectedLanguage": null,
+          "selectedTheme": null,
+          "languageHtml": "<div aria-label=\"Türkçe\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1xfd6ze r-rs99b7 r-1777fci r-peo1c r-c1r04b r-1ubuhtd\" data-testid=\"language-tr\" style=\"border-color: rgb(216, 225, 237); background-color: rgb(232, 240, 249);\"><div dir=\"auto\" class=\"css-146c3p1\" style=\"color: rgb(35, 59, 85); font-weight: 700;\">Türkçe</div></div>",
+          "themeHtml": "<div aria-label=\"Digital Workspace\" role=\"radio\" tabindex=\"0\" class=\"css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-qklmqi r-kxmyvi r-18u37iz r-1ssbvtb r-1el8sus r-ubg91z r-wn1eqr\" data-testid=\"design-digital-workspace\"><div class=\"css-g5y9jx r-1dedoh8 r-1hjwoze r-12ym1je r-q5u4c5 r-pzpyvt\"></div><div class=\"css-g5y9jx r-13awgt0\"><div dir=\"auto\" class=\"css-146c3p1 r-7kq3ky r-1b43r93 r-b88u0q\">Digital Workspace</div><div dir=\"auto\" class=\"css-146c3p1 r-1k4huoj r-1enofrn r-14gqq1x\">Kompakt ve odaklı</div></div><div dir=\"auto\" class=\"css-146c3p1 r-16hn5qv r-adyw6z\">›</div></div>"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 360
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/tr/360",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "Task accessibility tree digital-workspace/tr",
+        "status": "AUTOMATED PASS",
+        "actual": ["false", "true", "false", "false", "true", "false"]
+      },
+      {
+        "name": "Task keyboard selection digital-workspace/tr",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "focus": "task-filter-personal",
+          "checked": "true",
+          "outline": "3px"
+        }
+      },
+      {
+        "name": "Task radio groups digital-workspace/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "profile": {
+            "label": "Görevleri profile göre filtrele",
+            "checked": ["task-filter-all"]
+          },
+          "status": {
+            "label": "Görevleri duruma göre filtrele",
+            "checked": ["task-status-active"]
+          },
+          "scrollWidth": 1280
+        }
+      },
+      {
+        "name": "Task pointer selection digital-workspace/tr/1280",
+        "status": "AUTOMATED PASS",
+        "actual": { "profile": "true", "status": "true" }
+      },
+      {
+        "name": "200%-effective layout modern-minimal/dashboard",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout modern-minimal/calendar",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout modern-minimal/notes",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout modern-minimal/tasks",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout modern-minimal/settings",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout elegant-planner/dashboard",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout elegant-planner/calendar",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout elegant-planner/notes",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout elegant-planner/tasks",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout elegant-planner/settings",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout digital-workspace/dashboard",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout digital-workspace/calendar",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout digital-workspace/notes",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout digital-workspace/tasks",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "200%-effective layout digital-workspace/settings",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "width": 640,
+          "height": 400,
+          "scrollWidth": 640,
+          "selected": "true"
+        }
+      },
+      {
+        "name": "reduced motion browser emulation",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "requested": true,
+          "transition": "1e-05s",
+          "animation": "1e-05s"
+        }
+      },
+      {
+        "name": "German Settings phone navigation digital-workspace/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "nav": {
+            "x": 259.203125,
+            "y": 64,
+            "width": 92.796875,
+            "height": 50,
+            "right": 352
+          },
+          "label": {
+            "x": 269.078125,
+            "y": 91.5,
+            "width": 73.046875,
+            "height": 16,
+            "right": 342.125
+          },
+          "lines": [
+            {
+              "x": 269.078125,
+              "y": 91.5,
+              "width": 73.046875,
+              "height": 16,
+              "right": 342.125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": false }
+          ],
+          "settingsSoftHyphen": false,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        }
+      },
+      {
+        "name": "German Settings phone navigation digital-workspace/390",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "nav": {
+            "x": 283.203125,
+            "y": 64,
+            "width": 98.796875,
+            "height": 50,
+            "right": 382
+          },
+          "label": {
+            "x": 296.078125,
+            "y": 91.5,
+            "width": 73.046875,
+            "height": 16,
+            "right": 369.125
+          },
+          "lines": [
+            {
+              "x": 296.078125,
+              "y": 91.5,
+              "width": 73.046875,
+              "height": 16,
+              "right": 369.125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": false }
+          ],
+          "settingsSoftHyphen": false,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": [
+            {
+              "text": "Mo",
+              "box": {
+                "x": 21,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 70.703125
+              }
+            },
+            {
+              "text": "Di",
+              "box": {
+                "x": 70.703125,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 120.40625
+              }
+            },
+            {
+              "text": "Mi",
+              "box": {
+                "x": 120.40625,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 170.109375
+              }
+            },
+            {
+              "text": "Do",
+              "box": {
+                "x": 170.109375,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 219.8125
+              }
+            },
+            {
+              "text": "Fr",
+              "box": {
+                "x": 219.8125,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 269.515625
+              }
+            },
+            {
+              "text": "Sa",
+              "box": {
+                "x": 269.515625,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 319.21875
+              }
+            },
+            {
+              "text": "So",
+              "box": {
+                "x": 319.21875,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 368.921875
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "German Settings phone navigation elegant-planner/360",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "nav": { "x": 264, "y": 92, "width": 90, "height": 44, "right": 354 },
+          "label": {
+            "x": 270.6875,
+            "y": 104.5,
+            "width": 76.625,
+            "height": 17,
+            "right": 347.3125
+          },
+          "lines": [
+            {
+              "x": 270.6875,
+              "y": 104.5,
+              "width": 76.625,
+              "height": 17,
+              "right": 347.3125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": true }
+          ],
+          "settingsSoftHyphen": true,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        }
+      },
+      {
+        "name": "German Settings phone navigation elegant-planner/390",
+        "status": "AUTOMATED PASS",
+        "actual": {
+          "nav": { "x": 288, "y": 92, "width": 96, "height": 44, "right": 384 },
+          "label": {
+            "x": 297.6875,
+            "y": 104.5,
+            "width": 76.625,
+            "height": 17,
+            "right": 374.3125
+          },
+          "lines": [
+            {
+              "x": 297.6875,
+              "y": 104.5,
+              "width": 76.625,
+              "height": 17,
+              "right": 374.3125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": true }
+          ],
+          "settingsSoftHyphen": true,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        }
+      }
+    ],
+    "measurements": [
+      {
+        "theme": "modern-minimal",
+        "destination": "dashboard",
+        "target": "today-calendar-link",
+        "text": "Calendar",
+        "foreground": [38, 123, 93],
+        "background": [248, 251, 248],
+        "fontSize": 14,
+        "weight": 700,
+        "ratio": 4.95,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "modern-minimal",
+        "destination": "calendar",
+        "target": "appointment-title-label",
+        "text": "Title",
+        "foreground": [36, 67, 50],
+        "background": [244, 248, 244],
+        "fontSize": 13,
+        "weight": 600,
+        "ratio": 10.18,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "modern-minimal",
+        "destination": "notes",
+        "target": "note-text",
+        "text": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "foreground": [33, 58, 44],
+        "background": [255, 255, 255],
+        "fontSize": 16,
+        "weight": 400,
+        "ratio": 12.31,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "modern-minimal",
+        "destination": "tasks",
+        "target": "task-filter-all",
+        "text": "All",
+        "foreground": [45, 98, 66],
+        "background": [248, 251, 248],
+        "fontSize": 14,
+        "weight": 400,
+        "ratio": 6.86,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "modern-minimal",
+        "destination": "settings",
+        "target": "language-en",
+        "text": "English",
+        "foreground": [36, 67, 50],
+        "background": [228, 242, 232],
+        "fontSize": 14,
+        "weight": 700,
+        "ratio": 9.44,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "elegant-planner",
+        "destination": "dashboard",
+        "target": "today-calendar-link",
+        "text": "Calendar ↗",
+        "foreground": [154, 95, 85],
+        "background": [252, 248, 239],
+        "fontSize": 13,
+        "weight": 700,
+        "ratio": 4.78,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "elegant-planner",
+        "destination": "calendar",
+        "target": "appointment-title-label",
+        "text": "Title",
+        "foreground": [88, 68, 49],
+        "background": [251, 246, 237],
+        "fontSize": 13,
+        "weight": 600,
+        "ratio": 8.53,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "elegant-planner",
+        "destination": "notes",
+        "target": "note-text",
+        "text": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "foreground": [70, 59, 48],
+        "background": [255, 252, 244],
+        "fontSize": 16,
+        "weight": 400,
+        "ratio": 10.62,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "elegant-planner",
+        "destination": "tasks",
+        "target": "task-filter-all",
+        "text": "All",
+        "foreground": [138, 86, 61],
+        "background": [252, 248, 239],
+        "fontSize": 14,
+        "weight": 400,
+        "ratio": 5.69,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "elegant-planner",
+        "destination": "settings",
+        "target": "language-en",
+        "text": "English",
+        "foreground": [88, 68, 49],
+        "background": [244, 235, 221],
+        "fontSize": 14,
+        "weight": 700,
+        "ratio": 7.77,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "digital-workspace",
+        "destination": "dashboard",
+        "target": "today-calendar-link",
+        "text": "Open calendar →",
+        "foreground": [47, 102, 163],
+        "background": [255, 255, 255],
+        "fontSize": 13,
+        "weight": 700,
+        "ratio": 5.92,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "digital-workspace",
+        "destination": "calendar",
+        "target": "appointment-title-label",
+        "text": "Title",
+        "foreground": [35, 59, 85],
+        "background": [243, 246, 250],
+        "fontSize": 13,
+        "weight": 600,
+        "ratio": 10.6,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "digital-workspace",
+        "destination": "notes",
+        "target": "note-text",
+        "text": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "foreground": [35, 55, 77],
+        "background": [255, 255, 255],
+        "fontSize": 16,
+        "weight": 400,
+        "ratio": 12.17,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "digital-workspace",
+        "destination": "tasks",
+        "target": "task-filter-all",
+        "text": "All",
+        "foreground": [50, 97, 139],
+        "background": [241, 245, 249],
+        "fontSize": 14,
+        "weight": 400,
+        "ratio": 5.96,
+        "threshold": 4.5,
+        "pass": true
+      },
+      {
+        "theme": "digital-workspace",
+        "destination": "settings",
+        "target": "language-en",
+        "text": "English",
+        "foreground": [35, 59, 85],
+        "background": [232, 240, 249],
+        "fontSize": 14,
+        "weight": 700,
+        "ratio": 9.99,
+        "threshold": 4.5,
+        "pass": true
+      }
+    ],
+    "screenshots": [
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-modern-minimal-calendar.png",
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-modern-minimal-tasks.png",
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-elegant-planner-calendar.png",
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-elegant-planner-tasks.png",
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-digital-workspace-calendar.png",
+      "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/effective-zoom-digital-workspace-tasks.png"
+    ],
+    "accessibilityTree": [
+      {
+        "name": "All",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "true" }
+        ]
+      },
+      {
+        "name": "Work",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "focused", "value": true },
+          { "name": "checked", "value": "false" }
+        ]
+      },
+      {
+        "name": "Personal",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "false" }
+        ]
+      },
+      {
+        "name": "Active",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "false" }
+        ]
+      },
+      {
+        "name": "Completed",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "false" }
+        ]
+      },
+      {
+        "name": "All statuses",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "true" }
+        ]
+      },
+      {
+        "name": "Work",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "true" }
+        ]
+      },
+      {
+        "name": "Personal",
+        "properties": [
+          { "name": "focusable", "value": true },
+          { "name": "checked", "value": "false" }
+        ]
+      }
+    ],
+    "semanticFindings": [],
+    "germanVisual": [
+      {
+        "theme": "digital-workspace",
+        "width": 360,
+        "height": 640,
+        "destination": "notes",
+        "geometry": {
+          "nav": {
+            "x": 259.203125,
+            "y": 64,
+            "width": 92.796875,
+            "height": 50,
+            "right": 352
+          },
+          "label": {
+            "x": 269.078125,
+            "y": 91.5,
+            "width": 73.046875,
+            "height": 16,
+            "right": 342.125
+          },
+          "lines": [
+            {
+              "x": 269.078125,
+              "y": 91.5,
+              "width": 73.046875,
+              "height": 16,
+              "right": 342.125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": false }
+          ],
+          "settingsSoftHyphen": false,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        },
+        "screenshot": "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/german-probe-digital-workspace-360-notes.png"
+      },
+      {
+        "theme": "digital-workspace",
+        "width": 390,
+        "height": 844,
+        "destination": "calendar",
+        "geometry": {
+          "nav": {
+            "x": 283.203125,
+            "y": 64,
+            "width": 98.796875,
+            "height": 50,
+            "right": 382
+          },
+          "label": {
+            "x": 296.078125,
+            "y": 91.5,
+            "width": 73.046875,
+            "height": 16,
+            "right": 369.125
+          },
+          "lines": [
+            {
+              "x": 296.078125,
+              "y": 91.5,
+              "width": 73.046875,
+              "height": 16,
+              "right": 369.125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": false }
+          ],
+          "settingsSoftHyphen": false,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": [
+            {
+              "text": "Mo",
+              "box": {
+                "x": 21,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 70.703125
+              }
+            },
+            {
+              "text": "Di",
+              "box": {
+                "x": 70.703125,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 120.40625
+              }
+            },
+            {
+              "text": "Mi",
+              "box": {
+                "x": 120.40625,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 170.109375
+              }
+            },
+            {
+              "text": "Do",
+              "box": {
+                "x": 170.109375,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 219.8125
+              }
+            },
+            {
+              "text": "Fr",
+              "box": {
+                "x": 219.8125,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 269.515625
+              }
+            },
+            {
+              "text": "Sa",
+              "box": {
+                "x": 269.515625,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 319.21875
+              }
+            },
+            {
+              "text": "So",
+              "box": {
+                "x": 319.21875,
+                "y": 276,
+                "width": 49.703125,
+                "height": 14,
+                "right": 368.921875
+              }
+            }
+          ]
+        },
+        "screenshot": "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/german-probe-digital-workspace-390-calendar.png"
+      },
+      {
+        "theme": "elegant-planner",
+        "width": 360,
+        "height": 640,
+        "destination": "notes",
+        "geometry": {
+          "nav": { "x": 264, "y": 92, "width": 90, "height": 44, "right": 354 },
+          "label": {
+            "x": 270.6875,
+            "y": 104.5,
+            "width": 76.625,
+            "height": 17,
+            "right": 347.3125
+          },
+          "lines": [
+            {
+              "x": 270.6875,
+              "y": 104.5,
+              "width": 76.625,
+              "height": 17,
+              "right": 347.3125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": true }
+          ],
+          "settingsSoftHyphen": true,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        },
+        "screenshot": "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/german-probe-elegant-planner-360-notes.png"
+      },
+      {
+        "theme": "elegant-planner",
+        "width": 390,
+        "height": 844,
+        "destination": "tasks",
+        "geometry": {
+          "nav": { "x": 288, "y": 92, "width": 96, "height": 44, "right": 384 },
+          "label": {
+            "x": 297.6875,
+            "y": 104.5,
+            "width": 76.625,
+            "height": 17,
+            "right": 374.3125
+          },
+          "lines": [
+            {
+              "x": 297.6875,
+              "y": 104.5,
+              "width": 76.625,
+              "height": 17,
+              "right": 374.3125
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": true }
+          ],
+          "settingsSoftHyphen": true,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": []
+        },
+        "screenshot": "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/german-probe-elegant-planner-390-tasks.png"
+      },
+      {
+        "theme": "modern-minimal",
+        "width": 390,
+        "height": 844,
+        "destination": "calendar",
+        "geometry": {
+          "nav": {
+            "x": 280,
+            "y": 784,
+            "width": 110,
+            "height": 54,
+            "right": 390
+          },
+          "label": {
+            "x": 302.578125,
+            "y": 818,
+            "width": 64.84375,
+            "height": 15,
+            "right": 367.421875
+          },
+          "lines": [
+            {
+              "x": 302.578125,
+              "y": 818,
+              "width": 64.84375,
+              "height": 15,
+              "right": 367.421875
+            }
+          ],
+          "labels": [
+            { "name": "Heute", "lines": 1, "discretionaryBreak": false },
+            { "name": "Kalender", "lines": 1, "discretionaryBreak": false },
+            { "name": "Notizen", "lines": 1, "discretionaryBreak": false },
+            { "name": "Aufgaben", "lines": 1, "discretionaryBreak": false },
+            { "name": "Einstellungen", "lines": 1, "discretionaryBreak": false }
+          ],
+          "settingsSoftHyphen": false,
+          "wordBreak": "normal",
+          "overflowWrap": "break-word",
+          "weekdays": [
+            {
+              "text": "Mo",
+              "box": {
+                "x": 24,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 70.703125
+              }
+            },
+            {
+              "text": "Di",
+              "box": {
+                "x": 70.703125,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 117.40625
+              }
+            },
+            {
+              "text": "Mi",
+              "box": {
+                "x": 117.40625,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 164.109375
+              }
+            },
+            {
+              "text": "Do",
+              "box": {
+                "x": 164.109375,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 210.8125
+              }
+            },
+            {
+              "text": "Fr",
+              "box": {
+                "x": 210.8125,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 257.515625
+              }
+            },
+            {
+              "text": "Sa",
+              "box": {
+                "x": 257.515625,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 304.21875
+              }
+            },
+            {
+              "text": "So",
+              "box": {
+                "x": 304.21875,
+                "y": 237,
+                "width": 46.703125,
+                "height": 15,
+                "right": 350.921875
+              }
+            }
+          ]
+        },
+        "screenshot": "verification/phase7a/expanded-acceptance-2026-12-11T20-43-00-530Z/german-probe-modern-minimal-390-calendar.png"
+      }
+    ]
+  },
+  "cleanup": {
+    "chromeStopped": true,
+    "serverStopped": true,
+    "profileRemoved": true
+  },
+  "origin": "http://127.0.0.1:47474/",
+  "finishedAt": "2026-12-11T20:43:35.163Z"
+}

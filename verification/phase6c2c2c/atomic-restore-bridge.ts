@@ -33,6 +33,7 @@ export function createAtomicRestoreBridge(deps: {
     async withFrozenGate(run) {
       if (deps.admission.getPhase() !== 'frozen' || !activeIdentity)
         throw new Error('Final gate requires the restore engine frozen barrier');
+      await deps.restore.checkpoint?.('afterConsumption');
       return run(activeIdentity);
     },
   });
@@ -60,6 +61,7 @@ export function createAtomicRestoreBridge(deps: {
                 confirmedTargetBytes.some((byte, index) => byte !== engineTargetBytes[index])
               )
                 throw new Error('Restore engine target differs from confirmed target');
+              await deps.restore.checkpoint?.('afterFinalValidation');
             });
           } finally {
             activeIdentity = undefined;

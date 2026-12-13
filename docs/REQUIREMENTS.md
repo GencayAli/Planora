@@ -17,6 +17,8 @@ Planora combines Calendar, Notes, Tasks, a daily Dashboard, Settings, and Work/P
 
 Calendar: day/week/month/year, event CRUD, all-day/local time, reminders, profile filters, note links. Notes: notebook/section/page, text, ink/drawing/eraser, undo/redo, paper types, autosave. Tasks: CRUD, completion, due date, priority, filters, profile assignment. Dashboard: compact daily overview. Settings: preferences and personalization. Profiles: Work, Personal, All. These are **requirements for later phases**, not Phase 0 deliverables.
 
+The owner-requested [Calendar holiday and school-vacation backlog item](PRODUCT_BACKLOG.md) is a future requirement. Its regional data, preference persistence, backup, accessibility, and rendering decisions require a separate review before implementation.
+
 ## Exclusions
 
 No cloud service, authentication, analytics, telemetry, Supabase, end-to-end encryption, old Planora migration, or real user data access. No feature schema before model review. No Phase 1 implementation without explicit approval.

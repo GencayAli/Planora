@@ -1,13 +1,21 @@
 import type { PrototypeNotebook } from './types';
+import type { LanguageId } from '../features/settings/domain/language';
+
+const locale = (language: LanguageId) =>
+  language === 'de' ? 'de-DE' : language === 'tr' ? 'tr-TR' : 'en-US';
 
 const baseDate = new Date();
 const baseYear = baseDate.getFullYear();
 const baseMonth = baseDate.getMonth();
 const monthDate = (offset: number) => new Date(Date.UTC(baseYear, baseMonth + offset, 1));
-export const monthTitle = (offset: number) =>
-  monthDate(offset).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const monthName = (offset: number) =>
-  monthDate(offset).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+export const monthTitle = (offset: number, language: LanguageId = 'en') =>
+  monthDate(offset).toLocaleString(locale(language), {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+export const monthName = (offset: number, language: LanguageId = 'en') =>
+  monthDate(offset).toLocaleString(locale(language), { month: 'long', timeZone: 'UTC' });
 export const monthYear = (offset: number) => monthDate(offset).getUTCFullYear();
 export const calendarCells = (offset: number): readonly (number | null)[] => {
   const start = (monthDate(offset).getUTCDay() + 6) % 7;
@@ -20,6 +28,12 @@ export const calendarCells = (offset: number): readonly (number | null)[] => {
 };
 
 export const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
+export const weekDaysFor = (language: LanguageId) =>
+  Array.from({ length: 7 }, (_, index) =>
+    new Intl.DateTimeFormat(locale(language), { weekday: 'short', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(2024, 0, index + 1)),
+    ),
+  );
 
 export const events = [
   { day: 3, time: '09:00', title: 'Weekly planning', type: 'work' },
@@ -52,7 +66,30 @@ export const samplePage = (notebook: string) =>
       ? 'Project thoughts'
       : 'A clearer week';
 
-export const dayLabel = (day: number, offset: number) => `${day} ${monthTitle(offset)}`;
+export const dayLabel = (day: number, offset: number, language: LanguageId = 'en') =>
+  new Intl.DateTimeFormat(locale(language), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(baseYear, baseMonth + offset, day)));
+export const dayMonthLabel = (day: number, offset: number, language: LanguageId = 'en') =>
+  new Intl.DateTimeFormat(locale(language), {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(baseYear, baseMonth + offset, day)));
+export const displayIsoDate = (iso: string, language: LanguageId) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso) return iso;
+  return new Intl.DateTimeFormat(locale(language), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+};
 export const sampleDateIso = (day: number, offset: number) =>
   new Date(Date.UTC(baseYear, baseMonth + offset, day)).toISOString().slice(0, 10);
 export const eventsForDay = (day: number, offset: number) =>

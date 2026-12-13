@@ -1,10 +1,30 @@
 import { RESTORE_PREVIEW_MAX_BYTES } from './backup-validate';
 
+export type BackupDownloadRequest = Readonly<{
+  filename: string;
+  status: 'download-requested';
+}>;
+
+/** A new unpredictable name for every attempt, including identical bytes in one millisecond. */
+export function createBackupDownloadFilename(): string {
+  const webCrypto = globalThis.crypto;
+  if (!webCrypto) throw new Error('Secure backup filename generation is unavailable');
+  let identifier: string;
+  if (typeof webCrypto.randomUUID === 'function') {
+    identifier = webCrypto.randomUUID();
+  } else if (typeof webCrypto.getRandomValues === 'function') {
+    const random = new Uint8Array(16);
+    webCrypto.getRandomValues(random);
+    identifier = Array.from(random, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  } else {
+    throw new Error('Secure backup filename generation is unavailable');
+  }
+  const timestamp = new Date().toISOString().replace(/[-:.]/g, '');
+  return `Planora_Backup_${timestamp}_${identifier}.json`;
+}
+
 /** Requests a browser download. The caller must separately reselect and verify the saved file. */
-export function requestWebBackupDownload(
-  bytes: Uint8Array,
-  filename = 'planora-before-restore.json',
-): void {
+export function requestWebBackupDownload(bytes: Uint8Array): BackupDownloadRequest {
   if (typeof window === 'undefined' || typeof document === 'undefined')
     throw new Error('Web backup download is unavailable');
   if (
@@ -13,11 +33,11 @@ export function requestWebBackupDownload(
     bytes.length > RESTORE_PREVIEW_MAX_BYTES
   )
     throw new Error('Backup exceeds pre-restore size limit');
-  if (!/^planora-[a-z0-9-]+\.json$/.test(filename))
-    throw new Error('Invalid backup download filename');
+  const filename = createBackupDownloadFilename();
   const copy = new Uint8Array(bytes.length);
   copy.set(bytes);
   const url = URL.createObjectURL(new Blob([copy], { type: 'application/json' }));
+  let requested = false;
   try {
     const link = document.createElement('a');
     link.href = url;
@@ -26,13 +46,19 @@ export function requestWebBackupDownload(
     document.body.appendChild(link);
     try {
       link.click();
+      requested = true;
     } finally {
       link.remove();
     }
   } finally {
-    // The delay permits browser download handling; it is not proof of saved bytes.
-    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    if (requested) {
+      // The delay permits browser download handling; it is not proof of saved bytes.
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } else {
+      URL.revokeObjectURL(url);
+    }
   }
+  return Object.freeze({ filename, status: 'download-requested' as const });
 }
 
 /** File must come from a user selection; reject size before allocating its bytes. */

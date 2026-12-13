@@ -1,0 +1,15 @@
+{
+  "phase": "7A",
+  "status": "BLOCKED",
+  "profile": "fresh disposable profiles; cleaned after stopped runs",
+  "installedWebServer": "HTTP 200 on local production export",
+  "chromeStartup": "CDP endpoint reached in the bounded startup probe and second acceptance attempt",
+  "acceptanceProgress": "The installed app did not become available to the acceptance driver before Chrome exited; no theme/language/viewport/destination row completed",
+  "combinationsCompleted": 0,
+  "combinationsPlanned": 225,
+  "browserClaims": "No browser PASS claimed",
+  "evidence": [
+    "verification/phase7a/chrome-startup-result.json",
+    "The acceptance command printed Local export ready and CDP ready, then did not reach Theme modern-minimal; no Chrome process remained"
+  ]
+}

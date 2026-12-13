@@ -38,6 +38,8 @@ type Database = Pick<
   | 'isInTransactionAsync'
 >;
 type Checkpoint =
+  | 'afterConsumption'
+  | 'afterFinalValidation'
   | 'beforePrepared'
   | 'afterPrepared'
   | 'afterSettings'

@@ -79,6 +79,16 @@ async function harness() {
 }
 
 describe('pre-restore handoff foundation', () => {
+  it('does not turn a canceled in-memory handoff into a verified receipt', async () => {
+    const h = await harness();
+    const session = await h.coordinator.begin();
+    session.requestDelivery();
+    session.dispose();
+    await expect(session.verifyReselectedFile(selected(h.bytes))).rejects.toThrow(
+      'ownership changed',
+    );
+  });
+
   it('requires delivery, exact user-selected readback, and a current snapshot', async () => {
     const h = await harness();
     const session = await h.coordinator.begin();

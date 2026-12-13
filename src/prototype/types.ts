@@ -1,6 +1,7 @@
 import type { useCalendarController } from '../features/calendar/presentation/useCalendarController';
 import type { useNotesController } from '../features/notes/presentation/useNotesController';
 import type { useTasksController } from '../features/tasks/presentation/useTasksController';
+import type { LanguageId } from '../features/settings/domain/language';
 
 export const SCREEN_IDS = ['dashboard', 'calendar', 'notes', 'tasks', 'settings'] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
@@ -35,4 +36,6 @@ export type PrototypeState = ReturnType<typeof useCalendarController> &
     setPaperStyle: (style: PaperStyle) => void;
     wide: boolean;
     tablet: boolean;
+    language: LanguageId;
+    t: (english: string) => string;
   };

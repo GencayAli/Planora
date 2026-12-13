@@ -4,6 +4,8 @@ node_modules/
 # Expo and build files
 .expo/
 dist/
+verification/phase6d3/.web-build/
+verification/phase7a/.scratch/
 coverage/
 .tooling/
 expo-env.d.ts

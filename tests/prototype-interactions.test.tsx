@@ -1,19 +1,173 @@
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render as nativeRender, waitFor } from '@testing-library/react-native';
 
 import type { DesignPreferenceRepository } from '../src/features/settings/application/design-preferences';
 import { DesignProvider } from '../src/features/settings/presentation/DesignProvider';
+import { LanguageProvider } from '../src/features/settings/presentation/LanguageProvider';
 import type { Appointment } from '../src/features/calendar/domain/appointment';
 import type { AppointmentRepository } from '../src/features/calendar/application/appointment-repository';
 import type { CalendarDependencies } from '../src/features/calendar/presentation/useCalendarController';
 import { IntlTimeZoneResolver } from '../src/features/calendar/infrastructure/intl-time-zone-resolver';
 import { CreateAppointment } from '../src/features/calendar/application/appointments';
 import { PrototypeApp } from '../src/prototype/PrototypeApp';
-import { sampleDateIso } from '../src/prototype/data';
+import { displayIsoDate, sampleDateIso } from '../src/prototype/data';
 import { syntheticNotes } from './notes-ui-fixture';
 import { syntheticTasks } from './tasks-ui-fixture';
 import { createNotesApplication } from '../src/features/notes/application/notes';
+import { taskDueLabelKind } from '../src/features/tasks/presentation/task-due-label';
+import { formatCount, translateUi } from '../src/prototype/i18n';
 
 const designs = ['modern-minimal', 'elegant-planner', 'digital-workspace'] as const;
+const render = (element: React.ReactElement) =>
+  nativeRender(
+    <LanguageProvider repository={{ read: async () => 'en', write: async () => undefined }}>
+      {element}
+    </LanguageProvider>,
+  );
+
+const languages = ['en', 'de', 'tr'] as const;
+
+it('distinguishes current overdue status from a completed task date for past, current, and future dates', () => {
+  const today = '2026-12-06';
+  for (const [dueLocalDate, activeKind] of [
+    ['2026-12-05', 'overdue'],
+    [today, 'today'],
+    ['2026-12-07', 'date'],
+  ] as const) {
+    const task = { dueLocalDate, completedAtUtcMs: null as number | null };
+    expect(taskDueLabelKind(task, today)).toBe(activeKind);
+    task.completedAtUtcMs = 123;
+    expect(taskDueLabelKind(task, today)).toBe('date');
+    task.completedAtUtcMs = null;
+    expect(taskDueLabelKind(task, today)).toBe(activeKind);
+    expect(task.dueLocalDate).toBe(dueLocalDate);
+  }
+  expect(taskDueLabelKind({ dueLocalDate: null, completedAtUtcMs: null }, today)).toBe('none');
+});
+
+describe.each(
+  designs.flatMap((design) => languages.map((language) => [design, language] as const)),
+)('%s / %s targeted acceptance', (design, language) => {
+  const createView = (tasks = syntheticTasks(), calendar = syntheticCalendar()) =>
+    nativeRender(
+      <LanguageProvider repository={{ read: async () => language, write: async () => undefined }}>
+        <DesignProvider repository={{ read: async () => design, write: async () => undefined }}>
+          <PrototypeApp
+            initialScreen="tasks"
+            tasksDependencies={tasks.deps}
+            calendarDependencies={calendar}
+            notesDependencies={syntheticNotes().deps}
+          />
+        </DesignProvider>
+      </LanguageProvider>,
+    );
+
+  it('keeps task filter radio state and visible selection aligned', async () => {
+    const view = await createView();
+    await waitFor(() => expect(view.getByTestId('task-filter-all')).toBeTruthy());
+    const checked = (prefix: string, values: readonly string[]) =>
+      values.filter(
+        (value) => view.getByTestId(`${prefix}-${value}`).props.accessibilityState.checked,
+      );
+    expect(checked('task-filter', ['all', 'work', 'personal'])).toEqual(['all']);
+    expect(checked('task-status', ['active', 'completed', 'all'])).toEqual(['active']);
+    await fireEvent.press(view.getByTestId('task-filter-work'));
+    await fireEvent.press(view.getByTestId('task-status-completed'));
+    expect(checked('task-filter', ['all', 'work', 'personal'])).toEqual(['work']);
+    expect(checked('task-status', ['active', 'completed', 'all'])).toEqual(['completed']);
+  });
+
+  it('shows overdue only while a past-due task is open and keeps counters and data intact', async () => {
+    const tasks = syntheticTasks();
+    const oldDate = '2020-01-02';
+    const changed = await tasks.repository.update({
+      id: 't1',
+      expectedRevision: 1,
+      nowUtcMs: 200,
+      changes: { dueLocalDate: oldDate },
+    });
+    expect(changed.kind).toBe('ok');
+    const view = await createView(tasks);
+    const openCount = (count: number) => formatCount(language, 'openTasks', count);
+    const date = displayIsoDate(oldDate, language);
+    const owner = translateUi(language, 'Work');
+    const overdue = `${translateUi(language, 'Overdue')} · ${date} · ${owner}`;
+    const neutral = `${date} · ${owner}`;
+    await waitFor(() => expect(view.getByText(openCount(4))).toBeTruthy());
+    await fireEvent.press(view.getByTestId('task-status-all'));
+    if (design !== 'modern-minimal') expect(view.getByText(overdue)).toBeTruthy();
+
+    await fireEvent.press(view.getByTestId('task-t1'));
+    await waitFor(() => expect(view.getByText(openCount(3))).toBeTruthy());
+    expect(view.getByTestId('task-t1').props.accessibilityState.checked).toBe(true);
+    expect(JSON.stringify(view.getByText('Review the weekly plan').props.style)).toContain(
+      'line-through',
+    );
+    if (design !== 'modern-minimal') {
+      expect(view.getByText(neutral)).toBeTruthy();
+      expect(view.queryByText(overdue)).toBeNull();
+    }
+    expect((await tasks.repository.getActive('t1'))?.dueLocalDate).toBe(oldDate);
+
+    await fireEvent.press(view.getByTestId('nav-dashboard'));
+    await waitFor(() => expect(view.queryByText('Review the weekly plan')).toBeNull());
+    if (design === 'digital-workspace')
+      expect(view.getByText(openCount(2).toLocaleUpperCase(language))).toBeTruthy();
+    await fireEvent.press(view.getByTestId('nav-tasks'));
+    await fireEvent.press(view.getByTestId('task-t1'));
+    await waitFor(() => expect(view.getByText(openCount(4))).toBeTruthy());
+    expect(view.getByTestId('task-t1').props.accessibilityState.checked).toBe(false);
+    if (design !== 'modern-minimal') expect(view.getByText(overdue)).toBeTruthy();
+    expect((await tasks.repository.getActive('t1'))?.dueLocalDate).toBe(oldDate);
+    await fireEvent.press(view.getByTestId('nav-dashboard'));
+    await waitFor(() => expect(view.getByText('Review the weekly plan')).toBeTruthy());
+    if (design === 'digital-workspace')
+      expect(view.getByText(openCount(3).toLocaleUpperCase(language))).toBeTruthy();
+  });
+
+  it('keeps six visible Calendar labels and their accessible associations after editing values', async () => {
+    const view = await createView();
+    await fireEvent.press(view.getByTestId('nav-calendar'));
+    await waitFor(() => expect(view.getByTestId('new-appointment')).toBeTruthy());
+    await fireEvent.press(view.getByTestId('new-appointment'));
+    const fields = [
+      ['appointment-title', 'Title'],
+      ['appointment-date', 'Start date'],
+      ['appointment-start', 'Start time'],
+      ['appointment-end', 'End time'],
+      ['appointment-end-date', 'End date'],
+      ['appointment-zone', 'Time zone'],
+    ] as const;
+    for (const [id, english] of fields) {
+      const label = translateUi(language, english);
+      expect(view.getByTestId(id).props.accessibilityLabel).toBe(label);
+      const labelledBy = view.getByTestId(id).props.accessibilityLabelledBy;
+      expect(view.getAllByText(label).some((node) => node.props.nativeID === labelledBy)).toBe(
+        true,
+      );
+    }
+    const iso = view.getByTestId('appointment-date').props.value;
+    expect(iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    await fireEvent.changeText(view.getByTestId('appointment-title'), 'Synthetic appointment');
+    await fireEvent.changeText(view.getByTestId('appointment-start'), '09:15');
+    await fireEvent.changeText(view.getByTestId('appointment-end'), '10:15');
+    await fireEvent.changeText(view.getByTestId('appointment-end-date'), iso);
+    await fireEvent.changeText(view.getByTestId('appointment-zone'), 'UTC');
+    await fireEvent.press(view.getByTestId('appointment-details-toggle'));
+    expect(view.getByText(translateUi(language, 'Time zone'))).toBeTruthy();
+    for (const [id, english] of fields) {
+      const label = translateUi(language, english);
+      expect(view.getAllByText(label).length).toBeGreaterThan(0);
+      expect(view.getByTestId(id).props.accessibilityLabel).toBe(label);
+    }
+    expect(view.getByTestId('appointment-date').props.value).toBe(iso);
+    await fireEvent.press(view.getByTestId('appointment-save'));
+    await waitFor(() => expect(view.getByText('Synthetic appointment')).toBeTruthy());
+    await fireEvent.press(view.getByTestId('appointment-row-123e4567-e89b-42d3-a456-000000000001'));
+    await fireEvent.press(view.getByTestId('appointment-detail-edit'));
+    expect(view.getByText(translateUi(language, 'Start date'))).toBeTruthy();
+    expect(view.getByTestId('appointment-date').props.value).toBe(iso);
+  });
+});
 
 describe.each(designs)('%s shared Today owner scope', (design) => {
   it('applies Calendar and Tasks filters to both Today previews', async () => {
@@ -167,7 +321,7 @@ describe.each(designs)('%s Phase 1B interactions', (design) => {
     expect(view.getByText('Add appointment')).toBeTruthy();
     await fireEvent.press(view.getByTestId('new-appointment'));
     expect(view.getByTestId('appointment-selected-date').props.children.join('')).toBe(
-      `For ${sampleDateIso(19, 0)}`,
+      `For ${displayIsoDate(sampleDateIso(19, 0), 'en')}`,
     );
     await fireEvent.changeText(view.getByTestId('appointment-title'), 'Synthetic appointment');
     await fireEvent.press(view.getByTestId('appointment-save'));
@@ -209,36 +363,49 @@ describe.each(designs)('%s Phase 1B interactions', (design) => {
       expect(view.getByTestId('note-text').props.value).toBe('Draft 5');
     }
     expect(view.queryByTestId('paper-grid')).toBeNull();
+    expect(view.getByTestId('tool-pen').props.accessibilityState.disabled).toBe(true);
+    expect(view.getByTestId('tool-eraser').props.accessibilityState.disabled).toBe(true);
     await fireEvent.press(view.getByTestId('tools-menu'));
+    expect(view.getByTestId('tool-highlight').props.accessibilityState.disabled).toBe(true);
+    const noteBeforePaperSwitch = view.getByTestId('note-text').props.value;
     await fireEvent.press(view.getByTestId('paper-grid'));
     expect(view.getByTestId('paper-grid').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(view.getByTestId('paper-lined'));
+    expect(view.getByTestId('paper-lined').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(view.getByTestId('paper-blank'));
+    expect(view.queryByTestId('paper-pattern')).toBeNull();
+    await fireEvent.press(view.getByTestId('paper-grid'));
+    await fireEvent.press(view.getByTestId('tools-menu'));
+    await fireEvent.press(view.getByTestId('tools-menu'));
+    expect(view.getByTestId('paper-grid').props.accessibilityState.selected).toBe(true);
+    expect(view.getByTestId('note-text').props.value).toBe(noteBeforePaperSwitch);
 
     await fireEvent.press(view.getByTestId('nav-tasks'));
-    await waitFor(() => expect(view.getByText('4 open')).toBeTruthy());
+    await waitFor(() => expect(view.getByText('4 open tasks')).toBeTruthy());
     await fireEvent.changeText(view.getByTestId('inline-task-entry'), 'Synthetic review task');
     await fireEvent(view.getByTestId('inline-task-entry'), 'submitEditing');
     await waitFor(() => expect(view.getByText('Synthetic review task')).toBeTruthy());
-    expect(view.getByText('5 open')).toBeTruthy();
+    expect(view.getByText('5 open tasks')).toBeTruthy();
     await fireEvent.press(view.getByTestId('task-status-all'));
     await fireEvent.press(view.getByTestId('task-t1'));
     await waitFor(() =>
       expect(view.getByTestId('task-t1').props.accessibilityState.checked).toBe(true),
     );
-    expect(view.getByText('4 open')).toBeTruthy();
+    expect(view.getByText('4 open tasks')).toBeTruthy();
     await fireEvent.press(view.getByTestId('task-t1'));
     await waitFor(() =>
       expect(view.getByTestId('task-t1').props.accessibilityState.checked).toBe(false),
     );
-    expect(view.getByText('5 open')).toBeTruthy();
+    expect(view.getByText('5 open tasks')).toBeTruthy();
     await fireEvent.press(view.getByTestId('task-t1'));
-    await waitFor(() => expect(view.getByText('4 open')).toBeTruthy());
+    await waitFor(() => expect(view.getByText('4 open tasks')).toBeTruthy());
     await fireEvent.press(view.getByTestId('edit-task-t1'));
     await fireEvent.changeText(view.getByTestId('task-edit-t1'), 'Revised weekly plan');
     await fireEvent(view.getByTestId('task-edit-t1'), 'submitEditing');
     await waitFor(() => expect(view.getByText('Revised weekly plan')).toBeTruthy());
     if (design === 'digital-workspace') {
       await fireEvent.press(view.getByTestId('nav-dashboard'));
-      await waitFor(() => expect(view.getByText('3 OPEN')).toBeTruthy());
+      await waitFor(() => expect(view.getByText('3 OPEN TASKS')).toBeTruthy());
     }
     expect(writes).toEqual([]);
   });
@@ -660,4 +827,57 @@ it('shows title and content limits without truncating the draft', async () => {
   await fireEvent.press(view.getByText(/← Page/));
   await waitFor(() => expect(view.getByText('Save failed')).toBeTruthy());
   expect(view.getByTestId('note-text').props.value).toBe(oversized);
+});
+
+describe.each(designs)('%s language switching with user records', (design) => {
+  it('keeps task titles and stored records unchanged across language and theme changes', async () => {
+    let savedLanguage: 'en' | 'de' | 'tr' = 'en';
+    let savedDesign: typeof design | 'modern-minimal' | 'elegant-planner' | 'digital-workspace' =
+      design;
+    const tasks = syntheticTasks();
+    const view = await nativeRender(
+      <LanguageProvider
+        repository={{
+          read: async () => savedLanguage,
+          write: async (language) => {
+            savedLanguage = language;
+          },
+        }}
+      >
+        <DesignProvider
+          repository={{
+            read: async () => savedDesign,
+            write: async (next) => {
+              savedDesign = next;
+            },
+          }}
+        >
+          <PrototypeApp
+            initialScreen="tasks"
+            calendarDependencies={syntheticCalendar()}
+            notesDependencies={syntheticNotes().deps}
+            tasksDependencies={tasks.deps}
+          />
+        </DesignProvider>
+      </LanguageProvider>,
+    );
+    await waitFor(() => expect(view.getByTestId('inline-task-entry')).toBeTruthy());
+    await fireEvent.changeText(view.getByTestId('inline-task-entry'), 'Calendar');
+    await fireEvent.press(view.getByTestId('task-create'));
+    await waitFor(() => expect(view.getAllByText('Calendar').length).toBeGreaterThan(1));
+    await fireEvent.press(view.getByTestId('nav-settings'));
+    await fireEvent.press(view.getByTestId('language-de'));
+    await waitFor(() =>
+      expect(view.getByTestId('language-de').props.accessibilityState.selected).toBe(true),
+    );
+    expect(view.getByTestId('nav-calendar').props.accessibilityLabel).toBe('Kalender');
+    const nextDesign = design === 'modern-minimal' ? 'elegant-planner' : 'modern-minimal';
+    await fireEvent.press(view.getByTestId(`design-${nextDesign}`));
+    await waitFor(() => expect(savedDesign).toBe(nextDesign));
+    await fireEvent.press(view.getByTestId('nav-tasks'));
+    expect(view.getByText('Calendar')).toBeTruthy();
+    const stored = await tasks.repository.listActive({ scope: 'all', view: 'all' });
+    expect(stored.some((task) => task.title === 'Calendar')).toBe(true);
+    expect(savedLanguage).toBe('de');
+  });
 });

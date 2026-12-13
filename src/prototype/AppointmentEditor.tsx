@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import type { PrototypeState } from './types';
+import { displayIsoDate } from './data';
 
 type Identity = 'modern' | 'planner' | 'workspace';
 
@@ -19,78 +20,124 @@ export function AppointmentEditor({
 }) {
   const colors = palette[identity];
   return (
-    <View style={[styles.form, { backgroundColor: colors.surface, borderColor: colors.line }]}>
+    <View
+      style={[styles.form, { backgroundColor: colors.surface, borderColor: colors.line }]}
+      accessibilityLabel={state.t(
+        state.appointmentEditing ? 'Edit appointment' : 'New appointment',
+      )}
+    >
       <Text style={[styles.heading, { color: colors.ink }]}>
-        {state.appointmentEditing ? 'Edit appointment' : 'New appointment'}
+        {state.appointmentEditing ? state.t('Edit appointment') : state.t('New appointment')}
       </Text>
       <Text
         testID="appointment-selected-date"
         style={[styles.selectedDate, { color: colors.muted }]}
       >
-        For {state.appointmentDraft.date}
+        {state.t('For')} {displayIsoDate(state.appointmentDraft.date, state.language)}
       </Text>
-      <TextInput
-        testID="appointment-title"
-        accessibilityLabel="Appointment title"
-        placeholder="Title"
-        value={state.appointmentDraft.title}
-        onChangeText={(title) => state.setAppointmentDraft({ title })}
-        style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
-      />
-      <TextInput
-        testID="appointment-date"
-        accessibilityLabel="Appointment date"
-        placeholder="YYYY-MM-DD"
-        value={state.appointmentDraft.date}
-        onChangeText={(date) => state.setAppointmentDraft({ date, startOccurrence: undefined })}
-        style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
-      />
-      <View style={styles.timeRow}>
+      <View style={styles.field}>
+        <Text nativeID="appointment-title-label" style={[styles.label, { color: colors.ink }]}>
+          {state.t('Title')}
+        </Text>
         <TextInput
-          testID="appointment-start"
-          accessibilityLabel="Start time"
-          placeholder="Start HH:MM"
-          value={state.appointmentDraft.start}
-          onChangeText={(start) => state.setAppointmentDraft({ start, startOccurrence: undefined })}
-          style={[styles.input, styles.timeInput, { borderColor: colors.line, color: colors.ink }]}
-        />
-        <TextInput
-          testID="appointment-end"
-          accessibilityLabel="End time"
-          placeholder="End HH:MM"
-          value={state.appointmentDraft.end}
-          onChangeText={(end) => state.setAppointmentDraft({ end, endOccurrence: undefined })}
-          style={[styles.input, styles.timeInput, { borderColor: colors.line, color: colors.ink }]}
+          testID="appointment-title"
+          accessibilityLabel={state.t('Title')}
+          accessibilityLabelledBy="appointment-title-label"
+          autoFocus
+          placeholder={state.t('Title')}
+          value={state.appointmentDraft.title}
+          onChangeText={(title) => state.setAppointmentDraft({ title })}
+          style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
         />
       </View>
-      <TextInput
-        testID="appointment-end-date"
-        accessibilityLabel="Appointment end date"
-        placeholder="End date YYYY-MM-DD"
-        value={state.appointmentDraft.endDate}
-        onChangeText={(endDate) => state.setAppointmentDraft({ endDate, endOccurrence: undefined })}
-        style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
-      />
-      <TextInput
-        testID="appointment-zone"
-        accessibilityLabel="Appointment time zone"
-        placeholder="IANA time zone"
-        value={state.appointmentDraft.timeZoneId}
-        onChangeText={(timeZoneId) =>
-          state.setAppointmentDraft({
-            timeZoneId,
-            startOccurrence: undefined,
-            endOccurrence: undefined,
-          })
-        }
-        style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
-      />
+      <View style={styles.field}>
+        <Text nativeID="appointment-date-label" style={[styles.label, { color: colors.ink }]}>
+          {state.t('Start date')}
+        </Text>
+        <TextInput
+          testID="appointment-date"
+          accessibilityLabel={state.t('Start date')}
+          accessibilityLabelledBy="appointment-date-label"
+          placeholder="YYYY-MM-DD"
+          value={state.appointmentDraft.date}
+          onChangeText={(date) => state.setAppointmentDraft({ date, startOccurrence: undefined })}
+          style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
+        />
+      </View>
+      <View style={styles.timeRow}>
+        <View style={[styles.field, styles.timeField]}>
+          <Text nativeID="appointment-start-label" style={[styles.label, { color: colors.ink }]}>
+            {state.t('Start time')}
+          </Text>
+          <TextInput
+            testID="appointment-start"
+            accessibilityLabel={state.t('Start time')}
+            accessibilityLabelledBy="appointment-start-label"
+            placeholder={state.t('Start HH:MM')}
+            value={state.appointmentDraft.start}
+            onChangeText={(start) =>
+              state.setAppointmentDraft({ start, startOccurrence: undefined })
+            }
+            style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
+          />
+        </View>
+        <View style={[styles.field, styles.timeField]}>
+          <Text nativeID="appointment-end-label" style={[styles.label, { color: colors.ink }]}>
+            {state.t('End time')}
+          </Text>
+          <TextInput
+            testID="appointment-end"
+            accessibilityLabel={state.t('End time')}
+            accessibilityLabelledBy="appointment-end-label"
+            placeholder={state.t('End HH:MM')}
+            value={state.appointmentDraft.end}
+            onChangeText={(end) => state.setAppointmentDraft({ end, endOccurrence: undefined })}
+            style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
+          />
+        </View>
+      </View>
+      <View style={styles.field}>
+        <Text nativeID="appointment-end-date-label" style={[styles.label, { color: colors.ink }]}>
+          {state.t('End date')}
+        </Text>
+        <TextInput
+          testID="appointment-end-date"
+          accessibilityLabel={state.t('End date')}
+          accessibilityLabelledBy="appointment-end-date-label"
+          placeholder={state.t('End date YYYY-MM-DD')}
+          value={state.appointmentDraft.endDate}
+          onChangeText={(endDate) =>
+            state.setAppointmentDraft({ endDate, endOccurrence: undefined })
+          }
+          style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
+        />
+      </View>
+      <View style={styles.field}>
+        <Text nativeID="appointment-zone-label" style={[styles.label, { color: colors.ink }]}>
+          {state.t('Time zone')}
+        </Text>
+        <TextInput
+          testID="appointment-zone"
+          accessibilityLabel={state.t('Time zone')}
+          accessibilityLabelledBy="appointment-zone-label"
+          placeholder={state.t('IANA time zone')}
+          value={state.appointmentDraft.timeZoneId}
+          onChangeText={(timeZoneId) =>
+            state.setAppointmentDraft({
+              timeZoneId,
+              startOccurrence: undefined,
+              endOccurrence: undefined,
+            })
+          }
+          style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
+        />
+      </View>
       <View style={styles.timeRow}>
         {(['work', 'personal'] as const).map((profile) => (
           <Pressable
             key={profile}
             testID={`appointment-profile-${profile}`}
-            accessibilityRole="button"
+            accessibilityRole="radio"
             accessibilityState={{ selected: state.appointmentDraft.profileKey === profile }}
             onPress={() => state.setAppointmentDraft({ profileKey: profile })}
             style={[
@@ -99,7 +146,9 @@ export function AppointmentEditor({
               state.appointmentDraft.profileKey === profile && { backgroundColor: colors.line },
             ]}
           >
-            <Text style={{ color: colors.ink }}>{profile === 'work' ? 'Work' : 'Personal'}</Text>
+            <Text style={{ color: colors.ink }}>
+              {profile === 'work' ? state.t('Work') : state.t('Personal')}
+            </Text>
           </Pressable>
         ))}
       </View>
@@ -107,14 +156,18 @@ export function AppointmentEditor({
         state.ambiguity(endpoint) ? (
           <View key={endpoint}>
             <Text style={{ color: colors.muted }}>
-              {endpoint === 'start' ? 'Start' : 'End'} occurs twice. Choose an occurrence:
+              {state.t(
+                endpoint === 'start'
+                  ? 'Start occurs twice. Choose an occurrence:'
+                  : 'End occurs twice. Choose an occurrence:',
+              )}
             </Text>
             <View style={styles.timeRow}>
               {(['earlier', 'later'] as const).map((choice) => (
                 <Pressable
                   key={choice}
                   testID={`appointment-${endpoint}-${choice}`}
-                  accessibilityRole="button"
+                  accessibilityRole="radio"
                   accessibilityState={{
                     selected:
                       state.appointmentDraft[
@@ -131,7 +184,7 @@ export function AppointmentEditor({
                   style={[styles.choice, { borderColor: colors.line }]}
                 >
                   <Text style={{ color: colors.ink }}>
-                    {choice === 'earlier' ? 'Earlier' : 'Later'}
+                    {choice === 'earlier' ? state.t('Earlier') : state.t('Later')}
                   </Text>
                 </Pressable>
               ))}
@@ -147,13 +200,13 @@ export function AppointmentEditor({
         style={styles.action}
       >
         <Text style={{ color: colors.muted }}>
-          {state.appointmentDetailsExpanded ? 'Hide details' : 'More details'}
+          {state.appointmentDetailsExpanded ? state.t('Hide details') : state.t('More details')}
         </Text>
       </Pressable>
       {state.appointmentDetailsExpanded ? (
         <TextInput
-          accessibilityLabel="Appointment details"
-          placeholder="Details (optional)"
+          accessibilityLabel={state.t('Appointment details')}
+          placeholder={state.t('Details (optional)')}
           value={state.appointmentDraft.details}
           onChangeText={(details) => state.setAppointmentDraft({ details })}
           style={[styles.input, { borderColor: colors.line, color: colors.ink }]}
@@ -171,21 +224,22 @@ export function AppointmentEditor({
           onPress={state.cancelAppointmentEditor}
           style={styles.action}
         >
-          <Text style={{ color: colors.muted }}>Cancel</Text>
+          <Text style={{ color: colors.muted }}>{state.t('Cancel')}</Text>
         </Pressable>
         <Pressable
           testID="appointment-save"
           accessibilityRole="button"
           accessibilityState={{ disabled: state.appointmentBusy }}
+          disabled={state.appointmentBusy}
           onPress={state.saveAppointment}
           style={styles.action}
         >
           <Text style={[styles.save, { color: colors.ink }]}>
             {state.appointmentBusy
-              ? 'Saving…'
+              ? state.t('Saving…')
               : state.appointmentEditing
-                ? 'Save changes'
-                : 'Add appointment'}
+                ? state.t('Save changes')
+                : state.t('Add appointment')}
           </Text>
         </Pressable>
       </View>
@@ -197,6 +251,8 @@ const styles = StyleSheet.create({
   form: { borderWidth: 1, borderRadius: 12, padding: 14, gap: 10, marginTop: 12 },
   heading: { fontSize: 17, fontWeight: '700' },
   selectedDate: { fontSize: 13, marginTop: -4 },
+  field: { gap: 4, minWidth: 0 },
+  label: { fontSize: 13, fontWeight: '600' },
   input: {
     minHeight: 44,
     borderWidth: 1,
@@ -206,7 +262,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   timeRow: { flexDirection: 'row', gap: 10 },
-  timeInput: { flex: 1, minWidth: 0 },
+  timeField: { flex: 1 },
   choice: {
     minHeight: 44,
     borderWidth: 1,

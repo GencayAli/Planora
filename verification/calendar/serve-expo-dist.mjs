@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('../../dist/', import.meta.url)));
+const root = resolve(
+  process.env.PLANORA_WEB_DIST || fileURLToPath(new URL('../../dist/', import.meta.url)),
+);
 const port = Number(process.env.PLANORA_WEB_PORT || 47184);
 createServer(async (request, response) => {
   try {
@@ -25,18 +27,18 @@ createServer(async (request, response) => {
     response.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
     response.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     response.setHeader('Cache-Control', 'no-store');
-    response.setHeader(
-      'Content-Type',
-      pathname.endsWith('.js')
-        ? 'text/javascript'
-        : pathname.endsWith('.css')
-          ? 'text/css'
-          : pathname.endsWith('.wasm')
-            ? 'application/wasm'
-            : pathname.endsWith('.png')
-              ? 'image/png'
-              : 'text/html',
-    );
+    const extension = pathname.slice(pathname.lastIndexOf('.') + 1).toLowerCase();
+    const contentTypes = {
+      js: 'text/javascript',
+      css: 'text/css',
+      wasm: 'application/wasm',
+      png: 'image/png',
+      json: 'application/json',
+      webmanifest: 'application/manifest+json',
+      svg: 'image/svg+xml',
+      ico: 'image/x-icon',
+    };
+    response.setHeader('Content-Type', contentTypes[extension] || 'text/html');
     response.end(body);
   } catch (error) {
     response.statusCode = 404;

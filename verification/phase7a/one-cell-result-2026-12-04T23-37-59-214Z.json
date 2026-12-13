@@ -1,0 +1,3915 @@
+{
+  "phase": "7A-1.2",
+  "startedAt": "2026-12-04T23:37:59.215Z",
+  "status": "FAIL",
+  "failingStage": null,
+  "chrome": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "fileVersion": "158.0.8127.91",
+    "cdpVersion": "Chrome/158.0.8127.91",
+    "launchArgs": [
+      "--headless=new",
+      "--enable-automation",
+      "--remote-debugging-port=0",
+      "--user-data-dir=<DISPOSABLE_PROFILE>",
+      "--no-first-run",
+      "about:blank"
+    ],
+    "profilePath": "<system-temp>/planora-phase7a12-5aGNqB",
+    "rootPid": 25960,
+    "exitCode": null,
+    "exitSignal": "SIGTERM",
+    "exitAt": 8949,
+    "stderr": "[25960:8048:1205/003759.542:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[25960:8048:1205/003759.542:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:58073/devtools/browser/af9dc037-202f-4ad5-b3a6-2230fa4f1cc2\r\n",
+    "stdout": ""
+  },
+  "cdp": {
+    "port": 58073,
+    "endpoint": "/devtools/browser/af9dc037-202f-4ad5-b3a6-2230fa4f1cc2",
+    "connected": true,
+    "disconnections": [
+      { "connection": "browser", "reason": "1000 ", "atMs": 8905 },
+      { "connection": "page", "reason": "1000 ", "atMs": 8907 }
+    ],
+    "owned": true
+  },
+  "stages": [
+    {
+      "stage": "A.chrome-process",
+      "atMs": 197,
+      "pid": 25960,
+      "fileVersion": "158.0.8127.91"
+    },
+    {
+      "stage": "B.cdp-endpoint",
+      "atMs": 452,
+      "port": 58073,
+      "endpointFromProfile": true
+    },
+    {
+      "stage": "C.cdp-connect",
+      "atMs": 466,
+      "product": "Chrome/158.0.8127.91",
+      "profileVerified": true
+    },
+    { "stage": "D.blank-navigation", "atMs": 527, "url": "about:blank" },
+    {
+      "stage": "E.local-origin",
+      "atMs": 649,
+      "url": "http://127.0.0.1:47473/",
+      "httpStatus": 200
+    },
+    {
+      "stage": "F.planora-navigation",
+      "atMs": 786,
+      "url": "http://127.0.0.1:47473/",
+      "frameId": "4650E71B0DB2D2B6E693DB8412BCD9F2"
+    },
+    { "stage": "G.app-initialization", "atMs": 1018, "navMounted": true },
+    {
+      "stage": "H.today-interactive",
+      "atMs": 1026,
+      "navLabel": "Today",
+      "navSelected": "true",
+      "navAttributes": [
+        ["aria-controls", "planora-navigation-panel"],
+        ["aria-label", "Today"],
+        ["role", "tab"],
+        ["aria-selected", "true"],
+        ["tabindex", "0"],
+        [
+          "class",
+          "css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1mxhqmb r-1777fci r-lzsi8w r-1d9yedq r-adacv r-1q42mak r-1q1hdkt"
+        ],
+        ["id", "planora-navigation-tab-dashboard"],
+        ["data-testid", "nav-dashboard"]
+      ],
+      "calendarLabel": "Calendar",
+      "tasksLabel": "All tasks",
+      "calendarRole": "button",
+      "tasksRole": "button"
+    },
+    {
+      "stage": "single-matrix-cell",
+      "atMs": 1103,
+      "assertions": {
+        "selectedEnglishToday": true,
+        "headings": true,
+        "actionsNamed": true,
+        "targets44": true,
+        "noHorizontalOverflow": true,
+        "scrollable": true,
+        "noJsErrors": true,
+        "noConsoleErrors": false
+      },
+      "screenshot": "one-cell-today-1280x800-2026-12-04T23-37-59-214Z.png"
+    },
+    {
+      "stage": "navigation-semantic-smoke",
+      "atMs": 8849,
+      "status": "PASS",
+      "checks": 59
+    }
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "console": [
+      "http://127.0.0.1:47473/favicon.ico Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "loading": ["404 http://127.0.0.1:47473/favicon.ico"],
+    "crashes": []
+  },
+  "cell": {
+    "theme": "modern-minimal (fresh-profile default)",
+    "language": "en (fresh-profile default)",
+    "viewport": "1280x800",
+    "destination": "Today",
+    "assertions": {
+      "selectedEnglishToday": true,
+      "headings": true,
+      "actionsNamed": true,
+      "targets44": true,
+      "noHorizontalOverflow": true,
+      "scrollable": true,
+      "noJsErrors": true,
+      "noConsoleErrors": false
+    },
+    "measurement": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "rootWidth": 1280,
+      "bodyWidth": 1280,
+      "rootHeight": 800,
+      "bodyHeight": 800,
+      "scrollContainers": 0,
+      "nav": {
+        "x": 8.5,
+        "y": 86,
+        "width": 74,
+        "height": 64,
+        "right": 82.5,
+        "bottom": 150
+      },
+      "calendarAction": {
+        "x": 1021.921875,
+        "y": 184,
+        "width": 74.078125,
+        "height": 44,
+        "right": 1096,
+        "bottom": 228
+      },
+      "tasksAction": {
+        "x": 1025.203125,
+        "y": 320,
+        "width": 70.796875,
+        "height": 44,
+        "right": 1096,
+        "bottom": 364
+      },
+      "hasToday": true,
+      "hasUpNext": true,
+      "hasToDo": true,
+      "activeLanguage": "en"
+    },
+    "screenshot": "one-cell-today-1280x800-2026-12-04T23-37-59-214Z.png",
+    "status": "FAIL",
+    "visualReview": {
+      "reviewedScreenshot": "one-cell-today-1280x800-2026-12-04T23-37-59-214Z.png",
+      "observation": "At 1280x800 the visible Today text, left navigation, and primary actions are readable without apparent clipping; selected-state and focus semantics are established by DOM and keyboard checks, not the screenshot."
+    }
+  },
+  "navigationSmoke": {
+    "status": "PASS",
+    "checks": [
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "dashboard",
+        "context": "original cell",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "de",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "tr",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "en",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "de",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "elegant-planner",
+        "language": "tr",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "en",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "de",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Heute",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Kalender",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notizen",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Aufgaben",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Einstellungen",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "calendar",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "notes",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "tasks",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "settings",
+        "context": "transition",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "keyboard arrow",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": true
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        },
+        "focus": {
+          "focused": true,
+          "focusVisible": true,
+          "outlineWidth": "3px"
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "notes",
+        "context": "nested notebook",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "notes",
+        "context": "nested section",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "direct route",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "dashboard",
+        "context": "reload",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "calendar",
+        "context": "direct route",
+        "pass": true,
+        "actual": {
+          "url": "/calendar",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "calendar",
+        "context": "reload",
+        "pass": true,
+        "actual": {
+          "url": "/calendar",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-calendar"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "notes",
+        "context": "direct route",
+        "pass": true,
+        "actual": {
+          "url": "/notes",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "notes",
+        "context": "reload",
+        "pass": true,
+        "actual": {
+          "url": "/notes",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "tasks",
+        "context": "direct route",
+        "pass": true,
+        "actual": {
+          "url": "/tasks",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "tasks",
+        "context": "reload",
+        "pass": true,
+        "actual": {
+          "url": "/tasks",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-tasks"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "settings",
+        "context": "direct route",
+        "pass": true,
+        "actual": {
+          "url": "/settings",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "digital-workspace",
+        "language": "tr",
+        "destination": "settings",
+        "context": "reload",
+        "pass": true,
+        "actual": {
+          "url": "/settings",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-settings"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Bugün",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Takvim",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notlar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Görevler",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Ayarlar",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            }
+          ]
+        }
+      }
+    ],
+    "failures": []
+  },
+  "cleanup": {
+    "chromeStopped": true,
+    "serverStopped": true,
+    "profileRemoved": true
+  },
+  "finishedAt": "2026-12-04T23:38:08.335Z"
+}

@@ -1,0 +1,3057 @@
+{
+  "phase": "7A-1.5",
+  "startedAt": "2026-12-05T21:46:11.496Z",
+  "status": "ISSUES_RECORDED",
+  "failingStage": null,
+  "chrome": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "fileVersion": "158.0.8127.91",
+    "cdpVersion": "Chrome/158.0.8127.91",
+    "launchArgs": [
+      "--headless=new",
+      "--enable-automation",
+      "--remote-debugging-port=0",
+      "--user-data-dir=<DISPOSABLE_PROFILE>",
+      "--no-first-run",
+      "about:blank"
+    ],
+    "profilePath": "<system-temp>/planora-phase7a14-70pf3C",
+    "rootPid": 33300,
+    "exitCode": null,
+    "exitSignal": "SIGTERM",
+    "exitAt": 9736,
+    "stderr": "[33300:33884:1205/224612.539:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[33300:33884:1205/224612.539:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:56222/devtools/browser/851db6ad-3e4d-4866-9eff-3f2f236cccad\r\n",
+    "stdout": ""
+  },
+  "cdp": {
+    "port": 56222,
+    "endpoint": "/devtools/browser/851db6ad-3e4d-4866-9eff-3f2f236cccad",
+    "connected": true,
+    "disconnections": [
+      { "connection": "browser", "reason": "1000 ", "atMs": 9275 },
+      { "connection": "page", "reason": "1000 ", "atMs": 9276 }
+    ],
+    "owned": true
+  },
+  "stages": [
+    {
+      "stage": "A.chrome-process",
+      "atMs": 671,
+      "pid": 33300,
+      "version": "158.0.8127.91"
+    },
+    {
+      "stage": "B.cdp-endpoint",
+      "atMs": 1440,
+      "port": 56222,
+      "endpointFromProfile": true
+    },
+    {
+      "stage": "C.cdp-connect",
+      "atMs": 1548,
+      "product": "Chrome/158.0.8127.91",
+      "profileVerified": true
+    },
+    { "stage": "D.blank-navigation", "atMs": 1729, "url": "about:blank" },
+    {
+      "stage": "E.local-origin",
+      "atMs": 2298,
+      "url": "http://127.0.0.1:47474/",
+      "status": 200,
+      "buildIdentity": "planora-shell-4ec1fa4fbe1d"
+    },
+    {
+      "stage": "F.planora-navigation",
+      "atMs": 3146,
+      "url": "http://127.0.0.1:47474/"
+    },
+    { "stage": "G.app-initialization", "atMs": 4209, "ready": true },
+    {
+      "stage": "synthetic-baseline",
+      "atMs": 6419,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    },
+    {
+      "stage": "synthetic-final",
+      "atMs": 9266,
+      "counts": {
+        "appointment": 1,
+        "task": 1,
+        "notebook": 1,
+        "section": 1,
+        "page": 1
+      },
+      "observedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10"
+    }
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "console": [],
+    "loading": [],
+    "crashes": []
+  },
+  "buildIdentity": "planora-shell-4ec1fa4fbe1d",
+  "plan": {
+    "formalRetest": [
+      "modern-minimal/en/1280x800/dashboard",
+      "modern-minimal/en/1280x800/notes",
+      "modern-minimal/en/390x844/notes"
+    ]
+  },
+  "cells": [
+    {
+      "id": "modern-minimal/en/360x640/dashboard",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/360x640/calendar",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/360x640/notes",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/360x640/tasks",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/360x640/settings",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/390x844/dashboard",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/390x844/calendar",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/390x844/notes",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "FAIL",
+      "group": "formal-retest",
+      "buildIdentity": "planora-shell-4ec1fa4fbe1d",
+      "expected": {
+        "navigation": "Five catalog names, one selected tab, four inactive tabs, tablist and panel relationship",
+        "documentLanguage": "en",
+        "target": "Destination navigation and primary action at least 44x44 CSS px",
+        "layout": "No unintended horizontal document overflow, clipped labels, or unreachable actions",
+        "calendar": "not applicable",
+        "errors": "No console/resource error or JavaScript exception",
+        "human": [
+          "Screenshot readability and visual identity",
+          "Language quality where applicable",
+          "Screen-reader and keyboard experience",
+          "Zoom, contrast, reduced motion where applicable"
+        ]
+      },
+      "assertions": {
+        "appReady": true,
+        "localizedNavigation": true,
+        "documentLanguage": true,
+        "localizedPrimaryLabel": true,
+        "navigationAndPrimaryTargets44": true,
+        "keyboardFocus": false,
+        "noHorizontalOverflow": true,
+        "noClippingIndicator": true,
+        "verticalScrollAvailable": true,
+        "calendarWeekdays": true,
+        "noConsoleErrors": true,
+        "noJsExceptions": true,
+        "noResourceErrors": true,
+        "noTargetCrash": true,
+        "noFaviconError": true
+      },
+      "measurement": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "rootWidth": 390,
+        "bodyWidth": 390,
+        "rootHeight": 844,
+        "bodyHeight": 844,
+        "nav": {
+          "x": 8.5,
+          "y": 224,
+          "width": 74,
+          "height": 64,
+          "right": 82.5,
+          "bottom": 288
+        },
+        "primary": {
+          "x": 116,
+          "y": 279,
+          "width": 250,
+          "height": 44,
+          "right": 366,
+          "bottom": 323
+        },
+        "primaryLabel": "+ New notebook",
+        "hasTarget": true,
+        "clippedText": [],
+        "actualDays": null,
+        "expectedDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "scrollContainers": 0
+      },
+      "focus": {
+        "focused": false,
+        "visible": false,
+        "outline": "3px",
+        "initialFocused": null,
+        "transitions": [
+          {
+            "key": "ArrowRight",
+            "expected": "tasks",
+            "selectedInTime": false,
+            "selected": "notes",
+            "focused": null
+          },
+          {
+            "key": "ArrowLeft",
+            "expected": "notes",
+            "selectedInTime": true,
+            "selected": "notes",
+            "focused": null
+          }
+        ],
+        "passedTransitions": false
+      },
+      "browserErrors": {
+        "consoleErrors": [],
+        "jsExceptions": [],
+        "resourceErrors": [],
+        "crashes": []
+      },
+      "screenshot": "verification/phase7a/formal-retest-7a15-2026-12-05T21-46-11-492Z/modern-minimal__en__390x844__notes.png",
+      "automatedPass": false,
+      "pending": null,
+      "durationMs": 1687
+    },
+    {
+      "id": "modern-minimal/en/390x844/tasks",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/390x844/settings",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/768x1024/dashboard",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/768x1024/calendar",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/768x1024/notes",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/768x1024/tasks",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/768x1024/settings",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1280x800/dashboard",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "PENDING",
+      "group": "formal-retest",
+      "buildIdentity": "planora-shell-4ec1fa4fbe1d",
+      "expected": {
+        "navigation": "Five catalog names, one selected tab, four inactive tabs, tablist and panel relationship",
+        "documentLanguage": "en",
+        "target": "Destination navigation and primary action at least 44x44 CSS px",
+        "layout": "No unintended horizontal document overflow, clipped labels, or unreachable actions",
+        "calendar": "not applicable",
+        "errors": "No console/resource error or JavaScript exception",
+        "human": [
+          "Screenshot readability and visual identity",
+          "Language quality where applicable",
+          "Screen-reader and keyboard experience",
+          "Zoom, contrast, reduced motion where applicable"
+        ]
+      },
+      "assertions": {
+        "appReady": true,
+        "localizedNavigation": true,
+        "documentLanguage": true,
+        "localizedPrimaryLabel": true,
+        "navigationAndPrimaryTargets44": true,
+        "keyboardFocus": true,
+        "noHorizontalOverflow": true,
+        "noClippingIndicator": true,
+        "verticalScrollAvailable": true,
+        "calendarWeekdays": true,
+        "noConsoleErrors": true,
+        "noJsExceptions": true,
+        "noResourceErrors": true,
+        "noTargetCrash": true,
+        "noFaviconError": true
+      },
+      "measurement": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "rootWidth": 1280,
+        "bodyWidth": 1280,
+        "rootHeight": 800,
+        "bodyHeight": 800,
+        "nav": {
+          "x": 8.5,
+          "y": 86,
+          "width": 74,
+          "height": 64,
+          "right": 82.5,
+          "bottom": 150
+        },
+        "primary": {
+          "x": 1021.921875,
+          "y": 184,
+          "width": 74.078125,
+          "height": 44,
+          "right": 1096,
+          "bottom": 228
+        },
+        "primaryLabel": "Calendar",
+        "hasTarget": true,
+        "clippedText": [],
+        "actualDays": null,
+        "expectedDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "scrollContainers": 0
+      },
+      "focus": {
+        "focused": true,
+        "visible": true,
+        "outline": "3px",
+        "initialFocused": "dashboard",
+        "transitions": [
+          {
+            "key": "ArrowRight",
+            "expected": "calendar",
+            "selectedInTime": true,
+            "selected": "calendar",
+            "focused": "calendar"
+          },
+          {
+            "key": "ArrowLeft",
+            "expected": "dashboard",
+            "selectedInTime": true,
+            "selected": "dashboard",
+            "focused": "dashboard"
+          }
+        ],
+        "passedTransitions": true
+      },
+      "browserErrors": {
+        "consoleErrors": [],
+        "jsExceptions": [],
+        "resourceErrors": [],
+        "crashes": []
+      },
+      "screenshot": "verification/phase7a/formal-retest-7a15-2026-12-05T21-46-11-492Z/modern-minimal__en__1280x800__dashboard.png",
+      "automatedPass": true,
+      "pending": "Human visual, language, and assistive review not yet recorded",
+      "durationMs": 598
+    },
+    {
+      "id": "modern-minimal/en/1280x800/calendar",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1280x800/notes",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "PENDING",
+      "group": "formal-retest",
+      "buildIdentity": "planora-shell-4ec1fa4fbe1d",
+      "expected": {
+        "navigation": "Five catalog names, one selected tab, four inactive tabs, tablist and panel relationship",
+        "documentLanguage": "en",
+        "target": "Destination navigation and primary action at least 44x44 CSS px",
+        "layout": "No unintended horizontal document overflow, clipped labels, or unreachable actions",
+        "calendar": "not applicable",
+        "errors": "No console/resource error or JavaScript exception",
+        "human": [
+          "Screenshot readability and visual identity",
+          "Language quality where applicable",
+          "Screen-reader and keyboard experience",
+          "Zoom, contrast, reduced motion where applicable"
+        ]
+      },
+      "assertions": {
+        "appReady": true,
+        "localizedNavigation": true,
+        "documentLanguage": true,
+        "localizedPrimaryLabel": true,
+        "navigationAndPrimaryTargets44": true,
+        "keyboardFocus": true,
+        "noHorizontalOverflow": true,
+        "noClippingIndicator": true,
+        "verticalScrollAvailable": true,
+        "calendarWeekdays": true,
+        "noConsoleErrors": true,
+        "noJsExceptions": true,
+        "noResourceErrors": true,
+        "noTargetCrash": true,
+        "noFaviconError": true
+      },
+      "measurement": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "rootWidth": 1280,
+        "bodyWidth": 1280,
+        "rootHeight": 800,
+        "bodyHeight": 800,
+        "nav": {
+          "x": 8.5,
+          "y": 224,
+          "width": 74,
+          "height": 64,
+          "right": 82.5,
+          "bottom": 288
+        },
+        "primary": {
+          "x": 116,
+          "y": 297,
+          "width": 980,
+          "height": 44,
+          "right": 1096,
+          "bottom": 341
+        },
+        "primaryLabel": "+ New notebook",
+        "hasTarget": true,
+        "clippedText": [],
+        "actualDays": null,
+        "expectedDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "scrollContainers": 0
+      },
+      "focus": {
+        "focused": true,
+        "visible": true,
+        "outline": "3px",
+        "initialFocused": "notes",
+        "transitions": [
+          {
+            "key": "ArrowRight",
+            "expected": "tasks",
+            "selectedInTime": true,
+            "selected": "tasks",
+            "focused": "tasks"
+          },
+          {
+            "key": "ArrowLeft",
+            "expected": "notes",
+            "selectedInTime": true,
+            "selected": "notes",
+            "focused": "notes"
+          }
+        ],
+        "passedTransitions": true
+      },
+      "browserErrors": {
+        "consoleErrors": [],
+        "jsExceptions": [],
+        "resourceErrors": [],
+        "crashes": []
+      },
+      "screenshot": "verification/phase7a/formal-retest-7a15-2026-12-05T21-46-11-492Z/modern-minimal__en__1280x800__notes.png",
+      "automatedPass": true,
+      "pending": "Human visual, language, and assistive review not yet recorded",
+      "durationMs": 190
+    },
+    {
+      "id": "modern-minimal/en/1280x800/tasks",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1280x800/settings",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1920x1080/dashboard",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1920x1080/calendar",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1920x1080/notes",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1920x1080/tasks",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/en/1920x1080/settings",
+      "theme": "modern-minimal",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/360x640/dashboard",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/360x640/calendar",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/360x640/notes",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/360x640/tasks",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/360x640/settings",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/390x844/dashboard",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/390x844/calendar",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/390x844/notes",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/390x844/tasks",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/390x844/settings",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/768x1024/dashboard",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/768x1024/calendar",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/768x1024/notes",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/768x1024/tasks",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/768x1024/settings",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1280x800/dashboard",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1280x800/calendar",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1280x800/notes",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1280x800/tasks",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1280x800/settings",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1920x1080/dashboard",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1920x1080/calendar",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1920x1080/notes",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1920x1080/tasks",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/de/1920x1080/settings",
+      "theme": "modern-minimal",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/360x640/dashboard",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/360x640/calendar",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/360x640/notes",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/360x640/tasks",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/360x640/settings",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/390x844/dashboard",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/390x844/calendar",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/390x844/notes",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/390x844/tasks",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/390x844/settings",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/768x1024/dashboard",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/768x1024/calendar",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/768x1024/notes",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/768x1024/tasks",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/768x1024/settings",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1280x800/dashboard",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1280x800/calendar",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1280x800/notes",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1280x800/tasks",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1280x800/settings",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1920x1080/dashboard",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1920x1080/calendar",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1920x1080/notes",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1920x1080/tasks",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "modern-minimal/tr/1920x1080/settings",
+      "theme": "modern-minimal",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/360x640/dashboard",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/360x640/calendar",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/360x640/notes",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/360x640/tasks",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/360x640/settings",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/390x844/dashboard",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/390x844/calendar",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/390x844/notes",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/390x844/tasks",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/390x844/settings",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/768x1024/dashboard",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/768x1024/calendar",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/768x1024/notes",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/768x1024/tasks",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/768x1024/settings",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1280x800/dashboard",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1280x800/calendar",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1280x800/notes",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1280x800/tasks",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1280x800/settings",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1920x1080/dashboard",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1920x1080/calendar",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1920x1080/notes",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1920x1080/tasks",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/en/1920x1080/settings",
+      "theme": "elegant-planner",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/360x640/dashboard",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/360x640/calendar",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/360x640/notes",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/360x640/tasks",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/360x640/settings",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/390x844/dashboard",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/390x844/calendar",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/390x844/notes",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/390x844/tasks",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/390x844/settings",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/768x1024/dashboard",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/768x1024/calendar",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/768x1024/notes",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/768x1024/tasks",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/768x1024/settings",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1280x800/dashboard",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1280x800/calendar",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1280x800/notes",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1280x800/tasks",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1280x800/settings",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1920x1080/dashboard",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1920x1080/calendar",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1920x1080/notes",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1920x1080/tasks",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/de/1920x1080/settings",
+      "theme": "elegant-planner",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/360x640/dashboard",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/360x640/calendar",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/360x640/notes",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/360x640/tasks",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/360x640/settings",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/390x844/dashboard",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/390x844/calendar",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/390x844/notes",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/390x844/tasks",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/390x844/settings",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/768x1024/dashboard",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/768x1024/calendar",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/768x1024/notes",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/768x1024/tasks",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/768x1024/settings",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1280x800/dashboard",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1280x800/calendar",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1280x800/notes",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1280x800/tasks",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1280x800/settings",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1920x1080/dashboard",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1920x1080/calendar",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1920x1080/notes",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1920x1080/tasks",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "elegant-planner/tr/1920x1080/settings",
+      "theme": "elegant-planner",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/360x640/dashboard",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/360x640/calendar",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/360x640/notes",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/360x640/tasks",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/360x640/settings",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/390x844/dashboard",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/390x844/calendar",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/390x844/notes",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/390x844/tasks",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/390x844/settings",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/768x1024/dashboard",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/768x1024/calendar",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/768x1024/notes",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/768x1024/tasks",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/768x1024/settings",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1280x800/dashboard",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1280x800/calendar",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1280x800/notes",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1280x800/tasks",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1280x800/settings",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1920x1080/dashboard",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1920x1080/calendar",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1920x1080/notes",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1920x1080/tasks",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/en/1920x1080/settings",
+      "theme": "digital-workspace",
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/360x640/dashboard",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/360x640/calendar",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/360x640/notes",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/360x640/tasks",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/360x640/settings",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/390x844/dashboard",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/390x844/calendar",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/390x844/notes",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/390x844/tasks",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/390x844/settings",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/768x1024/dashboard",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/768x1024/calendar",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/768x1024/notes",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/768x1024/tasks",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "spot",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/768x1024/settings",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1280x800/dashboard",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1280x800/calendar",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1280x800/notes",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1280x800/tasks",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1280x800/settings",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1920x1080/dashboard",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1920x1080/calendar",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1920x1080/notes",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1920x1080/tasks",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/de/1920x1080/settings",
+      "theme": "digital-workspace",
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/360x640/dashboard",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/360x640/calendar",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/360x640/notes",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/360x640/tasks",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/360x640/settings",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 360,
+      "height": 640,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/390x844/dashboard",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/390x844/calendar",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/390x844/notes",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/390x844/tasks",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/390x844/settings",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 390,
+      "height": 844,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/768x1024/dashboard",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/768x1024/calendar",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/768x1024/notes",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/768x1024/tasks",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/768x1024/settings",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 768,
+      "height": 1024,
+      "destination": "settings",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1280x800/dashboard",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "dashboard",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1280x800/calendar",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "calendar",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1280x800/notes",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "notes",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1280x800/tasks",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "tasks",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1280x800/settings",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1280,
+      "height": 800,
+      "destination": "settings",
+      "tier": "mandatory",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1920x1080/dashboard",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "dashboard",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1920x1080/calendar",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "calendar",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1920x1080/notes",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "notes",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1920x1080/tasks",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "tasks",
+      "tier": "supplementary",
+      "status": "UNTESTED"
+    },
+    {
+      "id": "digital-workspace/tr/1920x1080/settings",
+      "theme": "digital-workspace",
+      "language": "tr",
+      "width": 1920,
+      "height": 1080,
+      "destination": "settings",
+      "tier": "spot",
+      "status": "UNTESTED"
+    }
+  ],
+  "defects": [
+    {
+      "id": "AUTO-001",
+      "severity": "pending triage",
+      "cellId": "modern-minimal/en/390x844/notes",
+      "failures": ["keyboardFocus"],
+      "expected": {
+        "navigation": "Five catalog names, one selected tab, four inactive tabs, tablist and panel relationship",
+        "documentLanguage": "en",
+        "target": "Destination navigation and primary action at least 44x44 CSS px",
+        "layout": "No unintended horizontal document overflow, clipped labels, or unreachable actions",
+        "calendar": "not applicable",
+        "errors": "No console/resource error or JavaScript exception",
+        "human": [
+          "Screenshot readability and visual identity",
+          "Language quality where applicable",
+          "Screen-reader and keyboard experience",
+          "Zoom, contrast, reduced motion where applicable"
+        ]
+      },
+      "actual": {
+        "measurement": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "rootWidth": 390,
+          "bodyWidth": 390,
+          "rootHeight": 844,
+          "bodyHeight": 844,
+          "nav": {
+            "x": 8.5,
+            "y": 224,
+            "width": 74,
+            "height": 64,
+            "right": 82.5,
+            "bottom": 288
+          },
+          "primary": {
+            "x": 116,
+            "y": 279,
+            "width": 250,
+            "height": 44,
+            "right": 366,
+            "bottom": 323
+          },
+          "primaryLabel": "+ New notebook",
+          "hasTarget": true,
+          "clippedText": [],
+          "actualDays": null,
+          "expectedDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          "scrollContainers": 0
+        },
+        "browserErrors": {
+          "consoleErrors": [],
+          "jsExceptions": [],
+          "resourceErrors": [],
+          "crashes": []
+        }
+      },
+      "screenshot": "verification/phase7a/formal-retest-7a15-2026-12-05T21-46-11-492Z/modern-minimal__en__390x844__notes.png",
+      "suspectedComponent": "pending triage",
+      "rootCause": "UNKNOWN",
+      "reproduction": "Select modern-minimal, en, 390x844, notes"
+    }
+  ],
+  "stageResults": [
+    {
+      "stage": "formal-retest",
+      "durationMs": 2477,
+      "pending": 2,
+      "failed": 1,
+      "blocked": 0
+    }
+  ],
+  "assertionTotals": { "passed": 44, "failed": 1, "unverified": 0 },
+  "navigationSmoke": {
+    "status": "NOT_RUN",
+    "checks": [
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "dashboard",
+        "context": "matrix modern-minimal/en/1280x800/dashboard",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-dashboard"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "notes",
+        "context": "matrix modern-minimal/en/1280x800/notes",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": true
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": false
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      },
+      {
+        "theme": "modern-minimal",
+        "language": "en",
+        "destination": "notes",
+        "context": "matrix modern-minimal/en/390x844/notes",
+        "pass": true,
+        "actual": {
+          "url": "/",
+          "language": "en",
+          "listRole": "tablist",
+          "panel": {
+            "role": "tabpanel",
+            "labelledBy": "planora-navigation-tab-notes"
+          },
+          "tabs": [
+            {
+              "id": "dashboard",
+              "role": "tab",
+              "label": "Today",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "calendar",
+              "role": "tab",
+              "label": "Calendar",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "notes",
+              "role": "tab",
+              "label": "Notes",
+              "selected": "true",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "0",
+              "focused": true
+            },
+            {
+              "id": "tasks",
+              "role": "tab",
+              "label": "Tasks",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            },
+            {
+              "id": "settings",
+              "role": "tab",
+              "label": "Settings",
+              "selected": "false",
+              "controls": "planora-navigation-panel",
+              "tabIndex": "-1",
+              "focused": false
+            }
+          ]
+        }
+      }
+    ],
+    "failures": []
+  },
+  "favicon": {},
+  "documentLanguage": { "checks": [] },
+  "content": {
+    "fixture": {
+      "appointment": "Calendar Grüße – Çağrı",
+      "task": "Task Straße – İpek",
+      "notebook": "Notebook Grüße – Şule",
+      "section": "Section München – Çağrı",
+      "page": "Page Ä Ö Ü – İ ı ğ ç",
+      "body": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç"
+    },
+    "fixtureDefinitionFingerprint": "431fe70c1190ac160eeffbe328a96d31ffd9d953b4db48f825650897e353ad5e",
+    "appointmentDate": "2026-12-05",
+    "checks": [
+      {
+        "context": "baseline",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "first visit modern-minimal/en",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      },
+      {
+        "context": "after 7A15 formal retest",
+        "language": "en",
+        "taskVisible": true,
+        "notebookVisible": true,
+        "sectionVisible": true,
+        "pageVisible": true,
+        "counts": { "task": 1, "notebook": 1, "section": 1, "page": 1 },
+        "taskTitle": "Task Straße – İpek",
+        "noteText": "Calendar Tasks Notes | Grüße Straße Ä Ö Ü ß | Çağrı İpek Şule ı ğ ç",
+        "noteMatches": true,
+        "saved": true,
+        "documentLanguage": "en",
+        "pass": true
+      }
+    ],
+    "baselineObservedFingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+    "verifications": [
+      {
+        "context": "baseline",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "first visit modern-minimal/en",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      },
+      {
+        "context": "after 7A15 formal retest",
+        "theme": "modern-minimal",
+        "language": "en",
+        "counts": {
+          "appointment": 1,
+          "task": 1,
+          "notebook": 1,
+          "section": 1,
+          "page": 1
+        },
+        "fingerprint": "f7819d946cbc43cb8de0d7804626a09f86a22c2603d9f4b0f22344a7fdf00c10",
+        "observed": {
+          "appointment": true,
+          "task": true,
+          "notebook": true,
+          "section": true,
+          "page": true,
+          "note": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "offline": {},
+  "restart": {},
+  "focused": { "status": "NOT_RUN" },
+  "cleanup": {
+    "chromeStopped": true,
+    "serverStopped": true,
+    "profileRemoved": true
+  },
+  "origin": "http://127.0.0.1:47474/",
+  "finishedAt": "2026-12-05T21:46:21.753Z"
+}

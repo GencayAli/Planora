@@ -1,6 +1,7 @@
 node_modules
 .expo
 dist
+verification/phase6d3/.web-build
 coverage
 .tooling
 package-lock.json

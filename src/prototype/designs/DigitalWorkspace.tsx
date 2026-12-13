@@ -3,13 +3,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DESIGN_IDS, type DesignId } from '../../features/settings/domain/design';
 import { useDesignSelection } from '../../features/settings/presentation/DesignProvider';
-import { calendarCells, dayLabel, monthName, monthTitle, weekDays } from '../data';
+import { calendarCells, dayLabel, dayMonthLabel, monthTitle, weekDaysFor } from '../data';
+import { formatCount } from '../i18n';
 import { AppointmentEditor } from '../AppointmentEditor';
 import { AppointmentDetails, CalendarFeedback, CalendarFilters } from '../CalendarInteractions';
 import { NotesFlow, TasksFlow } from '../Phase1BViews';
 import { prototypeTokens } from '../tokens';
 import { useAppointmentFormScroll } from '../useAppointmentFormScroll';
 import { TodayAction } from '../TodayAction';
+import { LanguageChoices } from '../LanguageChoices';
+import { NavigationTab, navigationPanelId, navigationTabId } from '../NavigationTabs';
 import {
   SCREEN_IDS,
   SCREEN_LABELS,
@@ -32,7 +35,7 @@ const icons: Record<ScreenId, string> = {
   settings: '⚙',
 };
 
-function Header() {
+function Header({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.header}>
       <View style={styles.brandGroup}>
@@ -41,11 +44,11 @@ function Header() {
         </View>
         <Text style={styles.brand}>Planora</Text>
         <View style={styles.headerDivider} />
-        <Text style={styles.workspaceLabel}>Workspace</Text>
+        <Text style={styles.workspaceLabel}>{state.t('Workspace')}</Text>
       </View>
       <View style={styles.status}>
         <View style={styles.statusDot} />
-        <Text style={styles.statusText}>Preview</Text>
+        <Text style={styles.statusText}>{state.t('Preview')}</Text>
       </View>
     </View>
   );
@@ -53,16 +56,14 @@ function Header() {
 
 function Nav({ state }: { state: PrototypeState }) {
   const entries = SCREEN_IDS.map((id) => (
-    <Pressable
+    <NavigationTab
       key={id}
-      testID={`nav-${id}`}
-      accessibilityRole="tab"
-      accessibilityLabel={SCREEN_LABELS[id]}
-      accessibilityState={{ selected: state.screen === id }}
-      onPress={() => (id === 'notes' ? state.openNotes() : state.setScreen(id))}
+      id={id}
+      state={state}
       style={[
         styles.navItem,
         !state.tablet && styles.navItemPhone,
+        !state.tablet && id === 'settings' && styles.navItemPhoneLong,
         state.screen === id && styles.navSelected,
       ]}
     >
@@ -70,21 +71,23 @@ function Nav({ state }: { state: PrototypeState }) {
         {icons[id]}
       </Text>
       <Text style={[styles.navLabel, state.screen === id && styles.navSelectedText]}>
-        {SCREEN_LABELS[id]}
+        {state.t(SCREEN_LABELS[id])}
       </Text>
-    </Pressable>
+    </NavigationTab>
   ));
   return state.tablet ? (
     <View style={styles.sidebar}>
-      <Text style={styles.sidebarCaption}>YOUR SPACE</Text>
-      {entries}
+      <Text style={styles.sidebarCaption}>{state.t('YOUR SPACE')}</Text>
+      <View accessibilityRole="tablist">{entries}</View>
       <View style={styles.sidebarFoot}>
-        <Text style={styles.sidebarFootText}>All profiles</Text>
+        <Text style={styles.sidebarFootText}>{state.t('All profiles')}</Text>
         <Text style={styles.sidebarFootArrow}>⌄</Text>
       </View>
     </View>
   ) : (
-    <View style={styles.navPhone}>{entries}</View>
+    <View accessibilityRole="tablist" style={styles.navPhone}>
+      {entries}
+    </View>
   );
 }
 
@@ -174,14 +177,14 @@ function WorkspaceTask({
       {!compact ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Edit ${task.title}`}
+          accessibilityLabel={`${state.t('Edit')}: ${task.title}`}
           onPress={() => state.startTaskEdit(task.id)}
           style={styles.taskEdit}
         >
-          <Text style={styles.actionText}>Edit</Text>
+          <Text style={styles.actionText}>{state.t('Edit')}</Text>
         </Pressable>
       ) : task.priority === 2 ? (
-        <Text style={styles.highBadge}>HIGH</Text>
+        <Text style={styles.highBadge}>{state.t('HIGH')}</Text>
       ) : null}
     </View>
   );
@@ -193,8 +196,8 @@ function Dashboard({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.screen}>
       <ScreenHeading
-        eyebrow={`${state.todayWeekday.toUpperCase()}, ${state.todayMonth.toUpperCase()} ${state.todayDay}`}
-        title="Today at a glance"
+        eyebrow={`${state.todayWeekday.toLocaleUpperCase(state.language)}, ${state.todayLabel.toLocaleUpperCase(state.language)}`}
+        title={state.t('Today at a glance')}
       />
       {state.tablet ? (
         <View style={styles.metrics}>
@@ -202,40 +205,48 @@ function Dashboard({ state }: { state: PrototypeState }) {
             <Text style={styles.metricNumber}>
               {String(state.todayAppointments.length).padStart(2, '0')}
             </Text>
-            <Text style={styles.metricLabel}>EVENTS TODAY</Text>
+            <Text style={styles.metricLabel}>{state.t('EVENTS TODAY')}</Text>
           </View>
           <View style={styles.metric}>
             <Text style={styles.metricNumber}>{String(openTasks).padStart(2, '0')}</Text>
-            <Text style={styles.metricLabel}>OPEN TASKS</Text>
+            <Text style={styles.metricLabel}>{state.t('OPEN TASKS')}</Text>
           </View>
           <View style={styles.metric}>
-            <Text style={styles.metricNumber}>03</Text>
-            <Text style={styles.metricLabel}>NOTEBOOKS</Text>
+            <Text style={styles.metricNumber}>
+              {String(state.notebookItems.length).padStart(2, '0')}
+            </Text>
+            <Text style={styles.metricLabel}>{state.t('NOTEBOOKS')}</Text>
           </View>
         </View>
       ) : null}
       <View style={[styles.panelGrid, state.wide && styles.panelGridWide]}>
-        <Panel title="Schedule" right="TODAY" style={state.wide ? styles.gridPanel : undefined}>
+        <Panel
+          title={state.t('Schedule')}
+          right={state.t('TODAY')}
+          style={state.wide ? styles.gridPanel : undefined}
+        >
           {state.todayError ? (
             <Text style={styles.empty}>{state.todayError}</Text>
           ) : state.todayAppointments.length ? (
             state.todayAppointments.map((event) => <EventRow key={event.id} {...event} />)
           ) : (
-            <Text style={styles.empty}>No events today.</Text>
+            <Text style={styles.empty}>{state.t('No events today.')}</Text>
           )}
           <TodayAction
             testID="today-calendar-link"
-            label="Open calendar"
+            label={state.t('Open calendar')}
             focusColor={blue}
             onPress={() => state.setScreen('calendar')}
             style={styles.panelAction}
           >
-            <Text style={styles.actionText}>Open calendar →</Text>
+            <Text style={styles.actionText}>{state.t('Open calendar →')}</Text>
           </TodayAction>
         </Panel>
         <Panel
-          title="Tasks due today"
-          right={`${openTodayTasks.length} OPEN`}
+          title={state.t('Tasks due today')}
+          right={formatCount(state.language, 'openTasks', openTodayTasks.length).toLocaleUpperCase(
+            state.language,
+          )}
           style={state.wide ? styles.gridPanel : undefined}
         >
           {openTodayTasks.slice(0, 3).map((task) => (
@@ -243,12 +254,12 @@ function Dashboard({ state }: { state: PrototypeState }) {
           ))}
           <TodayAction
             testID="today-tasks-link"
-            label="View all tasks"
+            label={state.t('View all tasks')}
             focusColor={blue}
             onPress={() => state.setScreen('tasks')}
             style={styles.panelAction}
           >
-            <Text style={styles.actionText}>View all tasks →</Text>
+            <Text style={styles.actionText}>{state.t('View all tasks →')}</Text>
           </TodayAction>
         </Panel>
       </View>
@@ -258,17 +269,24 @@ function Dashboard({ state }: { state: PrototypeState }) {
         onPress={() => state.setExpanded(!state.expanded)}
         style={styles.collapseButton}
       >
-        <Text style={styles.collapseText}>{state.expanded ? '▾' : '▸'} Notes in progress</Text>
+        <Text style={styles.collapseText}>
+          {state.expanded ? '▾' : '▸'} {state.t('Notes in progress')}
+        </Text>
       </Pressable>
       {state.expanded ? (
-        <Panel title="Recently edited" right={`${state.recentPages.length} PAGES`}>
+        <Panel
+          title={state.t('Recently edited')}
+          right={formatCount(state.language, 'pages', state.recentPages.length).toLocaleUpperCase(
+            state.language,
+          )}
+        >
           {state.recentPages.slice(0, 2).map((page) => (
             <Text key={page.id} style={styles.simpleRow}>
               {page.title}
             </Text>
           ))}
           {state.recentPages.length === 0 ? (
-            <Text style={styles.simpleRow}>No pages yet.</Text>
+            <Text style={styles.simpleRow}>{state.t('No pages yet.')}</Text>
           ) : null}
         </Panel>
       ) : null}
@@ -281,32 +299,32 @@ function Calendar({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.screen}>
       <ScreenHeading
-        eyebrow="PLANNING / CALENDAR"
-        title={monthTitle(state.monthOffset)}
+        eyebrow={state.t('PLANNING / CALENDAR')}
+        title={monthTitle(state.monthOffset, state.language)}
         calendarHeading
       />
       <View style={[styles.calendarLayout, state.wide && styles.calendarLayoutWide]}>
         <View style={[styles.panel, styles.calendarPanel]}>
           <View style={styles.panelHead}>
-            <Text style={styles.panelTitle}>Month</Text>
+            <Text style={styles.panelTitle}>{state.t('Month')}</Text>
             <View style={styles.monthActions}>
               <Pressable
                 testID="month-prev"
                 accessibilityRole="button"
-                accessibilityLabel="Previous month"
+                accessibilityLabel={state.t('Previous month')}
                 onPress={() => state.shiftMonth(-1)}
                 style={styles.monthButton}
               >
-                <Text style={styles.actionText}>‹ Prev</Text>
+                <Text style={styles.actionText}>‹ {state.t('Prev')}</Text>
               </Pressable>
               <Pressable
                 testID="month-next"
                 accessibilityRole="button"
-                accessibilityLabel="Next month"
+                accessibilityLabel={state.t('Next month')}
                 onPress={() => state.shiftMonth(1)}
                 style={styles.monthButton}
               >
-                <Text style={styles.actionText}>Next ›</Text>
+                <Text style={styles.actionText}>{state.t('Next')} ›</Text>
               </Pressable>
               <Pressable
                 testID="month-today"
@@ -314,12 +332,12 @@ function Calendar({ state }: { state: PrototypeState }) {
                 onPress={state.resetMonth}
                 style={styles.monthButton}
               >
-                <Text style={styles.actionText}>Today</Text>
+                <Text style={styles.actionText}>{state.t('Today')}</Text>
               </Pressable>
             </View>
           </View>
           <View testID="calendar-weekday-header" style={styles.weekRow}>
-            {weekDays.map((day) => (
+            {weekDaysFor(state.language).map((day) => (
               <Text key={day} style={styles.weekDay}>
                 {day}
               </Text>
@@ -332,7 +350,7 @@ function Calendar({ state }: { state: PrototypeState }) {
                   <Pressable
                     testID={`day-${day}`}
                     accessibilityRole="button"
-                    accessibilityLabel={dayLabel(day, state.monthOffset)}
+                    accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
                     accessibilityState={{ selected: state.selectedDay === day }}
                     onPress={() => state.selectDate(day)}
                     style={[styles.dayButton, state.selectedDay === day && styles.daySelected]}
@@ -362,8 +380,10 @@ function Calendar({ state }: { state: PrototypeState }) {
           </View>
         </View>
         <Panel
-          title={`${state.selectedDay} ${monthName(state.monthOffset)} · Agenda`}
-          right={`${selected.length} EVENTS`}
+          title={`${dayMonthLabel(state.selectedDay, state.monthOffset, state.language)} · ${state.t('Agenda')}`}
+          right={formatCount(state.language, 'events', selected.length).toLocaleUpperCase(
+            state.language,
+          )}
           style={[styles.agendaPanel, state.wide && styles.agendaPanelWide]}
         >
           <CalendarFilters state={state} identity="workspace" />
@@ -374,7 +394,7 @@ function Calendar({ state }: { state: PrototypeState }) {
                 key={event.id}
                 testID={`appointment-row-${event.id}`}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${event.title}`}
+                accessibilityLabel={`${state.t('Open')}: ${event.title}`}
                 onPress={() => state.openAppointmentDetails(event.id)}
                 style={{ minHeight: 44 }}
               >
@@ -382,7 +402,7 @@ function Calendar({ state }: { state: PrototypeState }) {
               </Pressable>
             ))
           ) : state.calendarLoading ? null : (
-            <Text style={styles.empty}>No events on this date.</Text>
+            <Text style={styles.empty}>{state.t('No events on this date.')}</Text>
           )}
           <AppointmentDetails state={state} identity="workspace" />
           {state.appointmentEditorOpen ? (
@@ -395,7 +415,7 @@ function Calendar({ state }: { state: PrototypeState }) {
               style={styles.monthButton}
             >
               <Text style={styles.actionText}>
-                {selected.length ? 'New appointment' : 'Add appointment'}
+                {selected.length ? state.t('New appointment') : state.t('Add appointment')}
               </Text>
             </Pressable>
           )}
@@ -413,25 +433,25 @@ function Tasks({ state }: { state: PrototypeState }) {
   return <TasksFlow state={state} identity="workspace" />;
 }
 
-function Settings() {
+function Settings({ state }: { state: PrototypeState }) {
   const { design, selectDesign, error } = useDesignSelection();
   return (
     <View style={styles.screen}>
-      <ScreenHeading eyebrow="WORKSPACE / SETTINGS" title="Preferences" />
-      <Panel title="General">
+      <ScreenHeading eyebrow={state.t('WORKSPACE / SETTINGS')} title={state.t('Preferences')} />
+      <Panel title={state.t('General')}>
         <View style={styles.settingRow}>
-          <Text style={styles.settingName}>Start view</Text>
-          <Text style={styles.taskDetail}>Today · preview only</Text>
+          <Text style={styles.settingName}>{state.t('Start view')}</Text>
+          <Text style={styles.taskDetail}>{state.t('Today · preview only')}</Text>
         </View>
       </Panel>
       <View style={styles.panelGap}>
-        <Panel title="Appearance" right="DESIGN">
+        <Panel title={state.t('Appearance')} right={state.t('DESIGN')}>
           {DESIGN_IDS.map((id) => (
             <Pressable
               key={id}
               testID={`design-${id}`}
               accessibilityRole="radio"
-              accessibilityLabel={names[id]}
+              accessibilityLabel={state.t(names[id])}
               accessibilityState={{ selected: design === id }}
               onPress={() => void selectDesign(id)}
               style={[styles.designRow, design === id && styles.designSelected]}
@@ -440,13 +460,13 @@ function Settings() {
                 style={[styles.designIndicator, design === id && styles.designIndicatorActive]}
               />
               <View style={styles.designCopy}>
-                <Text style={styles.designName}>{names[id]}</Text>
+                <Text style={styles.designName}>{state.t(names[id])}</Text>
                 <Text style={styles.taskDetail}>
                   {id === 'modern-minimal'
-                    ? 'Open and calm'
+                    ? state.t('Open and calm')
                     : id === 'elegant-planner'
-                      ? 'Warm and considered'
-                      : 'Compact and focused'}
+                      ? state.t('Warm and considered')
+                      : state.t('Compact and focused')}
                 </Text>
               </View>
               <Text style={styles.rowArrow}>›</Text>
@@ -454,32 +474,30 @@ function Settings() {
           ))}
           {error ? (
             <Text accessibilityRole="alert" style={styles.error}>
-              {error}
+              {state.t(error)}
             </Text>
           ) : null}
         </Panel>
       </View>
       <View style={styles.panelGap}>
-        <Panel title="Language">
+        <Panel title={state.t('Language')}>
+          <Text style={styles.settingName}>{state.t('Display language')}</Text>
+          <LanguageChoices identity="workspace" />
+        </Panel>
+      </View>
+      <View style={styles.panelGap}>
+        <Panel title={state.t('Profiles')}>
           <View style={styles.settingRow}>
-            <Text style={styles.settingName}>Display language</Text>
-            <Text style={styles.taskDetail}>English · preview only</Text>
+            <Text style={styles.settingName}>{state.t('Profile view')}</Text>
+            <Text style={styles.taskDetail}>{state.t('All · preview only')}</Text>
           </View>
         </Panel>
       </View>
       <View style={styles.panelGap}>
-        <Panel title="Profiles">
+        <Panel title={state.t('Data & Privacy')}>
           <View style={styles.settingRow}>
-            <Text style={styles.settingName}>Profile view</Text>
-            <Text style={styles.taskDetail}>All · preview only</Text>
-          </View>
-        </Panel>
-      </View>
-      <View style={styles.panelGap}>
-        <Panel title="Data & Privacy">
-          <View style={styles.settingRow}>
-            <Text style={styles.settingName}>Data controls</Text>
-            <Text style={styles.taskDetail}>Preview only</Text>
+            <Text style={styles.settingName}>{state.t('Data controls')}</Text>
+            <Text style={styles.taskDetail}>{state.t('Preview only')}</Text>
           </View>
         </Panel>
       </View>
@@ -503,10 +521,13 @@ export function DigitalWorkspace({ state }: { state: PrototypeState }) {
   );
   return (
     <SafeAreaView style={styles.safe}>
-      <Header />
+      <Header state={state} />
       <View style={[styles.body, state.tablet && styles.bodyWide]}>
         <Nav state={state} />
         <ScrollView
+          nativeID={navigationPanelId}
+          role="tabpanel"
+          aria-labelledby={navigationTabId(state.screen)}
           ref={scrollRef}
           onContentSizeChange={scrollToForm}
           style={styles.scroll}
@@ -595,16 +616,25 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   navItemPhone: {
-    width: '20%',
-    minWidth: 0,
+    flexBasis: 60,
+    flexGrow: 1,
+    minWidth: 60,
     minHeight: 50,
     flexDirection: 'column',
     gap: 1,
     paddingHorizontal: 2,
   },
+  navItemPhoneLong: { flexBasis: 90, minWidth: 90 },
   navSelected: { backgroundColor: '#D2E2F1' },
   navIcon: { color: muted, fontSize: 15 },
-  navLabel: { color: muted, fontSize: 12, fontWeight: '600' },
+  navLabel: {
+    color: muted,
+    fontSize: 12,
+    fontWeight: '600',
+    maxWidth: '100%',
+    textAlign: 'center',
+    flexShrink: 1,
+  },
   navSelectedText: { color: navy, fontWeight: '800' },
   screenHeading: { marginBottom: 21 },
   eyebrow: { color: blue, fontSize: 10, letterSpacing: 1.4, fontWeight: '800' },
@@ -634,6 +664,8 @@ const styles = StyleSheet.create({
   gridPanel: { flex: 1 },
   panelHead: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
@@ -645,7 +677,7 @@ const styles = StyleSheet.create({
   panelMeta: { color: muted, fontSize: 11, letterSpacing: 0.8, fontWeight: '700' },
   panelAction: { padding: 15 },
   actionText: { color: blue, fontSize: 13, fontWeight: '700' },
-  monthActions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  monthActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   monthButton: {
     minHeight: 44,
     minWidth: 54,
@@ -908,6 +940,8 @@ const styles = StyleSheet.create({
   designName: { color: navy, fontSize: 14, fontWeight: '700' },
   settingRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     minHeight: 54,

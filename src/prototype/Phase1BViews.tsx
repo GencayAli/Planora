@@ -2,6 +2,8 @@ import { useRef, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { PaperPattern } from './PaperPattern';
+import { TaskRadioGroup } from './TaskRadioGroup';
+import { formatCount } from './i18n';
 import type { NoteCreation, PrototypeState, PrototypeTask } from './types';
 
 type Identity = 'modern' | 'planner' | 'workspace';
@@ -105,8 +107,8 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
   const title =
     stage === 'library'
       ? identity === 'planner'
-        ? 'The notebook shelf'
-        : 'Your notebooks'
+        ? state.t('The notebook shelf')
+        : state.t('Your notebooks')
       : stage === 'notebook'
         ? state.selectedNotebook
         : stage === 'section'
@@ -124,9 +126,9 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           <Text style={{ color: theme.accent }}>
             ←{' '}
             {creating
-              ? 'Back'
+              ? state.t('Back')
               : parentStage === 'library'
-                ? 'All notebooks'
+                ? state.t('All notebooks')
                 : parentStage === 'notebook'
                   ? state.selectedNotebook
                   : state.selectedSection}
@@ -134,13 +136,14 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
         </Pressable>
       ) : null}
       <SectionHeader
-        label={creating ? `Notes / new ${kind}` : `Notes / ${stage}`}
-        title={creating ? `New ${kind}` : title}
+        label={`${state.t('Notes')} / ${creating ? `${state.t('New')} ${state.t(kind)}` : state.t(stage)}`}
+        title={creating ? state.t(`New ${kind}`) : title}
         identity={identity}
       />
       {state.noteError ? (
         <Text
           testID="note-error"
+          accessibilityRole="alert"
           accessibilityLiveRegion="polite"
           style={[styles.noteMessage, { color: theme.accent }]}
         >
@@ -149,7 +152,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
       ) : null}
       {state.noteLoading ? (
         <Text accessibilityLiveRegion="polite" style={[styles.detail, { color: theme.muted }]}>
-          Loading notes…
+          {state.t('Loading notes…')}
         </Text>
       ) : null}
       {!creating && (stage === 'notebook' || stage === 'section' || stage === 'page') ? (
@@ -159,7 +162,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           >
             <TextInput
               testID="note-rename-input"
-              accessibilityLabel={`Rename ${stage}`}
+              accessibilityLabel={`${state.t('Rename')} ${state.t(stage)}`}
               value={state.noteActionDraft}
               onChangeText={state.setNoteActionDraft}
               onSubmitEditing={() => {
@@ -170,7 +173,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
             <View style={styles.manageRow}>
               <ContextAction
                 testID="note-rename-save"
-                label="Save name"
+                label={state.t('Save name')}
                 onPress={() => {
                   void state.commitNoteRename();
                 }}
@@ -178,7 +181,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
               />
               <ContextAction
                 testID="note-action-cancel"
-                label="Cancel"
+                label={state.t('Cancel')}
                 onPress={state.cancelNoteAction}
                 identity={identity}
               />
@@ -190,14 +193,18 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           >
             <Text style={[styles.detail, { color: theme.ink }]}>
               {stage === 'page'
-                ? 'Delete this page from normal Notes? Its stored content remains soft-deleted.'
-                : `Delete this ${stage} and all its child notes from normal Notes? Their stored records remain soft-deleted.`}{' '}
-              Recovery is not available in this UI yet.
+                ? state.t(
+                    'Delete this page from normal Notes? Its stored content remains soft-deleted.',
+                  )
+                : state.t(
+                    `Delete this ${stage} and all its child notes from normal Notes? Their stored records remain soft-deleted.`,
+                  )}{' '}
+              {state.t('Recovery is not available in this UI yet.')}
             </Text>
             <View style={styles.manageRow}>
               <ContextAction
                 testID="note-delete-confirm"
-                label={`Confirm delete ${stage}`}
+                label={state.t(`Confirm delete ${stage}`)}
                 onPress={() => {
                   void state.confirmNoteDelete();
                 }}
@@ -205,7 +212,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
               />
               <ContextAction
                 testID="note-action-cancel"
-                label="Cancel"
+                label={state.t('Cancel')}
                 onPress={state.cancelNoteAction}
                 identity={identity}
               />
@@ -215,19 +222,19 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           <View style={styles.manageRow}>
             <ContextAction
               testID="note-rename"
-              label="Rename"
+              label={state.t('Rename')}
               onPress={state.startNoteRename}
               identity={identity}
             />
             <ContextAction
               testID="note-delete"
-              label="Delete"
+              label={state.t('Delete')}
               onPress={state.startNoteDelete}
               identity={identity}
             />
             <ContextAction
               testID="note-move-up"
-              label="Move up"
+              label={state.t('Move up')}
               onPress={() => {
                 void state.moveSelectedNote(-1);
               }}
@@ -235,7 +242,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
             />
             <ContextAction
               testID="note-move-down"
-              label="Move down"
+              label={state.t('Move down')}
               onPress={() => {
                 void state.moveSelectedNote(1);
               }}
@@ -250,8 +257,9 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
         >
           <TextInput
             testID="note-create-input"
-            accessibilityLabel={`${kind} name`}
-            placeholder={`Name your ${kind}`}
+            accessibilityLabel={state.t(`Name your ${kind}`)}
+            placeholder={state.t(`Name your ${kind}`)}
+            autoFocus
             value={state.noteDraft}
             onChangeText={state.setNoteDraft}
             onSubmitEditing={state.commitNoteCreate}
@@ -259,7 +267,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           />
           <ContextAction
             testID="note-create-save"
-            label={`Create ${kind}`}
+            label={state.t(`Create ${kind}`)}
             onPress={() => {
               void state.commitNoteCreate();
             }}
@@ -279,7 +287,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
                 key={book.id}
                 testID={index === 0 ? 'open-notebook' : undefined}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${book.title}`}
+                accessibilityLabel={`${state.t('Open')} ${book.title}`}
                 onPress={() => state.openNotebook(book.id)}
                 style={[
                   styles.bookRow,
@@ -311,11 +319,13 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
           </View>
           <ContextAction
             testID="new-notebook"
-            label="+ New notebook"
+            label={`+ ${state.t('New notebook')}`}
             onPress={() => state.startNoteCreate('notebook')}
             identity={identity}
           />
-          <Text style={[styles.subheading, { color: theme.muted }]}>RECENT PAGES</Text>
+          <Text style={[styles.subheading, { color: theme.muted }]}>
+            {state.t('RECENTLY EDITED PAGES')}
+          </Text>
           {state.recentPages.map((page) => (
             <Pressable
               key={page.id}
@@ -338,7 +348,7 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
       ) : stage === 'page' ? (
         <ContextAction
           testID="open-editor"
-          label="Open editor →"
+          label={`${state.t('Open editor')} →`}
           onPress={() => {
             void state.setNoteStage('editor');
           }}
@@ -372,11 +382,13 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
             </Pressable>
           ))}
           {rows.length === 0 ? (
-            <Text style={[styles.empty, { color: theme.muted }]}>Nothing here yet.</Text>
+            <Text style={[styles.empty, { color: theme.muted }]}>
+              {state.t('Nothing here yet.')}
+            </Text>
           ) : null}
           <ContextAction
             testID={stage === 'notebook' ? 'new-section' : 'new-page'}
-            label={stage === 'notebook' ? '+ New section' : '+ New page'}
+            label={`+ ${state.t(stage === 'notebook' ? 'New section' : 'New page')}`}
             onPress={() => state.startNoteCreate(stage === 'notebook' ? 'section' : 'page')}
             identity={identity}
           />
@@ -389,16 +401,25 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
 export function NoteEditorFlow({ state, identity }: { state: PrototypeState; identity: Identity }) {
   const theme = themes[identity];
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
-  const tool = (label: string, onPress: () => void, testID: string, selected = false) => (
+  const tool = (
+    label: string,
+    onPress: () => void,
+    testID: string,
+    selected = false,
+    disabled = false,
+  ) => (
     <Pressable
       key={testID}
       testID={testID}
       accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
+      accessibilityHint={disabled ? state.t('Drawing tools are not available yet.') : undefined}
+      disabled={disabled}
       onPress={onPress}
       style={[
         styles.tool,
         { borderColor: theme.line, backgroundColor: selected ? theme.soft : theme.surface },
+        disabled && styles.toolDisabled,
       ]}
     >
       <Text style={[styles.toolText, { color: selected ? theme.accent : theme.ink }]}>{label}</Text>
@@ -426,23 +447,26 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
         style={[styles.noteMessage, { color: theme.muted }]}
       >
         {state.saveStatus === 'saved'
-          ? 'Saved'
+          ? state.t('Saved')
           : state.saveStatus === 'unsaved'
-            ? 'Unsaved'
+            ? state.t('Unsaved')
             : state.saveStatus === 'saving'
-              ? 'Saving…'
+              ? state.t('Saving…')
               : state.saveStatus === 'conflict'
-                ? 'Conflict'
-                : 'Save failed'}
+                ? state.t('Conflict')
+                : state.t('Save failed')}
       </Text>
       {state.saveStatus !== 'saved' ? (
         <Text style={[styles.detail, { color: theme.muted }]}>
-          Only text marked Saved is durable. Keep this editor open until the save completes.
+          {state.t(
+            'Only text marked Saved is durable. Keep this editor open until the save completes.',
+          )}
         </Text>
       ) : null}
       {state.saveError ? (
         <Text
           testID="note-save-error"
+          accessibilityRole="alert"
           accessibilityLiveRegion="polite"
           style={[styles.noteMessage, { color: theme.accent }]}
         >
@@ -458,17 +482,19 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
           }}
           style={styles.smallAction}
         >
-          <Text style={{ color: theme.accent }}>Retry save</Text>
+          <Text style={{ color: theme.accent }}>{state.t('Retry save')}</Text>
         </Pressable>
       ) : null}
       {state.saveStatus === 'conflict' ? (
         <View>
-          <Text style={[styles.detail, { color: theme.muted }]}>Latest saved version:</Text>
+          <Text style={[styles.detail, { color: theme.muted }]}>
+            {state.t('Latest saved version:')}
+          </Text>
           <TextInput
-            accessibilityLabel="Latest saved note text"
+            accessibilityLabel={state.t('Latest saved note text')}
             multiline
             editable={false}
-            value={state.latestSavedText ?? 'This page is no longer available.'}
+            value={state.latestSavedText ?? state.t('This page is no longer available.')}
             style={[styles.conflictCopy, { borderColor: theme.line, color: theme.ink }]}
           />
           {state.latestSavedText !== null ? (
@@ -480,8 +506,8 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
             >
               <Text style={{ color: theme.accent }}>
                 {state.discardArmed
-                  ? 'Confirm: discard draft and use saved version'
-                  : 'Use latest saved version'}
+                  ? state.t('Confirm: discard draft and use saved version')
+                  : state.t('Use latest saved version')}
               </Text>
             </Pressable>
           ) : null}
@@ -499,7 +525,7 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
           }}
           style={styles.smallAction}
         >
-          <Text style={{ color: theme.accent }}>Select draft to copy</Text>
+          <Text style={{ color: theme.accent }}>{state.t('Select draft to copy')}</Text>
         </Pressable>
       ) : null}
       {state.saveStatus === 'failed' || state.saveStatus === 'conflict' ? (
@@ -511,23 +537,23 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
         >
           <Text style={{ color: theme.accent }}>
             {state.leaveArmed
-              ? 'Confirm: discard unsaved draft and return to notebooks'
-              : 'Close without saving'}
+              ? state.t('Confirm: discard unsaved draft and return to notebooks')
+              : state.t('Close without saving')}
           </Text>
         </Pressable>
       ) : null}
       <View style={styles.toolsRow}>
-        {tool('Text', () => state.setEditorTool('text'), 'tool-text', state.editorTool === 'text')}
-        {tool('Pen', () => state.setEditorTool('pen'), 'tool-pen', state.editorTool === 'pen')}
         {tool(
-          'Eraser',
-          () => state.setEditorTool('eraser'),
-          'tool-eraser',
-          state.editorTool === 'eraser',
+          state.t('Text'),
+          () => state.setEditorTool('text'),
+          'tool-text',
+          state.editorTool === 'text',
         )}
-        {tool('Undo', state.undoNoteText, 'tool-undo')}
+        {tool(state.t('Pen'), () => undefined, 'tool-pen', false, true)}
+        {tool(state.t('Eraser'), () => undefined, 'tool-eraser', false, true)}
+        {tool(state.t('Undo'), state.undoNoteText, 'tool-undo')}
         {tool(
-          'Tools',
+          state.t('Tools'),
           () => state.setToolsExpanded(!state.toolsExpanded),
           'tools-menu',
           state.toolsExpanded,
@@ -536,19 +562,16 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
       {state.toolsExpanded ? (
         <View style={[styles.extraTools, { borderColor: theme.line, backgroundColor: theme.soft }]}>
           <View style={styles.toolsRow}>
-            {tool(
-              'Highlighter',
-              () => state.setEditorTool('highlight'),
-              'tool-highlight',
-              state.editorTool === 'highlight',
-            )}
-            {tool('Redo', state.redoNoteText, 'tool-redo')}
+            {tool(state.t('Highlighter'), () => undefined, 'tool-highlight', false, true)}
+            {tool(state.t('Redo'), state.redoNoteText, 'tool-redo')}
           </View>
-          <Text style={[styles.subheading, { color: theme.muted }]}>PAPER BACKGROUND</Text>
+          <Text style={[styles.subheading, { color: theme.muted }]}>
+            {state.t('PAPER BACKGROUND')}
+          </Text>
           <View style={styles.toolsRow}>
             {(['blank', 'lined', 'grid'] as const).map((paper) =>
               tool(
-                paper.charAt(0).toUpperCase() + paper.slice(1),
+                state.t(paper.charAt(0).toUpperCase() + paper.slice(1)),
                 () => state.setPaperStyle(paper),
                 `paper-${paper}`,
                 state.paperStyle === paper,
@@ -571,8 +594,8 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
             ref={inputRef}
             testID="note-text"
             multiline
-            accessibilityLabel="Note text"
-            placeholder="Start writing..."
+            accessibilityLabel={state.t('Note text')}
+            placeholder={state.t('Start writing...')}
             value={state.noteText}
             onChangeText={state.setNoteText}
             style={[
@@ -585,10 +608,10 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
           <View style={styles.canvasPreview}>
             <Text style={[styles.detail, { color: theme.muted }]}>
               {state.editorTool === 'pen'
-                ? 'Pen selected'
+                ? state.t('Drawing tools are not available yet.')
                 : state.editorTool === 'highlight'
-                  ? 'Highlighter selected'
-                  : 'Eraser selected'}
+                  ? state.t('Drawing tools are not available yet.')
+                  : state.t('Drawing tools are not available yet.')}
             </Text>
           </View>
         )}
@@ -639,8 +662,9 @@ function TaskRow({
           {state.taskEditConflict ? (
             <View>
               <Text style={[styles.detail, { color: theme.accent }]}>
-                Latest saved task: {task.title} · {task.detail} ·{' '}
-                {task.description || 'No description'}. Your draft is still below.
+                {state.t('Latest saved task:')} {task.title} · {task.detail} ·{' '}
+                {task.description || state.t('No description')}.{' '}
+                {state.t('Your draft is still below.')}
               </Text>
               <Pressable
                 testID="task-review-conflict"
@@ -648,13 +672,16 @@ function TaskRow({
                 onPress={state.acknowledgeTaskConflict}
                 style={styles.smallAction}
               >
-                <Text style={{ color: theme.accent }}>Apply my draft to latest task</Text>
+                <Text style={{ color: theme.accent }}>
+                  {state.t('Apply my draft to latest task')}
+                </Text>
               </Pressable>
             </View>
           ) : null}
           <TextInput
             testID={`task-edit-${task.id}`}
-            accessibilityLabel="Edit task title"
+            accessibilityLabel={state.t('Edit task title')}
+            autoFocus
             value={state.taskEditDraft}
             onChangeText={state.setTaskEditDraft}
             onSubmitEditing={state.saveTaskEdit}
@@ -662,8 +689,8 @@ function TaskRow({
           />
           <TextInput
             testID={`task-description-${task.id}`}
-            accessibilityLabel="Task description"
-            placeholder="Description (optional)"
+            accessibilityLabel={state.t('Task description')}
+            placeholder={state.t('Description (optional)')}
             multiline
             value={state.taskDescriptionDraft}
             onChangeText={state.setTaskDescriptionDraft}
@@ -671,55 +698,44 @@ function TaskRow({
           />
           <TextInput
             testID={`task-due-${task.id}`}
-            accessibilityLabel="Due date"
-            placeholder="Due date YYYY-MM-DD (optional)"
+            accessibilityLabel={state.t('Due date')}
+            placeholder={state.t('Due date YYYY-MM-DD (optional)')}
             value={state.taskDueDraft}
             onChangeText={state.setTaskDueDraft}
             style={[styles.taskEditInput, { borderColor: theme.line, color: theme.ink }]}
           />
-          <View style={styles.editActions}>
-            {(['work', 'personal'] as const).map((owner) => (
-              <Pressable
-                key={owner}
-                testID={`task-owner-${owner}`}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: state.taskOwnerDraft === owner }}
-                onPress={() => state.setTaskOwnerDraft(owner)}
-                style={styles.smallAction}
-              >
-                <Text
-                  style={{ color: state.taskOwnerDraft === owner ? theme.accent : theme.muted }}
-                >
-                  {owner === 'work' ? 'Work' : 'Personal'}
-                </Text>
-              </Pressable>
-            ))}
-            {([0, 1, 2] as const).map((priority) => (
-              <Pressable
-                key={priority}
-                testID={`task-priority-${priority}`}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: state.taskPriorityDraft === priority }}
-                onPress={() => state.setTaskPriorityDraft(priority)}
-                style={styles.smallAction}
-              >
-                <Text
-                  style={{
-                    color: state.taskPriorityDraft === priority ? theme.accent : theme.muted,
-                  }}
-                >
-                  {priority === 2 ? 'High' : priority === 1 ? 'Medium' : 'Normal'}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+          <TaskRadioGroup
+            testIdPrefix="task-owner"
+            label={state.t('Task owner')}
+            options={[
+              { value: 'work', label: state.t('Work') },
+              { value: 'personal', label: state.t('Personal') },
+            ]}
+            selected={state.taskOwnerDraft}
+            onSelect={state.setTaskOwnerDraft}
+            accent={theme.accent}
+            muted={theme.muted}
+          />
+          <TaskRadioGroup
+            testIdPrefix="task-priority"
+            label={state.t('Task priority')}
+            options={[
+              { value: 0, label: state.t('Normal') },
+              { value: 1, label: state.t('Medium') },
+              { value: 2, label: state.t('High') },
+            ]}
+            selected={state.taskPriorityDraft}
+            onSelect={state.setTaskPriorityDraft}
+            accent={theme.accent}
+            muted={theme.muted}
+          />
           <View style={styles.editActions}>
             <Pressable
               accessibilityRole="button"
               onPress={state.cancelTaskEdit}
               style={styles.smallAction}
             >
-              <Text style={{ color: theme.muted }}>Cancel</Text>
+              <Text style={{ color: theme.muted }}>{state.t('Cancel')}</Text>
             </Pressable>
             <Pressable
               testID="save-task-edit"
@@ -727,25 +743,25 @@ function TaskRow({
               onPress={state.saveTaskEdit}
               style={styles.smallAction}
             >
-              <Text style={{ color: theme.accent }}>Done</Text>
+              <Text style={{ color: theme.accent }}>{state.t('Done')}</Text>
             </Pressable>
             <Pressable
               testID={`task-move-up-${task.id}`}
               accessibilityRole="button"
-              accessibilityLabel={`Move ${task.title} up`}
+              accessibilityLabel={`${state.t('Move up')}: ${task.title}`}
               onPress={() => state.moveTask(task.id, -1)}
               style={styles.smallAction}
             >
-              <Text style={{ color: theme.accent }}>Move up</Text>
+              <Text style={{ color: theme.accent }}>{state.t('Move up')}</Text>
             </Pressable>
             <Pressable
               testID={`task-move-down-${task.id}`}
               accessibilityRole="button"
-              accessibilityLabel={`Move ${task.title} down`}
+              accessibilityLabel={`${state.t('Move down')}: ${task.title}`}
               onPress={() => state.moveTask(task.id, 1)}
               style={styles.smallAction}
             >
-              <Text style={{ color: theme.accent }}>Move down</Text>
+              <Text style={{ color: theme.accent }}>{state.t('Move down')}</Text>
             </Pressable>
             <Pressable
               testID={`task-delete-${task.id}`}
@@ -756,7 +772,7 @@ function TaskRow({
               style={styles.smallAction}
             >
               <Text style={{ color: theme.accent }}>
-                {state.taskDeleteArmed ? 'Confirm delete' : 'Delete'}
+                {state.taskDeleteArmed ? state.t('Confirm delete') : state.t('Delete')}
               </Text>
             </Pressable>
           </View>
@@ -765,7 +781,7 @@ function TaskRow({
         <Pressable
           testID={`edit-task-${task.id}`}
           accessibilityRole="button"
-          accessibilityLabel={`Edit ${task.title}`}
+          accessibilityLabel={`${state.t('Edit')}: ${task.title}`}
           onPress={() => state.startTaskEdit(task.id)}
           style={styles.taskBody}
         >
@@ -795,18 +811,22 @@ export function TasksFlow({ state, identity }: { state: PrototypeState; identity
   return (
     <View style={styles.screen}>
       <SectionHeader
-        label={identity === 'planner' ? 'Chapter 04 / Tasks' : 'Tasks'}
-        title={identity === 'planner' ? 'The daily list' : 'Your tasks'}
+        label={identity === 'planner' ? state.t('Chapter 04 / Tasks') : state.t('Tasks')}
+        title={identity === 'planner' ? state.t('The daily list') : state.t('Your tasks')}
         identity={identity}
       />
-      <Text style={[styles.detail, { color: theme.muted }]}>{state.taskOpenCount} open</Text>
       <Text style={[styles.detail, { color: theme.muted }]}>
-        Older Tasks saved in the previous storage are not shown here yet; those records remain
-        preserved.
+        {formatCount(state.language, 'openTasks', state.taskOpenCount)}
+      </Text>
+      <Text style={[styles.detail, { color: theme.muted }]}>
+        {state.t(
+          'Older Tasks saved in the previous storage are not shown here yet; those records remain preserved.',
+        )}
       </Text>
       {state.taskError ? (
         <Text
           testID="task-error"
+          accessibilityRole="alert"
           accessibilityLiveRegion="polite"
           style={[styles.detail, { color: theme.accent }]}
         >
@@ -819,52 +839,46 @@ export function TasksFlow({ state, identity }: { state: PrototypeState; identity
           accessibilityLiveRegion="polite"
           style={[styles.detail, { color: theme.muted }]}
         >
-          Loading tasks…
+          {state.t('Loading tasks…')}
         </Text>
       ) : null}
-      <View style={styles.editActions}>
-        {(['all', 'work', 'personal'] as const).map((scope) => (
-          <Pressable
-            key={scope}
-            testID={`task-filter-${scope}`}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: state.taskScope === scope }}
-            onPress={() => state.setTaskScope(scope)}
-            style={styles.smallAction}
-          >
-            <Text style={{ color: state.taskScope === scope ? theme.accent : theme.muted }}>
-              {scope === 'all' ? 'All' : scope === 'work' ? 'Work' : 'Personal'}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-      <View style={styles.editActions}>
-        {(['active', 'completed', 'all'] as const).map((view) => (
-          <Pressable
-            key={view}
-            testID={`task-status-${view}`}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: state.taskStatusView === view }}
-            onPress={() => state.setTaskStatusView(view)}
-            style={styles.smallAction}
-          >
-            <Text style={{ color: state.taskStatusView === view ? theme.accent : theme.muted }}>
-              {view === 'active' ? 'Active' : view === 'completed' ? 'Completed' : 'All statuses'}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      <TaskRadioGroup
+        testIdPrefix="task-filter"
+        label={state.t('Task profile filter')}
+        options={[
+          { value: 'all', label: state.t('All') },
+          { value: 'work', label: state.t('Work') },
+          { value: 'personal', label: state.t('Personal') },
+        ]}
+        selected={state.taskScope}
+        onSelect={state.setTaskScope}
+        accent={theme.accent}
+        muted={theme.muted}
+      />
+      <TaskRadioGroup
+        testIdPrefix="task-status"
+        label={state.t('Task status filter')}
+        options={[
+          { value: 'active', label: state.t('Active') },
+          { value: 'completed', label: state.t('Completed') },
+          { value: 'all', label: state.t('All statuses') },
+        ]}
+        selected={state.taskStatusView}
+        onSelect={state.setTaskStatusView}
+        accent={theme.accent}
+        muted={theme.muted}
+      />
       <View
         style={[identity === 'workspace' && styles.workspacePanel, { borderColor: theme.line }]}
       >
-        <Text style={[styles.subheading, { color: theme.muted }]}>TODAY</Text>
+        <Text style={[styles.subheading, { color: theme.muted }]}>{state.t('TODAY')}</Text>
         {today.map((task) => (
           <TaskRow key={task.id} task={task} state={state} identity={identity} />
         ))}
         <TextInput
           testID="inline-task-entry"
-          accessibilityLabel="Add a task"
-          placeholder="Add a task..."
+          accessibilityLabel={state.t('Add a task')}
+          placeholder={state.t('Add a task...')}
           value={state.taskDraft}
           onChangeText={state.setTaskDraft}
           onSubmitEditing={state.addTaskFromInline}
@@ -874,31 +888,25 @@ export function TasksFlow({ state, identity }: { state: PrototypeState; identity
         <Pressable
           testID="task-create"
           accessibilityRole="button"
-          accessibilityLabel="Add task"
+          accessibilityLabel={state.t('Add task')}
           onPress={state.addTaskFromInline}
           style={styles.smallAction}
         >
-          <Text style={{ color: theme.accent }}>Add task</Text>
+          <Text style={{ color: theme.accent }}>{state.t('Add task')}</Text>
         </Pressable>
         {state.taskScope === 'all' ? (
-          <View style={styles.editActions}>
-            {(['work', 'personal'] as const).map((owner) => (
-              <Pressable
-                key={owner}
-                testID={`task-create-owner-${owner}`}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: state.taskCreateOwner === owner }}
-                onPress={() => state.setTaskCreateOwner(owner)}
-                style={styles.smallAction}
-              >
-                <Text
-                  style={{ color: state.taskCreateOwner === owner ? theme.accent : theme.muted }}
-                >
-                  {owner === 'work' ? 'Work' : 'Personal'}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+          <TaskRadioGroup
+            testIdPrefix="task-create-owner"
+            label={state.t('Task owner')}
+            options={[
+              { value: 'work', label: state.t('Work') },
+              { value: 'personal', label: state.t('Personal') },
+            ]}
+            selected={state.taskCreateOwner}
+            onSelect={state.setTaskCreateOwner}
+            accent={theme.accent}
+            muted={theme.muted}
+          />
         ) : null}
       </View>
       <View
@@ -908,7 +916,7 @@ export function TasksFlow({ state, identity }: { state: PrototypeState; identity
           { borderColor: theme.line },
         ]}
       >
-        <Text style={[styles.subheading, { color: theme.muted }]}>COMING UP</Text>
+        <Text style={[styles.subheading, { color: theme.muted }]}>{state.t('COMING UP')}</Text>
         {upcoming.map((task) => (
           <TaskRow key={task.id} task={task} state={state} identity={identity} />
         ))}
@@ -1012,6 +1020,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   toolText: { fontSize: 12, fontWeight: '600' },
+  toolDisabled: { opacity: 0.45 },
   extraTools: { borderWidth: 1, borderRadius: 8, padding: 10, marginTop: 10 },
   canvas: {
     marginTop: 12,

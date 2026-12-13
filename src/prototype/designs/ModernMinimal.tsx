@@ -3,13 +3,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DESIGN_IDS, type DesignId } from '../../features/settings/domain/design';
 import { useDesignSelection } from '../../features/settings/presentation/DesignProvider';
-import { calendarCells, dayLabel, monthName, monthTitle, weekDays } from '../data';
+import { calendarCells, dayLabel, dayMonthLabel, monthTitle, weekDaysFor } from '../data';
 import { AppointmentEditor } from '../AppointmentEditor';
 import { AppointmentDetails, CalendarFeedback, CalendarFilters } from '../CalendarInteractions';
 import { NotesFlow, TasksFlow } from '../Phase1BViews';
 import { prototypeTokens } from '../tokens';
 import { useAppointmentFormScroll } from '../useAppointmentFormScroll';
 import { TodayAction } from '../TodayAction';
+import { LanguageChoices } from '../LanguageChoices';
+import { NavigationTab, navigationPanelId, navigationTabId } from '../NavigationTabs';
 import {
   SCREEN_IDS,
   SCREEN_LABELS,
@@ -34,19 +36,24 @@ const icons: Record<ScreenId, string> = {
 
 function Nav({ state }: { state: PrototypeState }) {
   return (
-    <View style={[styles.nav, state.wide ? styles.navWide : styles.navPhone]}>
-      {state.wide ? <Text style={styles.navBrand}>P.</Text> : null}
+    <View
+      accessibilityRole="tablist"
+      style={[styles.nav, state.wide ? styles.navWide : styles.navPhone]}
+    >
+      {state.wide ? (
+        <Text aria-hidden style={styles.navBrand}>
+          P.
+        </Text>
+      ) : null}
       {SCREEN_IDS.map((id) => (
-        <Pressable
+        <NavigationTab
           key={id}
-          testID={`nav-${id}`}
-          accessibilityRole="tab"
-          accessibilityLabel={SCREEN_LABELS[id]}
-          accessibilityState={{ selected: state.screen === id }}
-          onPress={() => (id === 'notes' ? state.openNotes() : state.setScreen(id))}
+          id={id}
+          state={state}
           style={[
             styles.navItem,
             state.wide && styles.navItemWide,
+            !state.wide && id === 'settings' && styles.navItemPhoneLong,
             state.screen === id && styles.navActive,
           ]}
         >
@@ -54,9 +61,9 @@ function Nav({ state }: { state: PrototypeState }) {
             {icons[id]}
           </Text>
           <Text style={[styles.navText, state.screen === id && styles.navActiveText]}>
-            {SCREEN_LABELS[id]}
+            {state.t(SCREEN_LABELS[id])}
           </Text>
-        </Pressable>
+        </NavigationTab>
       ))}
     </View>
   );
@@ -74,17 +81,19 @@ function SectionTitle({
   title,
   action,
   onAction,
+  testID,
 }: {
   title: string;
   action?: string;
   onAction?: () => void;
+  testID?: string;
 }) {
   return (
     <View style={styles.sectionTitle}>
       <Text style={styles.sectionHeading}>{title}</Text>
       {action ? (
         <TodayAction
-          testID={action === 'Calendar' ? 'today-calendar-link' : 'today-tasks-link'}
+          testID={testID ?? 'today-action'}
           label={action}
           onPress={onAction ?? (() => undefined)}
           focusColor={green}
@@ -109,11 +118,14 @@ function EventLine({ time, title, type }: { time: string; title: string; type: s
 function Dashboard({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.screen}>
-      <Text style={styles.eyebrow}>TODAY · {state.todayWeekday.toUpperCase()}</Text>
+      <Text style={styles.eyebrow}>
+        {state.t('TODAY')} · {state.todayWeekday.toLocaleUpperCase(state.language)}
+      </Text>
       <Text style={styles.hero}>{state.todayLabel}</Text>
       <SectionTitle
-        title="Up next"
-        action="Calendar"
+        title={state.t('Up next')}
+        action={state.t('Calendar')}
+        testID="today-calendar-link"
         onAction={() => state.setScreen('calendar')}
       />
       {state.todayError ? (
@@ -121,9 +133,14 @@ function Dashboard({ state }: { state: PrototypeState }) {
       ) : state.todayAppointments.length ? (
         state.todayAppointments.map((event) => <EventLine key={event.id} {...event} />)
       ) : (
-        <Text style={styles.empty}>Nothing planned today.</Text>
+        <Text style={styles.empty}>{state.t('Nothing planned today.')}</Text>
       )}
-      <SectionTitle title="To do" action="All tasks" onAction={() => state.setScreen('tasks')} />
+      <SectionTitle
+        title={state.t('To do')}
+        action={state.t('All tasks')}
+        testID="today-tasks-link"
+        onAction={() => state.setScreen('tasks')}
+      />
       {state.todayTaskItems.slice(0, 2).map((task) => (
         <TaskLine key={task.id} task={task} state={state} compact />
       ))}
@@ -134,12 +151,13 @@ function Dashboard({ state }: { state: PrototypeState }) {
         style={styles.expand}
       >
         <Text style={styles.textAction}>
-          {state.expanded ? 'Hide' : 'Show'} later this week {state.expanded ? '−' : '+'}
+          {state.t(state.expanded ? 'Hide later this week' : 'Show later this week')}
+          {state.expanded ? '−' : '+'}
         </Text>
       </Pressable>
       {state.expanded ? (
         <Text style={styles.secondaryText}>
-          One project check-in on Wednesday, and room to breathe.
+          {state.t('Weekly overview is a preview. Open Calendar for appointments.')}
         </Text>
       ) : null}
     </View>
@@ -151,28 +169,28 @@ function Calendar({ state }: { state: PrototypeState }) {
   return (
     <View style={styles.screen}>
       <Text testID="calendar-page-heading" style={styles.eyebrow}>
-        CALENDAR
+        {state.t('CALENDAR')}
       </Text>
       <View style={styles.titleRow}>
-        <Text style={styles.title}>{monthTitle(state.monthOffset)}</Text>
+        <Text style={styles.title}>{monthTitle(state.monthOffset, state.language)}</Text>
         <View style={styles.monthActions}>
           <Pressable
             testID="month-prev"
             accessibilityRole="button"
-            accessibilityLabel="Previous month"
+            accessibilityLabel={state.t('Previous month')}
             onPress={() => state.shiftMonth(-1)}
             style={styles.monthButton}
           >
-            <Text style={styles.textAction}>‹ Prev</Text>
+            <Text style={styles.textAction}>‹ {state.t('Prev')}</Text>
           </Pressable>
           <Pressable
             testID="month-next"
             accessibilityRole="button"
-            accessibilityLabel="Next month"
+            accessibilityLabel={state.t('Next month')}
             onPress={() => state.shiftMonth(1)}
             style={styles.monthButton}
           >
-            <Text style={styles.textAction}>Next ›</Text>
+            <Text style={styles.textAction}>{state.t('Next')} ›</Text>
           </Pressable>
           <Pressable
             testID="month-today"
@@ -180,13 +198,13 @@ function Calendar({ state }: { state: PrototypeState }) {
             onPress={state.resetMonth}
             style={styles.monthToday}
           >
-            <Text style={styles.textAction}>Today</Text>
+            <Text style={styles.textAction}>{state.t('Today')}</Text>
           </Pressable>
         </View>
       </View>
       <View style={styles.calendar}>
         <View testID="calendar-weekday-header" style={styles.weekRow}>
-          {weekDays.map((day) => (
+          {weekDaysFor(state.language).map((day) => (
             <Text key={day} style={styles.weekDay}>
               {day}
             </Text>
@@ -199,7 +217,7 @@ function Calendar({ state }: { state: PrototypeState }) {
                 <Pressable
                   testID={`day-${day}`}
                   accessibilityRole="button"
-                  accessibilityLabel={dayLabel(day, state.monthOffset)}
+                  accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
                   accessibilityState={{ selected: state.selectedDay === day }}
                   onPress={() => state.selectDate(day)}
                   style={[styles.dayButton, state.selectedDay === day && styles.selectedDay]}
@@ -219,7 +237,7 @@ function Calendar({ state }: { state: PrototypeState }) {
         </View>
       </View>
       <CalendarFilters state={state} identity="modern" />
-      <SectionTitle title={`${state.selectedDay} ${monthName(state.monthOffset)}`} />
+      <SectionTitle title={dayMonthLabel(state.selectedDay, state.monthOffset, state.language)} />
       <CalendarFeedback state={state} identity="modern" />
       {dayEvents.length ? (
         dayEvents.map((event) => (
@@ -227,7 +245,7 @@ function Calendar({ state }: { state: PrototypeState }) {
             key={event.id}
             testID={`appointment-row-${event.id}`}
             accessibilityRole="button"
-            accessibilityLabel={`Open ${event.title}`}
+            accessibilityLabel={`${state.t('Open')}: ${event.title}`}
             onPress={() => state.openAppointmentDetails(event.id)}
             style={{ minHeight: 44 }}
           >
@@ -235,7 +253,7 @@ function Calendar({ state }: { state: PrototypeState }) {
           </Pressable>
         ))
       ) : state.calendarLoading ? null : (
-        <Text style={styles.empty}>Nothing planned. Enjoy the space.</Text>
+        <Text style={styles.empty}>{state.t('Nothing planned. Enjoy the space.')}</Text>
       )}
 
       <AppointmentDetails state={state} identity="modern" />
@@ -250,7 +268,7 @@ function Calendar({ state }: { state: PrototypeState }) {
           style={styles.monthToday}
         >
           <Text style={styles.textAction}>
-            {dayEvents.length ? 'New appointment' : 'Add appointment'}
+            {dayEvents.length ? state.t('New appointment') : state.t('Add appointment')}
           </Text>
         </Pressable>
       )}
@@ -293,11 +311,11 @@ function TaskLine({
       {!compact ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Edit ${task.title}`}
+          accessibilityLabel={`${state.t('Edit')}: ${task.title}`}
           onPress={() => state.startTaskEdit(task.id)}
           style={styles.editAction}
         >
-          <Text style={styles.textAction}>Edit</Text>
+          <Text style={styles.textAction}>{state.t('Edit')}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -308,26 +326,26 @@ function Tasks({ state }: { state: PrototypeState }) {
   return <TasksFlow state={state} identity="modern" />;
 }
 
-function Settings() {
+function Settings({ state }: { state: PrototypeState }) {
   const { design, selectDesign, error } = useDesignSelection();
   return (
     <View style={styles.screen}>
-      <Text style={styles.eyebrow}>SETTINGS</Text>
-      <Text style={styles.title}>Settings</Text>
-      <SectionTitle title="General" />
+      <Text style={styles.eyebrow}>{state.t('SETTINGS')}</Text>
+      <Text style={styles.title}>{state.t('Settings')}</Text>
+      <SectionTitle title={state.t('General')} />
       <View style={styles.settingLine}>
-        <Text style={styles.settingLabel}>Start view</Text>
-        <Text style={styles.secondaryText}>Today · preview only</Text>
+        <Text style={styles.settingLabel}>{state.t('Start view')}</Text>
+        <Text style={styles.secondaryText}>{state.t('Today · preview only')}</Text>
       </View>
-      <SectionTitle title="Appearance" />
-      <Text style={styles.secondaryText}>Application design</Text>
+      <SectionTitle title={state.t('Appearance')} />
+      <Text style={styles.secondaryText}>{state.t('Application design')}</Text>
       <View style={styles.designList}>
         {DESIGN_IDS.map((id) => (
           <Pressable
             key={id}
             testID={`design-${id}`}
             accessibilityRole="radio"
-            accessibilityLabel={names[id]}
+            accessibilityLabel={state.t(names[id])}
             accessibilityState={{ selected: design === id }}
             onPress={() => void selectDesign(id)}
             style={[styles.designOption, design === id && styles.designSelected]}
@@ -346,13 +364,13 @@ function Settings() {
               ]}
             />
             <View style={styles.designCopy}>
-              <Text style={styles.designName}>{names[id]}</Text>
+              <Text style={styles.designName}>{state.t(names[id])}</Text>
               <Text style={styles.secondaryText}>
                 {id === 'modern-minimal'
-                  ? 'Open and uncluttered'
+                  ? state.t('Open and uncluttered')
                   : id === 'elegant-planner'
-                    ? 'Warm and reflective'
-                    : 'Structured and focused'}
+                    ? state.t('Warm and reflective')
+                    : state.t('Structured and focused')}
               </Text>
             </View>
             {design === id ? <Text style={styles.selectedMark}>✓</Text> : null}
@@ -361,23 +379,21 @@ function Settings() {
       </View>
       {error ? (
         <Text accessibilityRole="alert" style={styles.error}>
-          {error}
+          {state.t(error)}
         </Text>
       ) : null}
-      <SectionTitle title="Language" />
+      <SectionTitle title={state.t('Language')} />
+      <Text style={styles.settingLabel}>{state.t('Display language')}</Text>
+      <LanguageChoices identity="modern" />
+      <SectionTitle title={state.t('Profiles')} />
       <View style={styles.settingLine}>
-        <Text style={styles.settingLabel}>Display language</Text>
-        <Text style={styles.secondaryText}>English · preview only</Text>
+        <Text style={styles.settingLabel}>{state.t('Profile view')}</Text>
+        <Text style={styles.secondaryText}>{state.t('All · preview only')}</Text>
       </View>
-      <SectionTitle title="Profiles" />
+      <SectionTitle title={state.t('Data & Privacy')} />
       <View style={styles.settingLine}>
-        <Text style={styles.settingLabel}>Profile view</Text>
-        <Text style={styles.secondaryText}>All · preview only</Text>
-      </View>
-      <SectionTitle title="Data & Privacy" />
-      <View style={styles.settingLine}>
-        <Text style={styles.settingLabel}>Data controls</Text>
-        <Text style={styles.secondaryText}>Preview only</Text>
+        <Text style={styles.settingLabel}>{state.t('Data controls')}</Text>
+        <Text style={styles.secondaryText}>{state.t('Preview only')}</Text>
       </View>
     </View>
   );
@@ -404,6 +420,9 @@ export function ModernMinimal({ state }: { state: PrototypeState }) {
         <View style={styles.main}>
           <Header />
           <ScrollView
+            nativeID={navigationPanelId}
+            role="tabpanel"
+            aria-labelledby={navigationTabId(state.screen)}
             ref={scrollRef}
             onContentSizeChange={scrollToForm}
             style={styles.scroll}
@@ -488,7 +507,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   primaryActionText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
-  monthActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  monthActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
   monthButton: { minWidth: 60, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   monthToday: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
   secondaryText: { color: muted, fontSize: 13, lineHeight: 19 },
@@ -672,6 +691,8 @@ const styles = StyleSheet.create({
   selectedMark: { color: green, fontSize: 18, fontWeight: '700' },
   settingLine: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
     justifyContent: 'space-between',
     paddingVertical: 16,
     borderBottomWidth: 1,
@@ -682,13 +703,14 @@ const styles = StyleSheet.create({
   nav: { backgroundColor: surface },
   navPhone: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-around',
     borderTopWidth: 1,
     borderColor: '#E6ECE7',
     paddingVertical: 6,
   },
   navWide: {
-    width: 92,
+    width: 112,
     alignItems: 'center',
     borderRightWidth: 1,
     borderColor: '#E6ECE7',
@@ -700,13 +722,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 54,
-    flex: 1,
+    flexBasis: 56,
+    flexGrow: 1,
     paddingHorizontal: 2,
     borderRadius: 11,
   },
-  navItemWide: { flex: 0, width: 74, minHeight: 64 },
+  navItemWide: { flexGrow: 0, width: 100, minHeight: 64 },
+  navItemPhoneLong: { flexBasis: 96, minWidth: 96 },
   navActive: { backgroundColor: '#E8F4EC' },
   navIcon: { color: muted, fontSize: 19 },
-  navText: { color: muted, fontSize: 11, marginTop: 3 },
+  navText: {
+    color: muted,
+    fontSize: 11,
+    marginTop: 3,
+    maxWidth: '100%',
+    textAlign: 'center',
+    flexShrink: 1,
+  },
   navActiveText: { color: green, fontWeight: '800' },
 });

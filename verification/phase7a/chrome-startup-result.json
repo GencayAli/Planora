@@ -1,0 +1,16 @@
+{
+  "phase": "7A",
+  "startedAt": "2026-12-04T15:13:57.942Z",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "args": [
+    "--headless=new",
+    "--remote-debugging-port=0",
+    "--user-data-dir=<disposable profile>",
+    "--no-first-run",
+    "about:blank"
+  ],
+  "reachedCdp": true,
+  "exitCode": null,
+  "spawnError": null,
+  "stderr": "[11500:540:1204/161358.936:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n\r\nDevTools listening on ws://127.0.0.1:58103/devtools/browser/36f415a0-eef4-45af-afb9-340ab48a46ec\r\n"
+}

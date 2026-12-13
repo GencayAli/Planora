@@ -1,0 +1,194 @@
+{
+  "phase": "7A-1.1",
+  "startedAt": "2026-12-04T23:13:20.519Z",
+  "status": "FAIL",
+  "failingStage": null,
+  "chrome": {
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "fileVersion": "158.0.8127.91",
+    "cdpVersion": "Chrome/158.0.8127.91",
+    "launchArgs": [
+      "--headless=new",
+      "--enable-automation",
+      "--remote-debugging-port=0",
+      "--user-data-dir=<DISPOSABLE_PROFILE>",
+      "--no-first-run",
+      "about:blank"
+    ],
+    "profilePath": "<system-temp>/planora-phase7a11-b33pAl",
+    "rootPid": 26264,
+    "exitCode": null,
+    "exitSignal": "SIGTERM",
+    "exitAt": 1243,
+    "stderr": "[26264:12608:1205/001320.844:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n[26264:12608:1205/001320.845:ERROR:chrome\\browser\\extensions\\external_registry_loader_win.cc:147] Missing value path for key Software\\Google\\Chrome\\Extensions\\<EXTERNAL_EXTENSION_ID>.\r\n\r\nDevTools listening on ws://127.0.0.1:64522/devtools/browser/e1c3f2a7-3ca9-4184-8e6c-ef845021a8d1\r\n",
+    "stdout": ""
+  },
+  "cdp": {
+    "port": 64522,
+    "endpoint": "/devtools/browser/e1c3f2a7-3ca9-4184-8e6c-ef845021a8d1",
+    "connected": true,
+    "disconnections": [
+      {
+        "connection": "browser",
+        "reason": "1000 ",
+        "atMs": 1208
+      },
+      {
+        "connection": "page",
+        "reason": "1000 ",
+        "atMs": 1209
+      }
+    ],
+    "owned": true
+  },
+  "stages": [
+    {
+      "stage": "A.chrome-process",
+      "atMs": 194,
+      "pid": 26264,
+      "fileVersion": "158.0.8127.91"
+    },
+    {
+      "stage": "B.cdp-endpoint",
+      "atMs": 465,
+      "port": 64522,
+      "endpointFromProfile": true
+    },
+    {
+      "stage": "C.cdp-connect",
+      "atMs": 479,
+      "product": "Chrome/158.0.8127.91",
+      "profileVerified": true
+    },
+    {
+      "stage": "D.blank-navigation",
+      "atMs": 559,
+      "url": "about:blank"
+    },
+    {
+      "stage": "E.local-origin",
+      "atMs": 688,
+      "url": "http://127.0.0.1:47473/",
+      "httpStatus": 200
+    },
+    {
+      "stage": "F.planora-navigation",
+      "atMs": 830,
+      "url": "http://127.0.0.1:47473/",
+      "frameId": "1D8ED23642A4CBC2F22E1E3681946A14"
+    },
+    {
+      "stage": "G.app-initialization",
+      "atMs": 1059,
+      "navMounted": true
+    },
+    {
+      "stage": "H.today-interactive",
+      "atMs": 1066,
+      "navLabel": "Today",
+      "navSelected": null,
+      "navAttributes": [
+        ["aria-label", "Today"],
+        ["role", "tab"],
+        ["tabindex", "0"],
+        [
+          "class",
+          "css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1mxhqmb r-1777fci r-lzsi8w r-1d9yedq r-adacv r-1q42mak r-1q1hdkt"
+        ],
+        ["data-testid", "nav-dashboard"]
+      ],
+      "calendarLabel": "Calendar",
+      "tasksLabel": "All tasks",
+      "calendarRole": "button",
+      "tasksRole": "button"
+    },
+    {
+      "stage": "single-matrix-cell",
+      "atMs": 1156,
+      "assertions": {
+        "selectedEnglishToday": false,
+        "headings": true,
+        "actionsNamed": true,
+        "targets44": true,
+        "noHorizontalOverflow": true,
+        "scrollable": true,
+        "noJsErrors": true,
+        "noConsoleErrors": false
+      },
+      "screenshot": "one-cell-today-1280x800.png"
+    }
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "console": [
+      "http://127.0.0.1:47473/favicon.ico Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "loading": ["404 http://127.0.0.1:47473/favicon.ico"],
+    "crashes": []
+  },
+  "cell": {
+    "theme": "modern-minimal (fresh-profile default)",
+    "language": "en (fresh-profile default)",
+    "viewport": "1280x800",
+    "destination": "Today",
+    "assertions": {
+      "selectedEnglishToday": false,
+      "headings": true,
+      "actionsNamed": true,
+      "targets44": true,
+      "noHorizontalOverflow": true,
+      "scrollable": true,
+      "noJsErrors": true,
+      "noConsoleErrors": false
+    },
+    "measurement": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "rootWidth": 1280,
+      "bodyWidth": 1280,
+      "rootHeight": 800,
+      "bodyHeight": 800,
+      "scrollContainers": 0,
+      "nav": {
+        "x": 8.5,
+        "y": 86,
+        "width": 74,
+        "height": 64,
+        "right": 82.5,
+        "bottom": 150
+      },
+      "calendarAction": {
+        "x": 1021.921875,
+        "y": 184,
+        "width": 74.078125,
+        "height": 44,
+        "right": 1096,
+        "bottom": 228
+      },
+      "tasksAction": {
+        "x": 1025.203125,
+        "y": 320,
+        "width": 70.796875,
+        "height": 44,
+        "right": 1096,
+        "bottom": 364
+      },
+      "hasToday": true,
+      "hasUpNext": true,
+      "hasToDo": true,
+      "activeLanguage": "en"
+    },
+    "screenshot": "one-cell-today-1280x800.png",
+    "status": "FAIL",
+    "visualReview": {
+      "reviewedScreenshot": "one-cell-today-1280x800.png",
+      "observation": "At 1280x800 the visible Today content and primary actions have no apparent clipping; selected-state announcement is not established by the image."
+    }
+  },
+  "cleanup": {
+    "chromeStopped": true,
+    "serverStopped": true,
+    "profileRemoved": true
+  },
+  "finishedAt": "2026-12-04T23:13:21.793Z"
+}

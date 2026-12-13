@@ -3,6 +3,7 @@ import type { PropsWithChildren } from 'react';
 import { Platform } from 'react-native';
 
 import { useDesignSelection } from '../features/settings/presentation/DesignProvider';
+import { useLanguageSelection } from '../features/settings/presentation/LanguageProvider';
 import {
   getWebStorageOwnershipController,
   requestWebStorageLock,
@@ -48,11 +49,21 @@ export function StorageOwnershipGate({ children }: PropsWithChildren) {
 
 export function WebStorageReadinessGate({ children }: PropsWithChildren) {
   const { ready, error } = useDesignSelection();
+  const { language, ready: languageReady } = useLanguageSelection();
   if (Platform.OS !== 'web') return children;
-  if (!ready) return <StorageNotice message="Opening Planora storage…" />;
+  if (!ready)
+    return (
+      <StorageNotice
+        message="Opening Planora storage…"
+        language={languageReady ? language : undefined}
+      />
+    );
   if (error)
     return (
-      <StorageNotice message="Planora storage could not be opened. Your data was not changed." />
+      <StorageNotice
+        message="Planora storage could not be opened. Your data was not changed."
+        language={languageReady ? language : undefined}
+      />
     );
   return children;
 }

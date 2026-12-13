@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 
-const dist = resolve('dist');
+const dist = resolve(process.env.PLANORA_WEB_DIST || 'dist');
 const files = [];
 
 async function collect(directory) {
