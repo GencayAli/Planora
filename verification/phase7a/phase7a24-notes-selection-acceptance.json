@@ -1,0 +1,34 @@
+{
+  "phase": "7A-2.4",
+  "status": "PASS",
+  "environment": "copied export, disposable Chrome profile, synthetic UI records",
+  "fault": "verification-only SQLite repository transaction failure in copied bundle",
+  "checks": [
+    "initial clean draft",
+    "debounced save and Today/Calendar/Tasks navigation",
+    "pointer activation selected the complete synthetic draft",
+    "selection remained intact after responsive rerender",
+    "keyboard activation state: {\"keys\":[{\"type\":\"keydown\",\"key\":\"Enter\",\"target\":true},{\"type\":\"keyup\",\"key\":\"Enter\",\"target\":false}],\"selection\":{\"focused\":true,\"start\":0,\"end\":48,\"text\":\"Recovered modern-minimal en\\nEmoji 📝 second line\",\"value\":\"Recovered modern-minimal en\\nEmoji 📝 second line\"}}",
+    "keyboard activation and intercepted Ctrl+C used the complete synthetic draft",
+    "modern-minimal/en: complete multiline Unicode selection persisted after render",
+    "modern-minimal/en: autosave failure, blocked navigation, failed retry, successful retry",
+    "elegant-planner/de: complete multiline Unicode selection persisted after render",
+    "elegant-planner/de: autosave failure, blocked navigation, failed retry, successful retry",
+    "digital-workspace/tr: complete multiline Unicode selection persisted after render",
+    "digital-workspace/tr: autosave failure, blocked navigation, failed retry, successful retry",
+    "second page stayed untouched until separately edited, selected, and retried",
+    "second notebook navigation preserved main page",
+    "reload retained exact Saved text",
+    "browser restart retained exact Saved text",
+    "offline autosave reached Saved",
+    "simulated Web background flush failure retained draft and retry saved",
+    "abrupt termination restored last Saved text, not uncommitted draft",
+    "direct route child unmount retained failed draft and retry saved"
+  ],
+  "errors": [],
+  "directRoute": {
+    "status": "PASS",
+    "retained": true,
+    "failed": true
+  }
+}

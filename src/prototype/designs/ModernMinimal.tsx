@@ -172,7 +172,7 @@ function Calendar({ state }: { state: PrototypeState }) {
         {state.t('CALENDAR')}
       </Text>
       <View style={styles.titleRow}>
-        <Text style={styles.title}>{monthTitle(state.monthOffset, state.language)}</Text>
+        <Text style={styles.title}>{monthTitle(state.visibleMonthKey, state.language)}</Text>
         <View style={styles.monthActions}>
           <Pressable
             testID="month-prev"
@@ -211,19 +211,23 @@ function Calendar({ state }: { state: PrototypeState }) {
           ))}
         </View>
         <View style={styles.dayGrid}>
-          {calendarCells(state.monthOffset).map((day, index) => (
+          {calendarCells(state.visibleMonthKey).map((day, index) => (
             <View key={index} style={styles.dayCell}>
               {day ? (
                 <Pressable
                   testID={`day-${day}`}
                   accessibilityRole="button"
-                  accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
+                  accessibilityLabel={`${dayLabel(day, state.visibleMonthKey, state.language)}${state.isCurrentDay(day) ? `, ${state.t('Today')}` : ''}`}
                   accessibilityState={{ selected: state.selectedDay === day }}
                   onPress={() => state.selectDate(day)}
                   style={[styles.dayButton, state.selectedDay === day && styles.selectedDay]}
                 >
                   <Text
-                    style={[styles.dayText, state.selectedDay === day && styles.selectedDayText]}
+                    style={[
+                      styles.dayText,
+                      state.isCurrentDay(day) && { textDecorationLine: 'underline' },
+                      state.selectedDay === day && styles.selectedDayText,
+                    ]}
                   >
                     {day}
                   </Text>
@@ -237,7 +241,9 @@ function Calendar({ state }: { state: PrototypeState }) {
         </View>
       </View>
       <CalendarFilters state={state} identity="modern" />
-      <SectionTitle title={dayMonthLabel(state.selectedDay, state.monthOffset, state.language)} />
+      <SectionTitle
+        title={dayMonthLabel(state.selectedDay, state.visibleMonthKey, state.language)}
+      />
       <CalendarFeedback state={state} identity="modern" />
       {dayEvents.length ? (
         dayEvents.map((event) => (

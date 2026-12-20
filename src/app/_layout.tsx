@@ -9,6 +9,7 @@ import { StorageOwnershipGate, WebStorageReadinessGate } from '../storage/Storag
 import { RecoveryGate } from '../storage/RecoveryGate';
 import { notesDependencies } from '../composition/notes-dependencies';
 import { LiveMaintenanceGate } from '../storage/LiveMaintenanceGate';
+import { DateLifecycleProvider } from '../composition/DateLifecycleProvider';
 
 export default function RootLayout() {
   return (
@@ -19,7 +20,9 @@ export default function RootLayout() {
             <DesignProvider repository={sqliteDesignPreferenceRepository}>
               <LanguageProvider repository={sqliteLanguagePreferenceRepository}>
                 <WebStorageReadinessGate>
-                  <Stack screenOptions={{ headerShown: false }} />
+                  <DateLifecycleProvider>
+                    <Stack screenOptions={{ headerShown: false }} />
+                  </DateLifecycleProvider>
                 </WebStorageReadinessGate>
               </LanguageProvider>
             </DesignProvider>

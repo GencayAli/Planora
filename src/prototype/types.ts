@@ -37,5 +37,6 @@ export type PrototypeState = ReturnType<typeof useCalendarController> &
     wide: boolean;
     tablet: boolean;
     language: LanguageId;
+    todayMonthKey: string;
     t: (english: string) => string;
   };

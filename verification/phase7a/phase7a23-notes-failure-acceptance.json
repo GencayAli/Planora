@@ -1,0 +1,27 @@
+{
+  "phase": "7A-2.3",
+  "status": "PASS",
+  "environment": "copied export, disposable Chrome profile, synthetic UI records",
+  "fault": "verification-only SQLite repository transaction failure in copied bundle",
+  "checks": [
+    "initial clean draft",
+    "debounced save and Today/Calendar/Tasks navigation",
+    "modern-minimal/en: autosave failure, blocked navigation, failed retry, successful retry",
+    "elegant-planner/de: autosave failure, blocked navigation, failed retry, successful retry",
+    "digital-workspace/tr: autosave failure, blocked navigation, failed retry, successful retry",
+    "second page remained untouched through failures and page switch",
+    "second notebook navigation preserved main page",
+    "reload retained exact Saved text",
+    "browser restart retained exact Saved text",
+    "offline autosave reached Saved",
+    "simulated Web background flush failure retained draft and retry saved",
+    "abrupt termination restored last Saved text, not uncommitted draft",
+    "direct route child unmount retained failed draft and retry saved"
+  ],
+  "errors": [],
+  "directRoute": {
+    "status": "PASS",
+    "retained": true,
+    "failed": true
+  }
+}

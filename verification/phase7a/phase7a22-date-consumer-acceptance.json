@@ -1,0 +1,15 @@
+{
+  "phase": "7A-2.2",
+  "profile": "disposable",
+  "status": "PASS",
+  "checks": [
+    "synthetic task created in disposable profile",
+    "synthetic appointment created in disposable profile",
+    "modern-minimal/en: Today/calendar/current-day/task rollover",
+    "elegant-planner/de: Today/calendar/current-day/task rollover",
+    "digital-workspace/tr: Today/calendar/current-day/task rollover",
+    "reload retained synthetic records and January date projection",
+    "browser restart retained synthetic records and January date projection"
+  ],
+  "errors": []
+}

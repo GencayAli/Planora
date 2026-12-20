@@ -300,7 +300,7 @@ function Calendar({ state }: { state: PrototypeState }) {
     <View style={styles.screen}>
       <ScreenHeading
         eyebrow={state.t('PLANNING / CALENDAR')}
-        title={monthTitle(state.monthOffset, state.language)}
+        title={monthTitle(state.visibleMonthKey, state.language)}
         calendarHeading
       />
       <View style={[styles.calendarLayout, state.wide && styles.calendarLayoutWide]}>
@@ -344,13 +344,13 @@ function Calendar({ state }: { state: PrototypeState }) {
             ))}
           </View>
           <View style={styles.monthGrid}>
-            {calendarCells(state.monthOffset).map((day, index) => (
+            {calendarCells(state.visibleMonthKey).map((day, index) => (
               <View key={index} style={styles.dayCell}>
                 {day ? (
                   <Pressable
                     testID={`day-${day}`}
                     accessibilityRole="button"
-                    accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
+                    accessibilityLabel={`${dayLabel(day, state.visibleMonthKey, state.language)}${state.isCurrentDay(day) ? `, ${state.t('Today')}` : ''}`}
                     accessibilityState={{ selected: state.selectedDay === day }}
                     onPress={() => state.selectDate(day)}
                     style={[styles.dayButton, state.selectedDay === day && styles.daySelected]}
@@ -358,6 +358,7 @@ function Calendar({ state }: { state: PrototypeState }) {
                     <Text
                       style={[
                         styles.dayNumber,
+                        state.isCurrentDay(day) && { textDecorationLine: 'underline' },
                         state.selectedDay === day && styles.dayNumberSelected,
                       ]}
                     >
@@ -380,7 +381,7 @@ function Calendar({ state }: { state: PrototypeState }) {
           </View>
         </View>
         <Panel
-          title={`${dayMonthLabel(state.selectedDay, state.monthOffset, state.language)} · ${state.t('Agenda')}`}
+          title={`${dayMonthLabel(state.selectedDay, state.visibleMonthKey, state.language)} · ${state.t('Agenda')}`}
           right={formatCount(state.language, 'events', selected.length).toLocaleUpperCase(
             state.language,
           )}

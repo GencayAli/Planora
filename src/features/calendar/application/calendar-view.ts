@@ -1,10 +1,11 @@
 export type UtcInterval = { startUtcMs: number; endUtcMs: number };
 
-/** Device-zone projection contract; implementations own platform time APIs. */
+/** Projects an absolute civil month in the supplied viewing zone. */
 export interface CalendarView {
-  zoneId(): string;
-  todayLocalDate(): string;
-  month(offset: number): {
+  month(
+    monthKey: string,
+    zoneId: string,
+  ): {
     dates: string[];
     query: UtcInterval;
     intervals: Map<string, UtcInterval[]>;

@@ -22,32 +22,12 @@ function dateAt(formatter: Intl.DateTimeFormat, instant: number) {
 
 /** Projects the visible month into UTC segments, including midnight zone changes. */
 export class IntlCalendarView implements CalendarView {
-  constructor(
-    private readonly selectedZone: () => string = () =>
-      Intl.DateTimeFormat().resolvedOptions().timeZone,
-    private readonly nowUtcMs: () => number = () => Date.now(),
-  ) {}
-
-  zoneId(): string {
-    const zone = this.selectedZone();
-    if (!zone) throw new Error('Choose an IANA time zone before using Calendar');
-    dateFormatter(zone);
-    return zone;
-  }
-
-  todayLocalDate(): string {
-    return dateAt(dateFormatter(this.zoneId()), this.nowUtcMs());
-  }
-
-  month(offset: number) {
-    if (!Number.isSafeInteger(offset) || Math.abs(offset) > 1200)
-      throw new Error('Invalid calendar month');
-    const zone = this.zoneId();
-    const today = this.todayLocalDate();
-    const baseYear = Number(today.slice(0, 4));
-    const baseMonth = Number(today.slice(5, 7)) - 1;
-    const first = new Date(Date.UTC(baseYear, baseMonth + offset, 1));
-    const next = new Date(Date.UTC(baseYear, baseMonth + offset + 1, 1));
+  month(monthKey: string, zone: string) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(monthKey)) throw new Error('Invalid calendar month');
+    const formatter = dateFormatter(zone);
+    const first = new Date(`${monthKey}-01T00:00:00Z`);
+    if (Number.isNaN(first.getTime())) throw new Error('Invalid calendar month');
+    const next = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1));
     const year = first.getUTCFullYear();
     const month = first.getUTCMonth() + 1;
     const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -59,7 +39,6 @@ export class IntlCalendarView implements CalendarView {
       startUtcMs: first.getTime() - 48 * 3_600_000,
       endUtcMs: next.getTime() + 48 * 3_600_000,
     };
-    const formatter = dateFormatter(zone);
     const intervals = new Map<string, UtcInterval[]>(dates.map((date) => [date, []]));
     const step = 15 * 60_000;
     let segmentStart = query.startUtcMs;

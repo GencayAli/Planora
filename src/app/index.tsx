@@ -12,6 +12,7 @@ import { SqliteNotesRepository } from '../features/notes/infrastructure/sqlite-n
 import { featureDatabase } from '../storage/feature-database';
 import { useOptionalLiveMaintenance } from '../storage/LiveMaintenanceGate';
 import { leaseFeatureRunner } from '../storage/operation-epoch';
+import { useDateLifecycle } from '../composition/DateLifecycleProvider';
 
 const calendarDependencies = {
   repository: new SqliteAppointmentRepository(),
@@ -30,28 +31,26 @@ const tasksDependencies = {
   repository: new SqliteTaskRepository(),
   ids: { newId: () => Crypto.randomUUID().toLowerCase() },
   clock: { nowUtcMs: () => Date.now() },
-  localDate: {
-    todayLocalDate: () => {
-      const now = new Date();
-      return `${String(now.getFullYear()).padStart(4, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    },
-  },
 };
 
 export default function Index({ initialScreen = 'dashboard' }: { initialScreen?: ScreenId }) {
+  const dateLifecycle = useDateLifecycle();
   const maintenance = useOptionalLiveMaintenance();
   const [lease] = useState(() => maintenance?.epoch.lease());
   useEffect(() => () => lease?.retire(), [lease]);
   const dependencies = useMemo(() => {
-    if (!lease)
-      return { calendar: calendarDependencies, notes: notesDependencies, tasks: tasksDependencies };
+    const tasks = {
+      ...tasksDependencies,
+      localDate: { todayLocalDate: () => dateLifecycle.getSnapshot().localDate },
+    };
+    if (!lease) return { calendar: calendarDependencies, notes: notesDependencies, tasks };
     const runner = leaseFeatureRunner(featureDatabase, lease);
     return {
       calendar: { ...calendarDependencies, repository: new SqliteAppointmentRepository(runner) },
       notes: { ...notesDependencies, repository: new SqliteNotesRepository(runner) },
-      tasks: { ...tasksDependencies, repository: new SqliteTaskRepository(runner) },
+      tasks: { ...tasks, repository: new SqliteTaskRepository(runner) },
     };
-  }, [lease]);
+  }, [lease, dateLifecycle]);
   return (
     <PrototypeApp
       calendarDependencies={dependencies.calendar}

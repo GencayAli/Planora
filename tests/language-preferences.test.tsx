@@ -65,9 +65,9 @@ it('has complete German and Turkish entries and formats presentation dates witho
   expect(translateUi('de', 'Settings')).toBe('Einstellungen');
   expect(translateUi('tr', 'Settings')).toBe('Ayarlar');
   expect(translateUi('tr', 'SETTINGS')).toBe('AYARLAR');
-  expect(monthName(0, 'de').length).toBeGreaterThan(0);
+  expect(monthName('2026-12', 'de').length).toBeGreaterThan(0);
   expect(weekDaysFor('tr')).toHaveLength(7);
-  expect(dayLabel(4, 0, 'de')).not.toBe(dayLabel(4, 0, 'en'));
+  expect(dayLabel(4, '2026-12', 'de')).not.toBe(dayLabel(4, '2026-12', 'en'));
   expect(displayIsoDate('2026-12-19', 'tr')).toContain('2026');
   expect(displayIsoDate('2026-12-19', 'de')).not.toBe('2026-12-19');
   expect(displayIsoDate('invalid', 'de')).toBe('invalid');
@@ -79,18 +79,17 @@ it('formats fixed English, German, and Turkish calendar dates and keeps ISO inpu
   expect(displayIsoDate(date, 'de')).toBe('5. Dezember 2026');
   expect(displayIsoDate(date, 'tr')).toBe('5 Aralık 2026');
   expect(date).toBe('2026-12-05');
-  const offset = (2026 - new Date().getFullYear()) * 12 + (11 - new Date().getMonth());
-  expect(dayMonthLabel(5, offset, 'en')).toBe('December 5');
-  expect(dayMonthLabel(5, offset, 'de')).toBe('5. Dezember');
-  expect(dayMonthLabel(5, offset, 'tr')).toBe('5 Aralık');
-  expect(dayLabel(5, offset, 'de')).toBe('5. Dezember 2026');
-  expect(monthTitle(offset, 'en')).toBe('December 2026');
-  expect(monthTitle(offset, 'de')).toBe('Dezember 2026');
-  expect(monthTitle(offset, 'tr')).toBe('Aralık 2026');
-  expect(monthTitle(offset + 1, 'en')).toBe('January 2027');
-  expect(monthTitle(offset + 1, 'de')).toBe('Januar 2027');
-  expect(monthTitle(offset + 1, 'tr')).toBe('Ocak 2027');
-  expect(dayMonthLabel(1, offset + 1, 'de')).toBe('1. Januar');
+  expect(dayMonthLabel(5, '2026-12', 'en')).toBe('December 5');
+  expect(dayMonthLabel(5, '2026-12', 'de')).toBe('5. Dezember');
+  expect(dayMonthLabel(5, '2026-12', 'tr')).toBe('5 Aralık');
+  expect(dayLabel(5, '2026-12', 'de')).toBe('5. Dezember 2026');
+  expect(monthTitle('2026-12', 'en')).toBe('December 2026');
+  expect(monthTitle('2026-12', 'de')).toBe('Dezember 2026');
+  expect(monthTitle('2026-12', 'tr')).toBe('Aralık 2026');
+  expect(monthTitle('2027-01', 'en')).toBe('January 2027');
+  expect(monthTitle('2027-01', 'de')).toBe('Januar 2027');
+  expect(monthTitle('2027-01', 'tr')).toBe('Ocak 2027');
+  expect(dayMonthLabel(1, '2027-01', 'de')).toBe('1. Januar');
 });
 
 it.each(['en', 'de', 'tr'] as const)(

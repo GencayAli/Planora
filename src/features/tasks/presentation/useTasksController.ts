@@ -11,6 +11,7 @@ import { createTasksApplication, type TasksDependencies } from '../application/t
 import type { TaskEdit, TaskScope } from '../application/task-repository';
 import type { TaskOwner, TaskRecord } from '../domain/task-record';
 import { taskDueLabelKind } from './task-due-label';
+import type { DateSnapshot } from '../../../core/date-lifecycle';
 
 export type TaskItem = TaskRecord & {
   detail: string;
@@ -48,8 +49,8 @@ function project(row: TaskRecord, today: string): TaskItem {
 
 export function useTasksController(
   deps: TasksDependencies,
+  dateSnapshot: DateSnapshot,
   screen: string,
-  design: string,
   taskScope: TaskScope,
   setTaskScope: Dispatch<SetStateAction<TaskScope>>,
 ) {
@@ -71,7 +72,7 @@ export function useTasksController(
   const [taskLoading, setTaskLoading] = useState(false);
   const [taskBusy, setTaskBusy] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const today = deps.localDate.todayLocalDate();
+  const today = dateSnapshot.localDate;
   const refresh = useCallback(() => setRefreshKey((value) => value + 1), []);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export function useTasksController(
     return () => {
       active = false;
     };
-  }, [app, screen, design, refreshKey]);
+  }, [app, screen, refreshKey]);
 
   const scoped = records.filter((row) => taskScope === 'all' || row.owner === taskScope);
   const taskItems = scoped

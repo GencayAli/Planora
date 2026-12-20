@@ -1,0 +1,103 @@
+PHASE 7A-2 — PROPOSED SELECTIVE CHECKPOINT STAGING MANIFEST
+Prepared: 2026-12-20 (Europe/Berlin)
+Decision: PROPOSAL ONLY. No files are staged, committed, tagged, or pushed.
+
+ACCEPTED BASELINE
+Repository: C:\Planora
+Branch: main
+HEAD: c7ab8d1a8fdae6c70b5b75a0dbedc5ba4b9582cd
+Prior accepted tag: phase-7a1-accepted-web-2026-12-13
+Prior tag commit: 607661925fd595ebd56b243cbef67a8d87f87ff0
+Phase 7A-2 decision: COMPLETE / PASS — VERIFIED WEB SCOPE
+Final check: 36 suites / 282 passing tests
+Normal Web export: seven routes; 39/39 present offline assets
+Shell: planora-shell-b9c0deaa82a1
+
+PROPOSED CHECKPOINT
+Commit message: Checkpoint accepted Phase 7A-2 Web baseline
+Annotated tag: phase-7a2-accepted-web-2026-12-20
+The tag date is the accepted local date, 2026-12-20. Neither commit nor tag exists yet.
+
+EXACT CANDIDATE SET
+Candidate count: 44 files (17 application source, 9 tests, 10 documentation, 8 verification).
+Candidate total size: 0000545680 bytes (filesystem bytes, including this manifest).
+Documentation classification: 2 ADRs, 4 implementation reports, 1 final acceptance report, 2 status files, and this checkpoint audit.
+Paths below are relative to C:\Planora. Each line is a separate proposed staging path.
+
+[SOURCE] src/app/_layout.tsx
+[SOURCE] src/app/index.tsx
+[SOURCE] src/core/date-lifecycle.ts
+[SOURCE] src/composition/DateLifecycleProvider.tsx
+[SOURCE] src/composition/date-lifecycle-platform.ts
+[SOURCE] src/features/calendar/application/calendar-view.ts
+[SOURCE] src/features/calendar/infrastructure/intl-calendar-view.ts
+[SOURCE] src/features/calendar/presentation/useCalendarController.ts
+[SOURCE] src/features/tasks/presentation/useTasksController.ts
+[SOURCE] src/prototype/Phase1BViews.tsx
+[SOURCE] src/prototype/notes-draft-selection.ts
+[SOURCE] src/prototype/PrototypeApp.tsx
+[SOURCE] src/prototype/data.ts
+[SOURCE] src/prototype/types.ts
+[SOURCE] src/prototype/designs/DigitalWorkspace.tsx
+[SOURCE] src/prototype/designs/ElegantPlanner.tsx
+[SOURCE] src/prototype/designs/ModernMinimal.tsx
+
+[TEST] tests/date-lifecycle.test.ts
+[TEST] tests/date-lifecycle-platform.test.ts
+[TEST] tests/date-lifecycle-provider.test.tsx
+[TEST] tests/date-consumers.test.tsx
+[TEST] tests/calendar-view.test.ts
+[TEST] tests/language-preferences.test.tsx
+[TEST] tests/prototype-interactions.test.tsx
+[TEST] tests/notes-draft-lifecycle.test.ts
+[TEST] tests/notes-draft-selection.test.ts
+
+[DOC] docs/ADR/0038-root-shared-date-lifecycle.md
+[DOC] docs/ADR/0039-absolute-calendar-selection-and-shared-date-consumers.md
+[DOC] docs/PHASE7A_2_1_SHARED_DATE_LIFECYCLE.md
+[DOC] docs/PHASE7A_2_2_DATE_CONSUMER_INTEGRATION.md
+[DOC] docs/PHASE7A_2_3_NOTES_FAILURE_VERIFICATION.md
+[DOC] docs/PHASE7A_2_4_DRAFT_SELECTION_REMEDIATION.md
+[DOC] docs/PHASE7A_2_FINAL_ACCEPTANCE.md
+[DOC] docs/ROADMAP.md
+[DOC] docs/PROJECT_STATUS_AND_NEXT_MILESTONES.md
+[DOC] docs/PHASE7A_2_CHECKPOINT_PROPOSED_STAGING_MANIFEST.txt
+
+[VERIFICATION] verification/phase7a/phase7a22-date-consumer-browser.mjs
+[VERIFICATION] verification/phase7a/phase7a22-date-consumer-acceptance.json
+[VERIFICATION] verification/phase7a/phase7a23-notes-failure-browser.mjs
+[VERIFICATION] verification/phase7a/phase7a23-notes-failure-acceptance.json
+[VERIFICATION] verification/phase7a/phase7a24-notes-selection-browser.mjs
+[VERIFICATION] verification/phase7a/phase7a24-notes-selection-acceptance.json
+[VERIFICATION] verification/phase7a/phase7a25-notes-copy-probe.mjs
+[VERIFICATION] verification/phase7a/phase7a25-notes-copy-gap.json
+
+EIGHT VERIFICATION FILE DECISIONS — ALL ESSENTIAL REPOSITORY EVIDENCE
+1. phase7a22-date-consumer-browser.mjs — reproduction of the synthetic three-theme date rollover and reload/restart probe; retain.
+2. phase7a22-date-consumer-acceptance.json — compact PASS outcome for that probe; retain.
+3. phase7a23-notes-failure-browser.mjs — original installed synthetic Notes fault and continuity probe; retain.
+4. phase7a23-notes-failure-acceptance.json — original scoped PASS outcome; retain without reinterpretation.
+5. phase7a24-notes-selection-browser.mjs — corrected installed selection, keyboard, write-count, retry, and isolation probe; retain.
+6. phase7a24-notes-selection-acceptance.json — corrected full-scope PASS outcome; retain.
+7. phase7a25-notes-copy-probe.mjs — exact historical probe that exposed the selection gap; retain as failure method evidence.
+8. phase7a25-notes-copy-gap.json — historical FAIL outcome; retain without rewriting it as PASS.
+
+EXCLUSIONS AND RETENTION
+Excluded working-tree files: 3,915. All are pre-existing, local-only verification evidence: 3,911 under verification/phase7a/ and 4 under verification/phase6d3/. They remain in place and are not proposed for staging.
+Ignored disposable .scratch/ output, browser profiles, temporary fault-injected exports, generated dist output and caches, dependency files, temporary or personal databases, backup files, screenshots outside the curated set, credentials, and secrets are excluded categorically; they are outside the 3,915 version-visible exclusion count.
+The approved Phase 7A-2 technical design and ADR 0030 are already tracked at HEAD and need no new staging path. No historical acceptance result is edited by this proposal.
+
+PRIVACY AND SECURITY REVIEW
+Every proposed path is a text source, test, document, verification script, or curated JSON result. Candidate filenames contain no database, backup, environment, key, certificate, or browser-profile file. A text scan of all candidate contents found no personal user-home path, email address, private-key header, credential assignment, or known token prefix. The only absolute filesystem path in the curated results is C:/Planora in the historical FAIL stack trace; this is the approved workspace path, not a personal profile path. Scripts derive temporary Chrome profiles inside verification/phase7a/.scratch/, use synthetic UI records, and retain no profile or copied export. They contain loopback ports and the standard Chrome executable path, not personal data. The keyboard-copy probe prevents the default copy action and does not read or replace the owner's clipboard. No real appointment, task, or Notes content is proposed for staging.
+
+FINAL SAFETY REVIEW
+The normal dist export has seven HTML routes, 39 listed and present offline assets, and shell planora-shell-b9c0deaa82a1. Its JavaScript has no Notes verification fault marker. The changed source paths do not include storage ownership, SQLite coordinator, migrations, backup, or restore implementation. Existing Web Lock ownership, SQLite FIFO/revision/transaction coordination, backup admission, restore gates, and retention boundaries remain as accepted. No database schema change or stored date-value migration is proposed.
+
+OPEN FINDINGS CARRIED FORWARD
+Abrupt process termination may lose uncommitted in-memory Notes edits. Graceful shutdown with unresolved drafts, new actual screen-reader speech, unattended long-duration behavior, Android/iOS execution, and cross-location byte-for-byte build reproducibility remain unverified. These are not recast as resolved by the checkpoint.
+
+NEXT TRACK
+After owner-approved checkpoint publication, recommend a separate Phase 7B / CAL-REGION-001 technical design and offline data review. Quick Notes remains a separate future feature track. Neither feature is part of this staging set.
+
+APPROVAL BOUNDARY
+This manifest prepares a selective stage command for later owner approval. Do not run git add ., stage these files, commit, create the tag, or push as part of this proposal.

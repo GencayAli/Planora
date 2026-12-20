@@ -35,7 +35,7 @@ function Header({ state }: { state: PrototypeState }) {
         <Text style={styles.masthead}>{state.t('THE PERSONAL PLANNER')}</Text>
       </View>
       <Text style={styles.headerDate}>
-        {monthTitle(0, state.language).toLocaleUpperCase(state.language)}
+        {monthTitle(state.todayMonthKey, state.language).toLocaleUpperCase(state.language)}
       </Text>
       {!state.tablet ? <View style={styles.headerRule} /> : null}
     </View>
@@ -194,11 +194,11 @@ function Calendar({ state }: { state: PrototypeState }) {
     <View style={styles.page}>
       <FolioHeader
         chapter={state.t('CHAPTER 02 · CALENDAR')}
-        title={monthName(state.monthOffset, state.language)}
+        title={monthName(state.visibleMonthKey, state.language)}
         calendarHeading
       />
       <View style={styles.monthTop}>
-        <Text style={styles.monthYear}>{monthYear(state.monthOffset)}</Text>
+        <Text style={styles.monthYear}>{monthYear(state.visibleMonthKey)}</Text>
         <View style={styles.monthActions}>
           <Pressable
             testID="month-prev"
@@ -236,13 +236,13 @@ function Calendar({ state }: { state: PrototypeState }) {
         ))}
       </View>
       <View style={styles.monthGrid}>
-        {calendarCells(state.monthOffset).map((day, index) => (
+        {calendarCells(state.visibleMonthKey).map((day, index) => (
           <View key={index} style={styles.folioCell}>
             {day ? (
               <Pressable
                 testID={`day-${day}`}
                 accessibilityRole="button"
-                accessibilityLabel={dayLabel(day, state.monthOffset, state.language)}
+                accessibilityLabel={`${dayLabel(day, state.visibleMonthKey, state.language)}${state.isCurrentDay(day) ? `, ${state.t('Today')}` : ''}`}
                 accessibilityState={{ selected: state.selectedDay === day }}
                 onPress={() => state.selectDate(day)}
                 style={[styles.folioDay, state.selectedDay === day && styles.folioSelected]}
@@ -250,6 +250,7 @@ function Calendar({ state }: { state: PrototypeState }) {
                 <Text
                   style={[
                     styles.folioNumber,
+                    state.isCurrentDay(day) && { textDecorationLine: 'underline' },
                     state.selectedDay === day && styles.folioSelectedText,
                   ]}
                 >
@@ -267,7 +268,7 @@ function Calendar({ state }: { state: PrototypeState }) {
       </View>
       <CalendarFilters state={state} identity="planner" />
       <Text style={styles.sectionLabel}>
-        {dayLabel(state.selectedDay, state.monthOffset, state.language).toLocaleUpperCase(
+        {dayLabel(state.selectedDay, state.visibleMonthKey, state.language).toLocaleUpperCase(
           state.language,
         )}{' '}
         · {state.t('AGENDA')}

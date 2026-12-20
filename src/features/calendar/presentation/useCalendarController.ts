@@ -10,6 +10,7 @@ import {
 } from '../application/appointments';
 import type { Appointment, ProfileKey } from '../domain/appointment';
 import type { CalendarView } from '../application/calendar-view';
+import type { DateSnapshot } from '../../../core/date-lifecycle';
 
 export type CalendarDraft = {
   title: string;
@@ -91,26 +92,38 @@ function asEvent(value: Appointment, deps: CalendarDependencies, zone: string): 
   };
 }
 
+const pad = (value: number) => String(value).padStart(2, '0');
+
+function shiftMonthKey(monthKey: string, delta: number): string {
+  const date = new Date(`${monthKey}-01T00:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + delta);
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}`;
+}
+
 export function useCalendarController(
   deps: CalendarDependencies,
+  dateSnapshot: DateSnapshot,
   screen: string,
-  design: string,
   profileFilter: ProfileKey | 'all',
   setProfileFilter: Dispatch<SetStateAction<ProfileKey | 'all'>>,
   locale = 'en-US',
 ) {
-  const [monthOffset, setMonthOffset] = useState(0);
-  const [selectedDay, setSelectedDay] = useState(() => {
-    try {
-      return Number(deps.view.todayLocalDate().slice(8, 10));
-    } catch {
-      return 1;
-    }
-  });
-  const [items, setItems] = useState<Record<number, CalendarEvent[]>>({});
+  const [followCurrentMonth, setFollowCurrentMonth] = useState(true);
+  const [browsedMonthKey, setBrowsedMonthKey] = useState(dateSnapshot.monthKey);
+  const [browsedDate, setBrowsedDate] = useState(dateSnapshot.localDate);
+  const visibleMonthKey = followCurrentMonth ? dateSnapshot.monthKey : browsedMonthKey;
+  const selectedDate = followCurrentMonth ? dateSnapshot.localDate : browsedDate;
+  const selectedDay = Number(selectedDate.slice(8, 10));
+  const [monthItems, setMonthItems] = useState<{
+    key: string;
+    items: Record<number, CalendarEvent[]>;
+  } | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [todayAppointments, setTodayAppointments] = useState<CalendarEvent[]>([]);
+  const [todayResult, setTodayResult] = useState<{
+    key: string;
+    appointments: CalendarEvent[];
+  } | null>(null);
   const [todayError, setTodayError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [appointmentEditorOpen, setAppointmentEditorOpen] = useState(false);
@@ -126,6 +139,10 @@ export function useCalendarController(
   const [deleteArmed, setDeleteArmed] = useState(false);
 
   const refresh = () => setRefreshKey((value) => value + 1);
+  const monthQueryKey = `${dateSnapshot.zoneId}:${visibleMonthKey}:${profileFilter}:${refreshKey}`;
+  const todayQueryKey = `${dateSnapshot.revision}:${profileFilter}:${refreshKey}`;
+  const items = monthItems?.key === monthQueryKey ? monthItems.items : {};
+  const todayAppointments = todayResult?.key === todayQueryKey ? todayResult.appointments : [];
 
   useEffect(() => {
     if (screen !== 'calendar') return;
@@ -135,8 +152,8 @@ export function useCalendarController(
       if (!mounted) return;
       setLoading(true);
       setLoadError(null);
-      const zone = deps.view.zoneId();
-      const month = deps.view.month(monthOffset);
+      const zone = dateSnapshot.zoneId;
+      const month = deps.view.month(visibleMonthKey, zone);
       const rows = await ListAppointments(deps.repository, {
         ...month.query,
         profile: profileFilter,
@@ -154,11 +171,11 @@ export function useCalendarController(
           )
           .map((row) => asEvent(row, deps, zone));
       }
-      if (mounted) setItems(next);
+      if (mounted) setMonthItems({ key: monthQueryKey, items: next });
     })()
       .catch((error) => {
         if (mounted) {
-          setItems({});
+          setMonthItems({ key: monthQueryKey, items: {} });
           setLoadError(feedback(error));
         }
       })
@@ -168,15 +185,23 @@ export function useCalendarController(
     return () => {
       mounted = false;
     };
-  }, [screen, design, deps, monthOffset, profileFilter, refreshKey]);
+  }, [
+    screen,
+    deps,
+    visibleMonthKey,
+    profileFilter,
+    refreshKey,
+    dateSnapshot.zoneId,
+    monthQueryKey,
+  ]);
 
   useEffect(() => {
     if (screen !== 'dashboard') return;
     let mounted = true;
     (async () => {
-      const zone = deps.view.zoneId();
-      const today = deps.view.todayLocalDate();
-      const month = deps.view.month(0);
+      const zone = dateSnapshot.zoneId;
+      const today = dateSnapshot.localDate;
+      const month = deps.view.month(dateSnapshot.monthKey, zone);
       const intervals = month.intervals.get(today) ?? [];
       const rows = await ListAppointments(deps.repository, {
         ...month.query,
@@ -190,19 +215,32 @@ export function useCalendarController(
         ),
       );
       if (mounted) {
-        setTodayAppointments(selected.map((row) => asEvent(row, deps, zone)));
+        setTodayResult({
+          key: todayQueryKey,
+          appointments: selected.map((row) => asEvent(row, deps, zone)),
+        });
         setTodayError(null);
       }
     })().catch((error) => {
       if (mounted) {
-        setTodayAppointments([]);
+        setTodayResult({ key: todayQueryKey, appointments: [] });
         setTodayError(feedback(error));
       }
     });
     return () => {
       mounted = false;
     };
-  }, [screen, design, deps, profileFilter, refreshKey]);
+  }, [
+    screen,
+    deps,
+    profileFilter,
+    refreshKey,
+    dateSnapshot.revision,
+    dateSnapshot.localDate,
+    dateSnapshot.monthKey,
+    dateSnapshot.zoneId,
+    todayQueryKey,
+  ]);
 
   let todayLabel = 'Today';
   let todayDay = '';
@@ -210,7 +248,7 @@ export function useCalendarController(
   let todayYear = '';
   let todayWeekday = '';
   try {
-    const today = deps.view.todayLocalDate();
+    const today = dateSnapshot.localDate;
     const date = new Date(`${today}T00:00:00Z`);
     todayLabel = new Intl.DateTimeFormat(locale, {
       timeZone: 'UTC',
@@ -228,21 +266,27 @@ export function useCalendarController(
   }
 
   const selectDate = (day: number) => {
-    setSelectedDay(day);
+    setBrowsedSelection(visibleMonthKey, `${visibleMonthKey}-${pad(day)}`);
     if (!appointmentEditorOpen) setAppointmentDetail(null);
     setAppointmentFeedback(null);
   };
+  const setBrowsedSelection = (monthKey: string, date: string) => {
+    setFollowCurrentMonth(false);
+    setBrowsedMonthKey(monthKey);
+    setBrowsedDate(date);
+  };
   const shiftMonth = (delta: number) => {
-    setMonthOffset((value) => value + delta);
-    selectDate(1);
+    const monthKey = shiftMonthKey(visibleMonthKey, delta);
+    setBrowsedSelection(monthKey, `${monthKey}-01`);
+    if (!appointmentEditorOpen) setAppointmentDetail(null);
+    setAppointmentFeedback(null);
   };
   const resetMonth = () => {
-    try {
-      setMonthOffset(0);
-      selectDate(Number(deps.view.todayLocalDate().slice(8, 10)));
-    } catch (error) {
-      setLoadError(feedback(error));
-    }
+    setFollowCurrentMonth(true);
+    setBrowsedMonthKey(dateSnapshot.monthKey);
+    setBrowsedDate(dateSnapshot.localDate);
+    if (!appointmentEditorOpen) setAppointmentDetail(null);
+    setAppointmentFeedback(null);
   };
   const setAppointmentDraft = (change: Partial<CalendarDraft>) => {
     setAppointmentDraftState((current) => ({ ...current, ...change }));
@@ -251,17 +295,8 @@ export function useCalendarController(
   };
   const openAppointmentEditor = () => {
     try {
-      const today = deps.view.todayLocalDate();
-      const date = new Date(
-        Date.UTC(
-          Number(today.slice(0, 4)),
-          Number(today.slice(5, 7)) - 1 + monthOffset,
-          selectedDay,
-        ),
-      )
-        .toISOString()
-        .slice(0, 10);
-      setAppointmentDraftState(blankDraft(date, deps.view.zoneId()));
+      setBrowsedSelection(visibleMonthKey, selectedDate);
+      setAppointmentDraftState(blankDraft(selectedDate, dateSnapshot.zoneId));
       setEditing(null);
       setAppointmentDetail(null);
       setAppointmentDetailsExpanded(false);
@@ -383,14 +418,7 @@ export function useCalendarController(
         });
         setAppointmentFeedback('Appointment added.');
       }
-      const date = new Date(`${draft.date}T00:00:00Z`);
-      const today = deps.view.todayLocalDate();
-      setMonthOffset(
-        (date.getUTCFullYear() - Number(today.slice(0, 4))) * 12 +
-          date.getUTCMonth() -
-          (Number(today.slice(5, 7)) - 1),
-      );
-      setSelectedDay(date.getUTCDate());
+      setBrowsedSelection(draft.date.slice(0, 7), draft.date);
       setAppointmentEditorOpen(false);
       setEditing(null);
       setAppointmentDetail(null);
@@ -447,9 +475,13 @@ export function useCalendarController(
   };
 
   return {
-    monthOffset,
+    visibleMonthKey,
+    selectedDate,
+    followCurrentMonth,
     selectedDay,
-    setSelectedDay,
+    isCurrentDay: (day: number) =>
+      visibleMonthKey === dateSnapshot.monthKey &&
+      day === Number(dateSnapshot.localDate.slice(8, 10)),
     selectDate,
     shiftMonth,
     resetMonth,

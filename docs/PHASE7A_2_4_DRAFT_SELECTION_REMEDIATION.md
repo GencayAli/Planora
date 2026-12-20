@@ -1,0 +1,37 @@
+# Phase 7A-2.4 failed-draft selection remediation
+
+**Status, 2026-12-20: IMPLEMENTED / VERIFIED WEB SCOPE.** The owner authorized a focused correction after the combined Phase 7A-2 review exposed a failed **Select draft to copy** action. The prior [accepted Notes verification](PHASE7A_2_3_NOTES_FAILURE_VERIFICATION.md) and [failing copy result](../verification/phase7a/phase7a25-notes-copy-gap.json) remain preserved. The approved installed retry/copy criterion was not revised.
+
+## Reproduction and root cause
+
+The installed copied-export fault probe made a synthetic Notes write fail. The draft stayed in the editor and showed Save failed. Activating **Select draft to copy** focused the correct editor, but the 27-character draft still had `selectionStart = selectionEnd = 27`; waiting for the UI did not create a selection. The original handler called `inputRef.current.focus()` and then `inputRef.current.setNativeProps({ selection: ... })`.
+
+Inspection of the installed `react-native-web` TextInput implementation shows that its forwarded ref is the host DOM `<textarea>`. That host provides `focus()` and `setSelectionRange()`, while its Web platform-methods ref does not add `setNativeProps`. The Web call therefore could not set the range. This was an API mismatch, not a delayed render or a coordinator write issue. In a separate keyboard diagnostic, Enter keydown and keyup reached the named, focusable Pressable, but this installed path did not invoke the selection action. No arbitrary timer was added to the application.
+
+## Correction
+
+[`notes-draft-selection.ts`](../src/prototype/notes-draft-selection.ts) focuses the current TextInput and, on Web, sets the host textarea range from zero to the current draft's UTF-16 length. On native runtimes it retains the existing `setNativeProps({ selection })` call. [`Phase1BViews.tsx`](../src/prototype/Phase1BViews.tsx) uses that one action for pointer activation and an explicit Enter/Space keyboard handler on **Select draft to copy**. The browser prevents the keyboard default for that action, avoiding a second activation. The editor value, Notes coordinator, autosave, retry, revision, FIFO, hierarchy, and accessible control name were not changed. The action does not request clipboard access or copy anything automatically.
+
+## Regression evidence
+
+The seven new [selection tests](../tests/notes-draft-selection.test.ts) cover focus-before-selection, exact start/end and unchanged value for empty and multiline text, German and Turkish characters, emoji/Unicode, repeated requests, selection after switching between two editor instances, and the unchanged native selection call. They do not model browser text selection; the installed Web probe supplies that evidence.
+
+The [verification-only browser probe](../verification/phase7a/phase7a24-notes-selection-browser.mjs) copied the normal Web export, patched the copy's existing SQLite Notes write entry, and used a disposable Chrome profile with synthetic records. Its curated [PASS result](../verification/phase7a/phase7a24-notes-selection-acceptance.json) verifies:
+
+| Scenario                                                                        | Observed result                                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Modern Minimal / English, Elegant Planner / German, Digital Workspace / Turkish | The failed multiline draft received focus; `selectionStart` was zero, `selectionEnd` was the full UTF-16 length, and the selected substring equaled the exact draft, including special characters and emoji. Selection survived two animation frames, a repeated request, and a responsive viewport change and restoration. |
+| Keyboard and copying                                                            | The control remained named and focusable. Enter activated the same action. Ctrl+C generated a copy event containing the complete synthetic selection; the probe prevented the default copy action, so it did not read or write the owner's clipboard.                                                                       |
+| Content and write isolation                                                     | Draft text and Save failed status remained unchanged. A verification-only counter at the copied repository entry did not advance during selection. Failed and successful Retry still worked.                                                                                                                                |
+| Page and notebook isolation                                                     | The second page remained untouched until it was deliberately edited; its own failed draft was selected and retried. The main page retained its own Saved text across page/notebook navigation.                                                                                                                              |
+| Other installed Notes continuity                                                | Normal autosave, reload, browser restart, offline save, simulated hidden-event failure, abrupt termination's last-Saved boundary, and direct-route child unmount/reentry/retry passed.                                                                                                                                      |
+
+Only the copied verification export contained fault and write-count controls. No verification route or fault control was added to production. No personal database, browser store, or owner profile was inspected.
+
+## Validation and limits
+
+`npm.cmd run check` passes typecheck, lint/Prettier, architecture boundaries, and **36 suites / 282 tests** (the prior 35/275 plus seven focused selection tests). `npm.cmd run build:web` exports the same seven normal routes and **39/39 present offline assets** with shell **`planora-shell-b9c0deaa82a1`**. The normal bundle contains no verification fault marker. No schema, migration, date value, appointment, task, Notes record, Web Lock, backup, or restore behavior was changed by this correction.
+
+Actual screen-reader speech was not observed. The action keeps its prior accessible name and role, and the focused target remains the Notes editor; no new visible wording was introduced. The approved design does not require a new human observation for this unchanged wording. Android/iOS execution, unresolved-draft graceful shutdown, unattended long-duration behavior, and cross-location byte reproducibility remain unverified. Abrupt process termination can still lose an uncommitted in-memory draft; the last Saved text survived the installed probe.
+
+The previously failing installed copy criterion now passes without weakening it. The [combined acceptance record](PHASE7A_2_FINAL_ACCEPTANCE.md) closes Phase 7A-2 at the verified Web scope. No file was staged, committed, or pushed.

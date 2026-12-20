@@ -19,6 +19,7 @@ import { ModernMinimal } from './designs/ModernMinimal';
 import type { EditorTool, PaperStyle, PrototypeState, ScreenId } from './types';
 import { formatCount, translateUi } from './i18n';
 import { displayIsoDate } from './data';
+import { useDateSnapshot } from '../composition/DateLifecycleProvider';
 
 export function PrototypeApp({
   calendarDependencies,
@@ -34,14 +35,15 @@ export function PrototypeApp({
   canNavigate?: () => boolean;
 }) {
   const { design, ready } = useDesignSelection();
+  const dateSnapshot = useDateSnapshot();
   const { language, ready: languageReady } = useLanguageSelection();
   const { width } = useWindowDimensions();
   const [screen, setScreen] = useState<ScreenId>(initialScreen);
   const [ownerScope, setOwnerScope] = useState<ProfileKey | 'all'>('all');
   const calendar = useCalendarController(
     calendarDependencies,
+    dateSnapshot,
     screen,
-    design,
     ownerScope,
     setOwnerScope,
     language === 'en' ? 'en-US' : language === 'de' ? 'de-DE' : 'tr-TR',
@@ -49,8 +51,8 @@ export function PrototypeApp({
   const notes = useNotesController(notesDependencies, screen, design);
   const taskController = useTasksController(
     tasksDependencies,
+    dateSnapshot,
     screen,
-    design,
     ownerScope,
     setOwnerScope,
   );
@@ -79,7 +81,7 @@ export function PrototypeApp({
   };
 
   const t = (english: string) => translateUi(language, english);
-  const todayIso = tasksDependencies.localDate.todayLocalDate();
+  const todayIso = dateSnapshot.localDate;
   const localizeTask = (task: PrototypeState['taskItems'][number]) => {
     const dueKind = taskDueLabelKind(task, todayIso);
     const due =
@@ -101,6 +103,7 @@ export function PrototypeApp({
     ...calendar,
     ...taskController,
     language,
+    todayMonthKey: dateSnapshot.monthKey,
     t,
     taskItems: taskController.taskItems.map(localizeTask),
     todayTaskItems: taskController.todayTaskItems.map(localizeTask),

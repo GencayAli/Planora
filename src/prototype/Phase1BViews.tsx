@@ -1,9 +1,10 @@
 import { useRef, type ComponentRef } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { PaperPattern } from './PaperPattern';
 import { TaskRadioGroup } from './TaskRadioGroup';
 import { formatCount } from './i18n';
+import { selectNotesDraftForCopy } from './notes-draft-selection';
 import type { NoteCreation, PrototypeState, PrototypeTask } from './types';
 
 type Identity = 'modern' | 'planner' | 'workspace';
@@ -401,6 +402,8 @@ export function NotesFlow({ state, identity }: { state: PrototypeState; identity
 export function NoteEditorFlow({ state, identity }: { state: PrototypeState; identity: Identity }) {
   const theme = themes[identity];
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const selectDraftForCopy = () =>
+    selectNotesDraftForCopy(inputRef.current, state.noteText.length, Platform.OS === 'web');
   const tool = (
     label: string,
     onPress: () => void,
@@ -517,11 +520,14 @@ export function NoteEditorFlow({ state, identity }: { state: PrototypeState; ide
         <Pressable
           testID="note-select-draft"
           accessibilityRole="button"
-          onPress={() => {
-            inputRef.current?.focus();
-            inputRef.current?.setNativeProps({
-              selection: { start: 0, end: state.noteText.length },
-            });
+          onPress={selectDraftForCopy}
+          onKeyDown={(event) => {
+            if (Platform.OS !== 'web') return;
+            const key = (event as unknown as { key: string }).key;
+            if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+              event.preventDefault();
+              selectDraftForCopy();
+            }
           }}
           style={styles.smallAction}
         >

@@ -4,22 +4,20 @@ import type { LanguageId } from '../features/settings/domain/language';
 const locale = (language: LanguageId) =>
   language === 'de' ? 'de-DE' : language === 'tr' ? 'tr-TR' : 'en-US';
 
-const baseDate = new Date();
-const baseYear = baseDate.getFullYear();
-const baseMonth = baseDate.getMonth();
-const monthDate = (offset: number) => new Date(Date.UTC(baseYear, baseMonth + offset, 1));
-export const monthTitle = (offset: number, language: LanguageId = 'en') =>
-  monthDate(offset).toLocaleString(locale(language), {
+const monthDate = (monthKey: string) => new Date(`${monthKey}-01T00:00:00Z`);
+export const monthTitle = (monthKey: string, language: LanguageId = 'en') =>
+  monthDate(monthKey).toLocaleString(locale(language), {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
   });
-export const monthName = (offset: number, language: LanguageId = 'en') =>
-  monthDate(offset).toLocaleString(locale(language), { month: 'long', timeZone: 'UTC' });
-export const monthYear = (offset: number) => monthDate(offset).getUTCFullYear();
-export const calendarCells = (offset: number): readonly (number | null)[] => {
-  const start = (monthDate(offset).getUTCDay() + 6) % 7;
-  const days = new Date(Date.UTC(baseYear, baseMonth + offset + 1, 0)).getUTCDate();
+export const monthName = (monthKey: string, language: LanguageId = 'en') =>
+  monthDate(monthKey).toLocaleString(locale(language), { month: 'long', timeZone: 'UTC' });
+export const monthYear = (monthKey: string) => monthDate(monthKey).getUTCFullYear();
+export const calendarCells = (monthKey: string): readonly (number | null)[] => {
+  const first = monthDate(monthKey);
+  const start = (first.getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
   const count = Math.ceil((start + days) / 7) * 7;
   return Array.from({ length: count }, (_, index) => {
     const day = index - start + 1;
@@ -66,19 +64,19 @@ export const samplePage = (notebook: string) =>
       ? 'Project thoughts'
       : 'A clearer week';
 
-export const dayLabel = (day: number, offset: number, language: LanguageId = 'en') =>
+export const dayLabel = (day: number, monthKey: string, language: LanguageId = 'en') =>
   new Intl.DateTimeFormat(locale(language), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
-  }).format(new Date(Date.UTC(baseYear, baseMonth + offset, day)));
-export const dayMonthLabel = (day: number, offset: number, language: LanguageId = 'en') =>
+  }).format(new Date(`${monthKey}-${String(day).padStart(2, '0')}T00:00:00Z`));
+export const dayMonthLabel = (day: number, monthKey: string, language: LanguageId = 'en') =>
   new Intl.DateTimeFormat(locale(language), {
     day: 'numeric',
     month: 'long',
     timeZone: 'UTC',
-  }).format(new Date(Date.UTC(baseYear, baseMonth + offset, day)));
+  }).format(new Date(`${monthKey}-${String(day).padStart(2, '0')}T00:00:00Z`));
 export const displayIsoDate = (iso: string, language: LanguageId) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
   const date = new Date(`${iso}T00:00:00Z`);
@@ -90,7 +88,7 @@ export const displayIsoDate = (iso: string, language: LanguageId) => {
     timeZone: 'UTC',
   }).format(date);
 };
-export const sampleDateIso = (day: number, offset: number) =>
-  new Date(Date.UTC(baseYear, baseMonth + offset, day)).toISOString().slice(0, 10);
-export const eventsForDay = (day: number, offset: number) =>
-  offset === 0 ? events.filter((event) => event.day === day) : [];
+export const sampleDateIso = (day: number, monthKey: string) =>
+  `${monthKey}-${String(day).padStart(2, '0')}`;
+export const eventsForDay = (day: number, monthKey: string, todayMonthKey: string) =>
+  monthKey === todayMonthKey ? events.filter((event) => event.day === day) : [];

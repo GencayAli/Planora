@@ -1,4 +1,4 @@
-import { fireEvent, render as nativeRender, waitFor } from '@testing-library/react-native';
+import { fireEvent, render as testingRender, waitFor } from '@testing-library/react-native';
 
 import type { DesignPreferenceRepository } from '../src/features/settings/application/design-preferences';
 import { DesignProvider } from '../src/features/settings/presentation/DesignProvider';
@@ -15,6 +15,17 @@ import { syntheticTasks } from './tasks-ui-fixture';
 import { createNotesApplication } from '../src/features/notes/application/notes';
 import { taskDueLabelKind } from '../src/features/tasks/presentation/task-due-label';
 import { formatCount, translateUi } from '../src/prototype/i18n';
+import { DateLifecycleProvider } from '../src/composition/DateLifecycleProvider';
+import { createIntlDateProjector } from '../src/core/date-lifecycle';
+import { IntlCalendarView } from '../src/features/calendar/infrastructure/intl-calendar-view';
+
+const nativeRender = (element: React.ReactElement) =>
+  testingRender(<DateLifecycleProvider>{element}</DateLifecycleProvider>);
+const currentDate = () =>
+  createIntlDateProjector().localDateAt(
+    Date.now(),
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+  );
 
 const designs = ['modern-minimal', 'elegant-planner', 'digital-workspace'] as const;
 const render = (element: React.ReactElement) =>
@@ -172,7 +183,7 @@ describe.each(
 describe.each(designs)('%s shared Today owner scope', (design) => {
   it('applies Calendar and Tasks filters to both Today previews', async () => {
     const calendar = syntheticCalendar();
-    const today = calendar.view.todayLocalDate();
+    const today = currentDate();
     for (const [title, profileKey, hour] of [
       ['Work schedule', 'work', '09:00'],
       ['Personal schedule', 'personal', '11:00'],
@@ -266,32 +277,7 @@ function syntheticCalendar(): CalendarDependencies {
     resolver: new IntlTimeZoneResolver(),
     ids: { newId: () => `123e4567-e89b-42d3-a456-${String(++id).padStart(12, '0')}` },
     clock: { nowUtcMs: () => Date.now() },
-    view: {
-      zoneId: () => 'UTC',
-      todayLocalDate: () => new Date().toISOString().slice(0, 10),
-      timeAt: (instant) => new Date(instant).toISOString().slice(11, 16),
-      month: (offset) => {
-        const today = new Date();
-        const first = Date.UTC(today.getFullYear(), today.getMonth() + offset, 1);
-        const next = Date.UTC(today.getFullYear(), today.getMonth() + offset + 1, 1);
-        const count = new Date(next - 1).getUTCDate();
-        const dates = Array.from({ length: count }, (_, index) =>
-          new Date(Date.UTC(today.getFullYear(), today.getMonth() + offset, index + 1))
-            .toISOString()
-            .slice(0, 10),
-        );
-        return {
-          dates,
-          query: { startUtcMs: first, endUtcMs: next },
-          intervals: new Map(
-            dates.map((date) => {
-              const startUtcMs = Date.parse(`${date}T00:00:00Z`);
-              return [date, [{ startUtcMs, endUtcMs: startUtcMs + 86_400_000 }]];
-            }),
-          ),
-        };
-      },
-    },
+    view: new IntlCalendarView(),
   };
 }
 
@@ -321,7 +307,7 @@ describe.each(designs)('%s Phase 1B interactions', (design) => {
     expect(view.getByText('Add appointment')).toBeTruthy();
     await fireEvent.press(view.getByTestId('new-appointment'));
     expect(view.getByTestId('appointment-selected-date').props.children.join('')).toBe(
-      `For ${displayIsoDate(sampleDateIso(19, 0), 'en')}`,
+      `For ${displayIsoDate(sampleDateIso(19, currentDate().slice(0, 7)), 'en')}`,
     );
     await fireEvent.changeText(view.getByTestId('appointment-title'), 'Synthetic appointment');
     await fireEvent.press(view.getByTestId('appointment-save'));

@@ -213,3 +213,121 @@ it('drains an in-flight write before the frozen backup flushes a newer revision'
     unregister();
   }
 });
+
+it('retains the last rapid edit after an autosave failure and persists only after explicit retry', async () => {
+  const h = await setup();
+  const handle = h.draft.attachController();
+  h.draft.openPage(h.page, handle);
+  const original = h.fixture.repository.updatePageContent;
+  let attempts = 0;
+  h.fixture.repository.updatePageContent = async () => {
+    attempts++;
+    throw new Error('Injected Notes write failure');
+  };
+  for (const text of ['Rapid 1', 'Rapid 2', 'Exact final draft']) h.draft.edit(text, handle);
+  expect(h.timers.size).toBe(1);
+  expect(h.draft.getSnapshot()).toMatchObject({ status: 'unsaved', text: 'Exact final draft' });
+  h.fire();
+  expect(await h.draft.flush()).toBe(false);
+  expect(attempts).toBe(1);
+  expect(h.draft.getSnapshot()).toMatchObject({ status: 'failed', text: 'Exact final draft' });
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('Original');
+  h.fixture.repository.updatePageContent = original;
+  expect(await h.draft.flush(true)).toBe(true);
+  expect(h.draft.getSnapshot()).toMatchObject({ status: 'saved', text: 'Exact final draft' });
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('Exact final draft');
+});
+
+it('keeps a newer edit when a delayed older write fails and retries the newer revision', async () => {
+  const h = await setup();
+  const handle = h.draft.attachController();
+  h.draft.openPage(h.page, handle);
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const original = h.fixture.repository.updatePageContent;
+  const sent: string[] = [];
+  h.fixture.repository.updatePageContent = async (input) => {
+    sent.push(input.contentText);
+    if (sent.length === 1) {
+      await gate;
+      throw new Error('Delayed synthetic failure');
+    }
+    return original(input);
+  };
+  h.draft.edit('Older edit', handle);
+  const saving = h.draft.flush();
+  h.draft.edit('Newer edit', handle);
+  expect(h.draft.getSnapshot().status).toBe('saving');
+  release();
+  expect(await saving).toBe(false);
+  expect(h.draft.getSnapshot()).toMatchObject({ status: 'failed', text: 'Newer edit' });
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('Original');
+  expect(await h.draft.flush(true)).toBe(true);
+  expect(sent).toEqual(['Older edit', 'Newer edit']);
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('Newer edit');
+});
+
+it('reports Saved after readback confirms an uncertain committed write', async () => {
+  const h = await setup();
+  const handle = h.draft.attachController();
+  h.draft.openPage(h.page, handle);
+  const original = h.fixture.repository.updatePageContent;
+  h.fixture.repository.updatePageContent = async (input) => {
+    await original(input);
+    throw new Error('Response lost after commit');
+  };
+  h.draft.edit('Confirmed by readback', handle);
+  expect(await h.draft.flush()).toBe(true);
+  expect(h.draft.getSnapshot().status).toBe('saved');
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('Confirmed by readback');
+});
+
+it('retains a conflicting local draft and leaves the external page version intact', async () => {
+  const h = await setup();
+  const handle = h.draft.attachController();
+  h.draft.openPage(h.page, handle);
+  h.draft.edit('Local draft', handle);
+  const external = await h.fixture.repository.updatePageContent({
+    id: h.page.id,
+    expectedRevision: h.page.revision,
+    contentText: 'External version',
+    nowUtcMs: 2000,
+  });
+  expect(external.kind).toBe('ok');
+  expect(await h.draft.flush()).toBe(false);
+  expect(h.draft.getSnapshot()).toMatchObject({
+    status: 'conflict',
+    text: 'Local draft',
+    latest: { contentText: 'External version' },
+  });
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('External version');
+});
+
+it('serializes page switching so pending edits cannot write to a different page', async () => {
+  const h = await setup();
+  const section = await h.app.getSection(h.page.sectionId);
+  if (!section) throw new Error('Synthetic section missing');
+  const second = await h.app.createPage(section.id, section.revision, 'Second', 'Unrelated');
+  if (second.kind !== 'ok') throw new Error('Second synthetic page failed');
+  const handle = h.draft.attachController();
+  expect(h.draft.openPage(h.page, handle)).toBe(true);
+  h.draft.edit('First page draft', handle);
+  expect(h.draft.openPage(second.value, handle)).toBe(false);
+  expect((await h.app.getPage(second.value.id))?.contentText).toBe('Unrelated');
+  expect(await h.draft.flush()).toBe(true);
+  expect(h.draft.openPage(second.value, handle)).toBe(true);
+  h.draft.edit('Second page draft', handle);
+  expect(await h.draft.flush()).toBe(true);
+  expect((await h.app.getPage(h.page.id))?.contentText).toBe('First page draft');
+  expect((await h.app.getPage(second.value.id))?.contentText).toBe('Second page draft');
+  const firstLatest = await h.app.getPage(h.page.id);
+  if (!firstLatest) throw new Error('First synthetic page missing');
+  expect(h.draft.openPage(firstLatest, handle)).toBe(true);
+  expect(h.draft.getSnapshot()).toMatchObject({
+    status: 'saved',
+    text: 'First page draft',
+    pageId: h.page.id,
+  });
+});
